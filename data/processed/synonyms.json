@@ -1,0 +1,323 @@
+{
+  "truy nhập đường truyền": [
+    "mac",
+    "media access control",
+    "truy nhập bus",
+    "truy nhập môi trường"
+  ],
+  "truy nhập bus": [
+    "mac",
+    "media access control",
+    "truy nhập đường truyền"
+  ],
+  "chuyển thẻ bài": [
+    "token passing",
+    "chuyển token"
+  ],
+  "chủ tớ": [
+    "master/slave",
+    "chủ/tớ",
+    "polling"
+  ],
+  "chủ/tớ": [
+    "master/slave",
+    "chủ tớ",
+    "polling"
+  ],
+  "hỏi tuần tự": [
+    "polling",
+    "master/slave"
+  ],
+  "bộ lặp": [
+    "repeater",
+    "bộ khuếch đại lặp"
+  ],
+  "cầu nối": [
+    "bridge",
+    "llc"
+  ],
+  "bộ định tuyến": [
+    "router",
+    "routing",
+    "lớp 3"
+  ],
+  "cổng nối mạng": [
+    "gateway",
+    "chuyển đổi giao thức"
+  ],
+  "bộ chuyển mạch": [
+    "switch",
+    "chuyển mạch"
+  ],
+  "bộ chia": [
+    "hub",
+    "tap"
+  ],
+  "điện trở đầu cuối": [
+    "terminator",
+    "trở đầu cuối",
+    "trở kết thúc",
+    "terminating resistance"
+  ],
+  "trở đầu cuối": [
+    "terminator",
+    "điện trở đầu cuối",
+    "trở kết thúc"
+  ],
+  "chặn tin cậy": [
+    "fail-safe biasing",
+    "chặn tín cận",
+    "thiên áp"
+  ],
+  "cáp đôi dây xoắn": [
+    "twisted pair",
+    "đôi dây xoắn",
+    "stp",
+    "utp"
+  ],
+  "đôi dây xoắn": [
+    "twisted pair",
+    "stp",
+    "utp"
+  ],
+  "cáp đồng trục": [
+    "coaxial",
+    "coax",
+    "50ω",
+    "75ω"
+  ],
+  "cáp quang": [
+    "fiber",
+    "sợi thủy tinh",
+    "mmf",
+    "smf"
+  ],
+  "sợi đơn chế độ": [
+    "single-mode",
+    "smf",
+    "9 μm"
+  ],
+  "sợi đa chế độ": [
+    "multimode",
+    "mmf",
+    "50 μm"
+  ],
+  "nhồi bit": [
+    "bit stuffing",
+    "chèn bit"
+  ],
+  "kiểm tra dư vòng": [
+    "crc",
+    "cyclic redundancy check",
+    "mã đa thức",
+    "mã vòng"
+  ],
+  "mã đa thức": [
+    "crc",
+    "cyclic redundancy check"
+  ],
+  "kiểm tra chẵn lẻ": [
+    "parity",
+    "bit chẵn lẻ",
+    "lrc",
+    "vrc"
+  ],
+  "bit chẵn lẻ": [
+    "parity",
+    "parity bit"
+  ],
+  "khoảng cách hamming": [
+    "hamming distance",
+    "hd"
+  ],
+  "mã hóa manchester": [
+    "manchester",
+    "manchester-ii",
+    "mbp"
+  ],
+  "xung sườn xoay chiều": [
+    "afp",
+    "apm",
+    "alternate flanked pulse"
+  ],
+  "điều chế dịch tần số": [
+    "fsk",
+    "frequency shift keying"
+  ],
+  "tốc độ baud": [
+    "baud",
+    "baud rate",
+    "tần số nhịp"
+  ],
+  "tốc độ bit": [
+    "bit/s",
+    "bps",
+    "bit rate",
+    "tốc độ truyền"
+  ],
+  "dải cơ sở": [
+    "baseband",
+    "băng cơ sở"
+  ],
+  "băng cơ sở": [
+    "dải cơ sở",
+    "baseband"
+  ],
+  "dải mang": [
+    "carrierband",
+    "tín hiệu mang",
+    "fsk"
+  ],
+  "dải rộng": [
+    "broadband",
+    "băng rộng"
+  ],
+  "băng rộng": [
+    "dải rộng",
+    "broadband"
+  ],
+  "truyền không đồng bộ": [
+    "asynchronous",
+    "uart"
+  ],
+  "truyền đồng bộ": [
+    "synchronous"
+  ],
+  "một chiều": [
+    "simplex",
+    "đơn công"
+  ],
+  "hai chiều gián đoạn": [
+    "half-duplex",
+    "bán song công"
+  ],
+  "hai chiều toàn phần": [
+    "full-duplex",
+    "duplex",
+    "song công"
+  ],
+  "chênh lệch đối xứng": [
+    "balanced differential",
+    "vi sai",
+    "rs-485",
+    "rs-422"
+  ],
+  "không đối xứng": [
+    "unbalanced",
+    "single-ended",
+    "rs-232"
+  ],
+  "tải đơn vị": [
+    "unit load",
+    "ul",
+    "32 ul"
+  ],
+  "bit trội": [
+    "dominant",
+    "bit 0",
+    "lấn át"
+  ],
+  "bit lặn": [
+    "recessive",
+    "bit 1"
+  ],
+  "phân xử bit": [
+    "bit arbitration",
+    "arbitration",
+    "csma/ca"
+  ],
+  "xung đột": [
+    "collision",
+    "csma/cd"
+  ],
+  "cấu trúc hình sao": [
+    "star topology",
+    "hình sao"
+  ],
+  "cấu trúc đường thẳng": [
+    "bus topology",
+    "daisy-chain",
+    "trunk-line"
+  ],
+  "cấu trúc mạch vòng": [
+    "ring topology",
+    "mạch vòng",
+    "by-pass"
+  ],
+  "cấu trúc hình cây": [
+    "tree topology",
+    "cấu trúc cây"
+  ],
+  "thời gian chu kỳ bus": [
+    "chu kỳ bus",
+    "bus cycle",
+    "polling"
+  ],
+  "độ rung": [
+    "jitter"
+  ],
+  "thời gian lan truyền": [
+    "propagation delay",
+    "t_s",
+    "200.000.000"
+  ],
+  "hiệu suất truyền": [
+    "transmission efficiency",
+    "hiệu suất truyền dữ liệu"
+  ],
+  "an toàn cháy nổ": [
+    "intrinsic safety",
+    "an toàn riêng",
+    "fisco",
+    "eex",
+    "profibus-pa"
+  ],
+  "cấp nguồn qua bus": [
+    "bus-powered",
+    "đồng tải nguồn",
+    "mbp",
+    "as-i"
+  ],
+  "mã định danh": [
+    "identifier",
+    "id",
+    "mac-id"
+  ],
+  "trạm tích cực": [
+    "active station",
+    "master",
+    "trạm chủ"
+  ],
+  "trạm thụ động": [
+    "passive station",
+    "slave",
+    "trạm tớ"
+  ],
+  "thời gian thực": [
+    "real-time",
+    "tính tiền định",
+    "tiền định",
+    "deterministic"
+  ],
+  "vào ra phân tán": [
+    "distributed i/o",
+    "vào/ra phân tán",
+    "profibus-dp"
+  ],
+  "thiết bị trường ảo": [
+    "vfd",
+    "virtual field device",
+    "vmd"
+  ],
+  "bộ lập lịch liên kết": [
+    "las",
+    "link active scheduler",
+    "compel data",
+    "pass token"
+  ],
+  "khối chức năng": [
+    "function block",
+    "iec 61131",
+    "foundation fieldbus"
+  ]
+}

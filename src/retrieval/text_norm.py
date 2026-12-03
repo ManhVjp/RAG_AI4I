@@ -1,11 +1,12 @@
-"""Chuẩn hóa NFC, Tokenizer kỹ thuật dùng chung và Last-Token Pooling (Luồng A & B)."""
+"""src/retrieval/text_norm.py — Chuẩn hóa NFC, Tokenizer kỹ thuật và Last-Token Pooling dùng chung."""
+
 from __future__ import annotations
 
 import re
 import unicodedata
 
-# Giữ nguyên các cụm mã kỹ thuật có dấu gạch nối hoặc dấu chấm bên trong:
-# Ví dụ: RS-485, 10BASE-T, PROFIBUS-DP, 4-20mA, 31.25, 2.0A, IEEE-802.3
+# Giữ nguyên các cụm mã kỹ thuật có dấu gạch nối, dấu chấm hoặc dấu gạch chéo bên trong:
+# Ví dụ: RS-485, 10BASE-T, PROFIBUS-DP, 4-20mA, 31.25, 2.0A, kbit/s, IEEE-802.3
 TECH_TOKEN_RE = re.compile(
     r"[a-zA-ZÀ-ỹ0-9]+(?:[-./][a-zA-ZÀ-ỹ0-9]+)*",
     re.UNICODE,
@@ -13,7 +14,7 @@ TECH_TOKEN_RE = re.compile(
 
 
 def normalize_nfc(text: str) -> str:
-    """Chuẩn hóa toàn bộ chuỗi về Unicode NFC và gom khoảng trắng thừa."""
+    """Chuẩn hóa toàn bộ chuỗi về Unicode NFC và gom khoảng trắng thừa về 1 dòng."""
     if not text:
         return ""
     normalized = unicodedata.normalize("NFC", text)

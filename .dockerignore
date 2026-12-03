@@ -22,3 +22,5 @@ logs/
 *.pdf
 *.tar
 *.tar.gz
+data/processed/*.bak
+data/processed/figures_tier3b*.json
