@@ -7,7 +7,7 @@ import sys
 
 from docx import Document
 
-DOCX_PATH = Path(r"D:\RAG_AI4I\LoTrinh_RAG_AI4Industry_2026_GiaiNhat_v2.2.docx")
+DOCX_PATH = Path(r"D:\RAG_AI4I\LoTrinh_RAG_AI4Industry_2026_GiaiNhat_v2.3.docx")
 
 
 def extract_all_text(doc: Document) -> tuple[str, list[list[list[str]]]]:
@@ -131,6 +131,36 @@ def main() -> int:
         errors.append("[Check 8] retriever.py missing self.cfg['retrieval']")
     if "1 ≤ft" in full_text:
         errors.append("[Check 8] Found broken LaTeX")
+
+    # 9. v2.3 checks (7 final patches)
+    forbidden_v23 = [
+        "Top-8 đoạn",
+        "(hoặc Đúng/Sai)",
+        "lambda: (lambda: urllib.request",
+    ]
+    for tok in forbidden_v23:
+        if tok in full_text:
+            errors.append(f"[Check 9] Found forbidden v2.3 string: {tok!r}")
+
+    p1_idx = full_text.find("Prompt 1: Luồng Nhanh")
+    p2_idx = full_text.find("Prompt 2: Luồng Nhanh")
+    if p1_idx == -1 or p2_idx == -1:
+        errors.append("[Check 9] Missing Prompt 1 or Prompt 2 section")
+    elif "{NEGATION_WARNING}" in full_text[p1_idx:p2_idx]:
+        errors.append("[Check 9] Prompt 1 still contains {NEGATION_WARNING}")
+
+    required_v23 = [
+        "COPY src/config_loader.py /app/src/config_loader.py",
+        "is_bf16_supported",
+        "self.emb_device",
+        "self.rr_device",
+        ".wslconfig",
+        "ENV_MODE=kaggle",
+        "truyền thông, đào tạo, nghiên cứu phi lợi nhuận",
+    ]
+    for req in required_v23:
+        if req not in full_text:
+            errors.append(f"[Check 9] Missing required v2.3 string: {req!r}")
 
     if errors:
         print(f"AUDIT FAILED ({len(errors)} errors):")
