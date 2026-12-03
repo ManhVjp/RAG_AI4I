@@ -1,0 +1,74 @@
+# Cấu hình hệ thống RAG AI4Industry Challenge 2026 (Luồng B - Runtime)
+# Tuân thủ tuyệt đối AGENT_RULES.md: BF16 (sm_80/sm_89), Offline, <= 7.0B params
+
+project:
+  name: "AI4Industry-2026-RAG"
+  offline_mode: true
+  max_total_params: 7000000000
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 1
+  log_level: "info"
+
+paths:
+  processed_dir: "data/processed"
+  chunks_file: "data/processed/chunks.jsonl"
+  indexes_dir: "data/indexes"
+  faiss_index: "data/indexes/faiss.index"
+  bm25_index: "data/indexes/bm25.pkl"
+  docstore_file: "data/indexes/docstore.jsonl"
+  models_dir: "models"
+  embedding_model_dir: "models/embedding"
+  reranker_model_dir: "models/reranker"
+  llm_model_dir: "models/llm"
+  ui_dir: "src/ui"
+  logs_dir: "logs"
+
+models:
+  embedding:
+    repo_id: "Qwen/Qwen3-Embedding-0.6B"
+    local_dir: "models/embedding"
+    dtype: "bfloat16"
+    max_length: 1024
+    batch_size: 32
+    device: "cuda"
+  reranker:
+    repo_id: "Qwen/Qwen3-Reranker-0.6B"
+    local_dir: "models/reranker"
+    dtype: "bfloat16"
+    max_length: 2048
+    batch_size: 16
+    device: "cuda"
+  llm:
+    repo_id: "Qwen/Qwen3-4B"
+    local_dir: "models/llm"
+    dtype: "bfloat16"
+    gpu_memory_utilization: 0.72
+    max_model_len: 8192
+    enable_prefix_caching: true
+    enforce_eager: false
+    tensor_parallel_size: 1
+
+retrieval:
+  top_k_dense: 30
+  top_k_bm25: 30
+  rrf_k: 60
+  top_k_rerank: 15
+  top_k_final: 4
+  mmr_lambda: 0.75
+  max_chunks_per_parent: 2
+  fast_word_budget: 1100
+  deep_word_budget: 2200
+
+routing:
+  fast_path_confidence_threshold: 0.88
+  rerank_min_score: 0.65
+  rerank_min_score_with_0b: 0.55
+  rerank_min_margin: 0.10
+  semantic_guard_cosine: 0.985
+  fast_path_max_tokens: 1
+  deep_path_max_tokens: 180
+  temperature: 0.0
+  request_timeout_sec: 80

@@ -1,0 +1,27 @@
+# Dữ liệu thô, index nhị phân & trọng số mô hình nặng
+data/raw/
+data/indexes/
+models/
+logs/
+
+# Tập tin dung lượng lớn & đóng gói
+*.pdf
+*.tar
+*.tar.gz
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Môi trường Python & IDE
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

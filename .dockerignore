@@ -1,0 +1,24 @@
+# Git & môi trường phát triển
+.git/
+.gitignore
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+
+# Luồng A (chỉ chạy ở nhà, TUYỆT ĐỐI KHÔNG đóng vào Docker)
+data/raw/
+data/processed/raw_ocr.md
+data/processed/clean_ocr.md
+data/processed/ocr_pages/
+src/ingestion/
+src/preprocessing/
+src/indexing/
+
+# Logs & tập tin gốc/đóng gói không cần trong runtime
+logs/
+*.pdf
+*.tar
+*.tar.gz

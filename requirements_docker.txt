@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+pyyaml
+pydantic
+rank-bm25
+sympy
+numpy
+huggingface-hub
+pytest
+tqdm
+faiss-cpu
+transformers>=4.51.0
+accelerate
+vllm>=0.8.5
