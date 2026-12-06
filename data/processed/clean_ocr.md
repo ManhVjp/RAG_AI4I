@@ -51,7 +51,7 @@ Tốc độ phát triển nhanh chóng của công nghệ vi điện tử, kỹ 
 
 "Mạng truyền thông công nghiệp" cũng như "Công nghệ bus trường" không phải là một lĩnh vực kỹ thuật hoàn toàn mới, mà thực chất là các công nghệ được kế thừa, chất lọc và phát triển từ kỹ thuật truyền thông nói chung cho phù hợp với các yêu cầu trong công nghiệp. Điều này thể hiện ở chỗ, mỗi một người hoạt động trong lĩnh vực điều khiển - tự động hóa đều cũng đã biết ít nhiều về nó, có thể nói về nó, ngay cả khi chưa đọc một cuốn sách cụ thể nào về mạng truyền thông công nghiệp, về công nghệ bus trường. Từ hơn một thập kỷ nay, công nghệ bus trường đã trở nên không thể thiếu được trong các hệ thống điều khiển và giám sát hiện đại. Song, thực tế người sử dụng trong công nghiệp thường gặp phải hàng loạt các vấn đề khác nhau - mặc dù rất cơ bản - nhưng không được đề cập ở các tài liệu thuộc lĩnh vực mạng truyền thông phổ thông (mạng máy tính, mạng viễn thông).
 
-Vấn đề đặt ra trước tiên khi xây dựng một giải pháp tự động hóa không còn là nên hay không nên, mà là lựa chọn hệ thống mạng truyền thông nào cho phù hợp với yêu cầu và nhiệm vụ của ứng dụng thực tế. Ví dụ, giải pháp bus trường nào có thể thỏa mãn yêu cầu về cấu trúc hệ thống và tính năng thời gian thực của ứng dụng? Hơn nữa, để so sánh hai hệ thống phải dựa trên cơ sở kỹ thuật nào? Tiếp theo là bài toán đặt câu hình, tham số và đưa hệ thống đi vào vận hành. Chậm nhất là khi các đèn báo lỗi trên các module đỏ hàng loạt, người làm công việc tích hợp hệ thống sẽ thấy rằng không thể tìm thấy một cách nhanh chóng lời giải thích thỏa đáng ở các tài liệu hướng dẫn cũng như qua đường dây hỗ trợ nóng của nhà cung cấp thiết bị mạng.
+Vấn đề đặt ra trước tiên khi xây dựng một giải pháp tự động hóa không còn là nên hay không nên, mà là lựa chọn hệ thống mạng truyền thông nào cho phù hợp với yêu cầu và nhiệm vụ của ứng dụng thực tế. Ví dụ, giải pháp bus trường nào có thể thỏa mãn yêu cầu về cấu trúc hệ thống và tính năng thời gian thực của ứng dụng? Hơn nữa, để so sánh hai hệ thống phải dựa trên cơ sở kỹ thuật nào? Tiếp theo là bài toán đặt cấu hình, tham số và đưa hệ thống đi vào vận hành. Chậm nhất là khi các đèn báo lỗi trên các module đỏ hàng loạt, người làm công việc tích hợp hệ thống sẽ thấy rằng không thể tìm thấy một cách nhanh chóng lời giải thích thỏa đáng ở các tài liệu hướng dẫn cũng như qua đường dây hỗ trợ nóng của nhà cung cấp thiết bị mạng.
 
 Cuốn sách được xây dựng trên cơ sở nội dung bài giảng cho sinh viên những năm cuối của ngành Điều khiển Tự động (ĐHBK Hà Nội), một mặt
 
@@ -137,17 +137,13 @@ ix
 
 <!-- PAGE: 8 -->
 
-# Nội dung sách
-
-## Chương 2: Giao tiếp dữ liệu
-
-### 2.5 Token Passing
+### 2.5.4 Token Passing
 - Trang: 60
 
-### 2.5.1 CSMA/CD
+### 2.5.5 CSMA/CD
 - Trang: 62
 
-### 2.5.2 CSMA/CA
+### 2.5.6 CSMA/CA
 - Trang: 65
 
 ### 2.6 Bảo toàn dữ liệu
@@ -193,6 +189,7 @@ ix
 - Trang: 100
 
 ## Chương 3: Các thành phần hệ thống mạng
+102
 
 ### 3.1 Phương tiện truyền dẫn
 - Trang: 102
@@ -344,6 +341,7 @@ ix
 184
 
 ### 4.4.3 Cấu trúc bức điện
+186
 
 <!-- PAGE: 10 -->
 
@@ -354,7 +352,8 @@ ix
 | 4.4.5 Modbus Plus | 190 |
 | 4.4.6 Ghi chú và tài liệu tham khảo | 192 |
 
-## INTERBUS
+## 4.5 INTERBUS
+193
 
 | 4.5.1 Kiến trúc giao thức | 193 |
 | --- | --- |
@@ -364,18 +363,20 @@ ix
 | 4.5.5 Dịch vụ giao tiếp | 200 |
 | 4.5.6 Ghi chú và tài liệu tham khảo | 201 |
 
-## AS-I
+## 4.6 AS-i
+203
 
-| 4.6.1 Kiến trúc giao thức | 203 |
+| 4.6.1 Kiến trúc giao thức | 204 |
 | --- | --- |
-| 4.6.2 Cấu trúc mạng và cấp truyền | 204 |
-| 4.6.3 Cơ chế giao tiếp | 205 |
+| 4.6.2 Cấu trúc mạng và cáp truyền | 205 |
+| 4.6.3 Cơ chế giao tiếp | 207 |
 | 4.6.4 Cấu trúc bức điện | 207 |
 | 4.6.5 Mã hóa bit | 208 |
 | 4.6.6 Bảo toàn dữ liệu | 210 |
 | 4.6.7 Ghi chú và tài liệu tham khảo | 211 |
 
-## Foundation Fieldbus
+## 4.7 Foundation Fieldbus
+212
 
 | 4.7.1 Kiến trúc giao thức | 212 |
 | --- | --- |
@@ -386,7 +387,8 @@ ix
 | 4.7.6 Khối chức năng ứng dụng | 220 |
 | 4.7.7 Ghi chú và tài liệu tham khảo | 223 |
 
-## Ethernet
+## 4.8 Ethernet
+224
 
 | 4.8.1 Kiến trúc giao thức | 224 |
 | --- | --- |
@@ -404,8 +406,10 @@ ix
 <!-- PAGE: 11 -->
 
 # Chương 5: Một số vấn đề trong tích hợp hệ thống
+238
 
 ## 5.1 Thiết kế hệ thống mạng
+238
 ### 5.1.1 Phân tích yêu cầu
 238
 
@@ -413,6 +417,7 @@ ix
 239
 
 ## 5.2 Đánh giá và lựa chọn giải pháp mạng
+241
 ### 5.2.1 Đặc thù của cấp ứng dụng
 241
 
@@ -426,6 +431,7 @@ ix
 245
 
 ## 5.3 Một số chuẩn phần mềm tích hợp hệ thống
+246
 ### 5.3.1 Chuẩn IEC 61131-5
 246
 
@@ -436,14 +442,15 @@ ix
 253
 
 ## Danh mục thuật ngữ
+255
 
 <!-- PAGE: 12 -->
 
 # Danh mục hình vẽ
 
-| Hình vẽ | Mô tả |
+| Hình vẽ và nội dung | Trang |
 | --- | --- |
-| Hình 1.1: Nối dây truyền thông (a) và nối mạng công nghiệp (b) | 3 |
+| Hình 1.1: Nối dây truyền thống (a) và nối mạng công nghiệp (b) | 3 |
 | Hình 1.2: Mô hình phân cấp chức năng công ty sản xuất công nghiệp | 5 |
 | Hình 2.1: Vai trò của thông tin trong các hệ thống kỹ thuật | 11 |
 | Hình 2.2: Một số dạng tín hiệu thông dụng | 14 |
@@ -513,6 +520,7 @@ ix
 <!-- PAGE: 14 -->
 
 # **Hình 3.15:** Ví dụ cấu hình mạng PLC hỗn hợp
+117
 
 # **Hình 3.16:** Card giao diện PROFIBUS CP5412 (Siemens)
 119
@@ -608,10 +616,9 @@ ix
 187
 
 # **Hình 4.19:** Khung thông báo Modbus trên Modbus Plus
+191
 
 <!-- PAGE: 15 -->
-
-## Chương 4: Giao thức và mạng lưới
 
 ### Hình 4.20: Kiến trúc giao thức INTERBUS
 - 194
@@ -697,8 +704,6 @@ ix
 ### Hình 4.47: Một cấu hình dự phòng HSE tiêu biểu
 - 236
 
-## Chương 5: Giao tiếp mạng và giao thức
-
 ### Hình 5.1: Mô hình giao tiếp mạng theo IEC 61131
 - 247
 
@@ -756,37 +761,11 @@ Vậy, mạng truyền thông công nghiệp có vai trò quan trọng như th�
 
 <!-- TIER3B2_FIG_START: 18 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
+1. Định danh & Vị trí: Hình 1.1: Nối dây truyền thống (a) và nối mạng công nghiệp (b), Chương 1, Trang PDF 18 (trang sách 3).
+2. Thành phần & Cấu trúc trường/khối: Hai sơ đồ (a) và (b). (a) Các khối thiết bị nối với nhau bằng nhiều dây riêng. (b) Các khối thiết bị được ghép vào đường truyền chung. Hình không ghi tên loại thiết bị cụ thể.
 
-1. Định danh & Vị trí: Hình 1.1: Nối dây truyền thống (a) và nối mạng công nghiệp (b), Trang 18 (trang sách 3).
-
-2. Thành phần & Cấu trúc trường/khối:
-   - **(a) Nối dây truyền thống**:
-     - Các thiết bị công nghiệp được kết nối với nhau thông qua nhiều đường dây riêng biệt.
-     - Mỗi thiết bị có một đầu vào và đầu ra độc lập.
-
-   - **(b) Nối mạng công nghiệp**:
-     - Các thiết bị công nghiệp được kết nối với nhau thông qua một đường truyền duy nhất (bus).
-     - Tất cả các thiết bị chia sẻ cùng một đường truyền này.
-
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
-   - **(a) Nối dây truyền thống**:
-     - Mỗi thiết bị có một đường dây riêng để truyền dữ liệu.
-     - Có thể gây ra sự phức tạp về quản lý và bảo trì do lượng dây cáp lớn.
-
-   - **(b) Nối mạng công nghiệp**:
-     - Sử dụng bus làm đường truyền duy nhất cho tất cả các thiết bị.
-     - Giảm thiểu số lượng dây cáp cần sử dụng, giúp tiết kiệm chi phí và dễ dàng quản lý hơn.
-
-4. Thông số & Chú thích nguyên văn:
-   - **(a) Nối dây truyền thống**:
-     - "ghép nối và giao tiếp với các bộ điều khiển"
-     - "theo dõi, giám sát toàn bộ quá trình sản xuất"
-
-   - **(b) Nối mạng công nghiệp**:
-     - "nối mạng công nghiệp" 
-     - "đặc biệt là bus trường"
-     - "thay thế cách nối điểm-điểm cổ điển giữa các thiết bị công nghiệp"
-     - "như được minh họa trên Hình 1.1"
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Minh họa sự khác biệt giữa cách nối dây điểm-điểm cổ điển (tốn dây dẫn, phức tạp) và cách nối mạng công nghiệp/bus trường dùng chung một đường truyền giúp đơn giản hóa cấu trúc, tiết kiệm dây nối và nâng cao tính mở.
+4. Thông số & Chú thích nguyên văn: "a)", "b)"; "Hình 1.1: Nối dây truyền thống (a) và nối mạng công nghiệp (b)".
 <!-- TIER3B2_FIG_END: 18 -->
 
 <!-- PAGE: 19 -->
@@ -797,7 +776,7 @@ rộng phạm vi chức năng của hệ thống cũng dễ dàng hơn nhiều. 
 
 - Mở ra nhiều chức năng và khả năng ứng dụng mới của hệ thống: Sử dụng mạng truyền thông công nghiệp cho phép áp dụng các kiến trúc điều khiển mới như điều khiển phân tán, điều khiển phân tán với các thiết bị trường, điều khiển giám sát hoặc chẩn đoán lỗi từ xa qua Internet, tích hợp thông tin của hệ thống điều khiển và giám sát với thông tin điều hành sản xuất và quản lý công ty.
 
-Có thể nói, mạng truyền thông công nghiệp đã làm thay đổi hẳn tư duy về thiết kế và tích hợp hệ thống. Ưu thế của giải pháp dùng mạng công nghiệp không nằm ở phương diện kỹ thuật, mà còn ở khía cạnh hiệu quả kinh tế. Chính vì vậy, ứng dụng của nó rộng rãi trong hầu hết các lĩnh vực công nghiệp, như điều khiển quá trình, tự động hóa xí nghiệp, tự động hóa tòa nhà, điều khiển giao thông, v.v... Trong điều khiển quá trình, các hệ thống bus trường đã dần thay thế các mạch dòng tương tự (current loop) 4-20mA. Trong các hệ thống tự động hóa xí nghiệp hoặc tự động hóa tòa nhà, một số lượng lớn các phần tử trung gian được bỏ qua nhờ các hệ bus ghép nối trực tiếp các thiết bị cảm biến và chấp hành. Nói tóm lại, sử dụng mạng truyền thông công nghiệp là không thể thiếu được trong việc tích hợp các hệ thống tự động hóa hiện đại.
+Có thể nói, mạng truyền thông công nghiệp đã làm thay đổi hẳn tư duy về thiết kế và tích hợp hệ thống. Ưu thế của giải pháp dùng mạng công nghiệp không những nằm ở phương diện kỹ thuật, mà còn ở khía cạnh hiệu quả kinh tế. Chính vì vậy, ứng dụng của nó rộng rãi trong hầu hết các lĩnh vực công nghiệp, như điều khiển quá trình, tự động hóa xí nghiệp, tự động hóa tòa nhà, điều khiển giao thông, v.v... Trong điều khiển quá trình, các hệ thống bus trường đã dần thay thế các mạch dòng tương tự (current loop) 4-20mA. Trong các hệ thống tự động hóa xí nghiệp hoặc tự động hóa tòa nhà, một số lượng lớn các phần tử trung gian được bỏ qua nhờ các hệ bus ghép nối trực tiếp các thiết bị cảm biến và chấp hành. Nói tóm lại, sử dụng mạng truyền thông công nghiệp là không thể thiếu được trong việc tích hợp các hệ thống tự động hóa hiện đại.
 
 ## 1.3 Phân loại và đặc trưng các hệ thống MCN
 Để sắp xếp, phân loại và phân tích đặc trưng các hệ thống mạng truyền thông công nghiệp, ta dựa vào mô hình phân cấp quen thuộc cho các công ty, xí nghiệp sản xuất. Với loại mô hình này, các chức năng được phân thành nhiều cấp khác nhau, như được minh họa trên Hình 1.2.
@@ -805,14 +784,9 @@ Có thể nói, mạng truyền thông công nghiệp đã làm thay đổi hẳ
 <!-- PAGE: 20 -->
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 1.2: Mô hình phân cấp chức năng công ty sản xuất công nghiệp, Chương 1, Trang 20 (trang sách 5).
-2. Thành phần & Cấu trúc trường/khối:
-   - Hình tháp phân cấp gồm 5 cấp chức năng (từ trên xuống dưới) và 4 cấp mạng truyền thông tương ứng (cột bên phải):
-     1) Quản lý công ty <-> Mạng công ty
-     2) Điều hành sản xuất <-> Mạng xí nghiệp
-     3) Điều khiển giám sát <-> Bus hệ thống / Bus quá trình / Bus điều khiển
-     4) Điều khiển <-> Bus hệ thống / Bus quá trình / Bus điều khiển (nối giữa Điều khiển giám sát và Điều khiển) và Bus trường / Bus thiết bị / Bus cảm biến-chấp hành (nối xuống cấp dưới)
-     5) Chấp hành <-> Bus trường / Bus thiết bị / Bus cảm biến/chấp hành
+1. Định danh & Vị trí: Hình 1.2: Mô hình phân cấp chức năng công ty sản xuất công nghiệp, Chương 1, Trang PDF 20 (trang sách 5).
+2. Thành phần & Cấu trúc trường/khối: Hình tháp có năm cấp từ trên xuống: Quản lý công ty; Điều hành sản xuất; Điều khiển giám sát; Điều khiển; Chấp hành. Bốn vùng mạng nằm giữa các cấp liền kề theo thứ tự: Mạng công ty; Mạng xí nghiệp; Bus hệ thống / Bus quá trình / Bus điều khiển; Bus trường / Bus thiết bị / Bus cảm biến/chấp hành.
+
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Càng xuống các cấp dưới, yêu cầu về độ nhanh nhạy và thời gian phản ứng càng cao (thời gian thực); càng lên các cấp trên, lượng thông tin cần trao đổi và xử lý càng lớn nhưng yêu cầu phản ứng thời gian giảm dần. Từ cấp điều khiển giám sát trở xuống thường dùng thuật ngữ "bus" thay cho "mạng".
 4. Thông số & Chú thích nguyên văn: "Quản lý công ty", "Điều hành sản xuất", "Điều khiển giám sát", "Điều khiển", "Chấp hành"; "Mạng công ty", "Mạng xí nghiệp", "Bus hệ thống / Bus quá trình / Bus điều khiển", "Bus trường / Bus thiết bị / Bus cảm biến/chấp hành"; "Hình 1.2: Mô hình phân cấp chức năng công ty sản xuất công nghiệp".
 
@@ -892,7 +866,7 @@ cách khác chỉ là hạ tầng cơ sở cho việc giao tiếp giữa các th
 
 Tổng quan về các hệ thống bus dùng trong tự động hóa được trình bày khá đầy đủ trong [1] hoặc [2]. Một nguồn tài liệu thuận tiện là các trang trên Internet. Phần lớn các hệ thống mạng công nghiệp đều có các trang Web riêng, như được liệt kê ở cuối mỗi chương mục tương ứng. Các nhà sản xuất thiết bị cũng thường cung cấp các tài liệu kỹ thuật liên quan tới hệ thống bus mình hỗ trợ, tuy thuật ngữ sử dụng khó có sự thống nhất và tính thông tin ở mỗi tài liệu cũng rất khác nhau.
 
-Khái niệm bus trường được định nghĩa, giải thích trong nhiều tài liệu, tuy nhiên không cố sự thống nhất. Cũng như vậy, mô hình phân cấp chức năng được đề cập nhiều, song cách phân cấp và gọi tên các cấp tương đối đa dạng, bạn đọc có thể tham khảo [3], [4] và [5].
+Khái niệm bus trường được định nghĩa, giải thích trong nhiều tài liệu, tuy nhiên không có sự thống nhất. Cũng như vậy, mô hình phân cấp chức năng được đề cập nhiều, song cách phân cấp và gọi tên các cấp tương đối đa dạng, bạn đọc có thể tham khảo [3], [4] và [5].
 
 ## Tài liệu tham khảo
 
@@ -925,17 +899,10 @@ Thông tin là thước đo mức nhận thức, sự hiểu biết về một v
 <!-- TIER3B2_FIG_START: 26 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
 
-1. Định danh & Vị trí: Hình 2.1: Vai trò của thông tin trong các hệ thống kỹ thuật, Trang 26 (trang sách 11).
+1. Định danh & Vị trí: Hình 2.1: Vai trò của thông tin trong các hệ thống kỹ thuật, Trang PDF 26 (trang sách 11).
 
-2. Thành phần & Cấu trúc trường/khối:
-   - Từ trái sang phải và từ trên xuống dưới:
-     * Vật chất
-     * Năng lượng
-     * Thông tin
-     * Hệ Thống Kỹ Thuật
-     * Vật chất
-     * Năng lượng
-     * Thông tin
+2. Thành phần & Cấu trúc trường/khối: Ba nhãn vật chất, năng lượng, thông tin ở bên trái; mũi tên hướng phải vào khối HỆ THỐNG KỸ THUẬT. Mũi tên từ khối hướng phải đến ba nhãn vật chất, năng lượng, thông tin ở bên phải.
+
 
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
    - Hình minh họa vai trò của thông tin trong các hệ thống kỹ thuật.
@@ -991,7 +958,7 @@ Thực ra, các đường biểu diễn tín hiệu trên Hình 2.2b, c và d ch
 Việc sử dụng các dạng tín hiệu khác nhau cũng là để thể hiện thông tin phục vụ những mục đích sử dụng khác nhau. Khi các giá trị tham số thông tin của một tín hiệu được biểu diễn bằng mã nhị phân, thì dạng tín hiệu đặc biệt này được gọi là tín hiệu số. Nói một cách khác, tín hiệu số dùng để truyền tải thông tin đã được mã hóa nhị phân. Với tín hiệu số, ta chỉ cần phân biệt giữa hai trạng thái của tín hiệu ứng với các bit 0 và 1, vì vậy sẽ hạn chế được một cách hiệu quả sự sai lệch thông tin bởi sự tác động của nhiễu.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.2: Một số dạng tín hiệu thông dụng, Chương 2, Trang 29 (trang sách 14).
+1. Định danh & Vị trí: Hình 2.2: Một số dạng tín hiệu thông dụng, Chương 2, Trang PDF 29 (trang sách 14).
 2. Thành phần & Cấu trúc trường/khối: Gồm 4 đồ thị theo hệ trục tọa độ biên độ y theo thời gian t:
    - a) Đồ thị đường cong hình sin trơn liên tục theo thời gian: Dạng tín hiệu: tương tự, liên tục; Tham số thông tin: Biên độ.
    - b) Đồ thị các xung rời rạc có chiều cao biến thiên liên tục theo đường bao hình sin: Dạng tín hiệu: tương tự, gián đoạn; Tham số thông tin: Biên độ xung.
@@ -1034,7 +1001,7 @@ Hình 2.3 minh họa nguyên tắc cơ bản của truyền thông. Thông tin c
 Trong quá trình mã hóa nguồn, dữ liệu mang thông tin thực dụng hay dữ liệu nguồn được bổ sung các thông tin phụ trợ cần thiết cho việc truyền dẫn, ví dụ địa chỉ bên gửi và bên nhận, kiểu dữ liệu, thông tin kiểm lỗi, v.v... Dữ liệu trước khi gửi đi cũng có thể được phân chia thành nhiều gói dữ liệu bức điện để phù hợp với phương pháp truyền, nén lại để tăng hiệu suất đường truyền, hoặc mã hóa bảo mật. Như vậy, lượng thông tin chứa đựng trong một tín hiệu sẽ nhiều hơn lượng thông tin thực dụng cần truyền tải.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.3: Nguyên tắc cơ bản của truyền thông, Chương 2, Trang 31 (trang sách 16).
+1. Định danh & Vị trí: Hình 2.3: Nguyên tắc cơ bản của truyền thông, Chương 2, Trang PDF 31 (trang sách 16).
 2. Thành phần & Cấu trúc trường/khối: Sơ đồ khối đối xứng gồm hai nhánh trái và phải nối qua khối trung tâm:
    - Nhánh trái: [Đối tác truyền thông] <--(mũi tên 2 chiều dọc)--> [Mã hóa/ Giải mã]
    - Giữa: [Mã hóa/ Giải mã (trái)] <--(mũi tên 2 chiều ngang)--> [Hệ thống truyền dẫn tín hiệu] <--(mũi tên 2 chiều ngang)--> [Mã hóa/ Giải mã (phải)]
@@ -1051,7 +1018,7 @@ Trong truyền thông công nghiệp, mã hóa đường truyền đồng nghĩa
 **mã hóa đường truyền có thể bao hàm việc điều biến tín hiệu và dồn kênh, cho phép truyền cùng một lúc nhiều nguồn thông tin và truyền tốc độ cao. Việc dồn kênh có thể thực hiện theo phương pháp phân chia tần số, phân chia thời gian hoặc phân chia mã.**
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.4: Ví dụ mã hóa bit, Chương 2, Trang 32 (trang sách 17).
+1. Định danh & Vị trí: Hình 2.4: Ví dụ mã hóa bit, Chương 2, Trang PDF 32 (trang sách 17).
 2. Thành phần & Cấu trúc trường/khối: Giản đồ xung gồm 8 nhịp bit đều đặn theo trục ngang, từ trái sang phải mang dãy bit: `0 1 1 0 1 0 0 1`. Trên hình vẽ, mức thấp ứng với bit `0` và mức cao ứng với bit `1` (mỗi nhịp chia đều theo các vạch dọc đồng bộ).
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Minh họa mã hóa đường truyền (mã hóa bit) phát tín hiệu theo nhịp đều đặn, mỗi nhịp ứng với 1 bit để bên nhận phân biệt ranh giới giữa các bit kế tiếp nhau (đồng bộ hóa). (Lưu ý: phần văn bản trang trước nêu ví dụ quy ước ngược lại bit 0 mức cao, bit 1 mức thấp, còn hình vẽ minh họa dãy bit `0 1 1 0 1 0 0 1` với 0 ở mức thấp và 1 ở mức cao.)
 4. Thông số & Chú thích nguyên văn: Dãy bit: `0 1 1 0 1 0 0 1`; "Hình 2.4: Ví dụ mã hóa bit".
@@ -1074,7 +1041,7 @@ modulation, tuy nhiên tùy theo ngữ cảnh mà được hiểu theo hai nghĩ
 
 Thời gian cần để truyền một tập dữ liệu, ví dụ một ký tự, phụ thuộc vào hai yếu tố là tốc độ baud và phương pháp mã hóa bit. Tốc độ baud được định nghĩa là số lần tín hiệu thay đổi giá trị tham số thông tin (ví dụ biên độ) trong một giây và có đơn vị là Baud. Do hầu hết các hệ thống truyền dữ liệu hoạt động theo nhịp tuần hoàn, tốc độ baud tương đương với tần số nhịp của hệ thống thu phát. Cũng cần lưu ý rằng, đối với nhiều phương pháp mã hóa bit, tín hiệu không bắt buộc phải thay đổi trạng thái trong mỗi nhịp, vì thế khái niệm tốc độ baud không hoàn toàn chính xác. Thay vào đó, người ta sử dụng các khái niệm tốc độ truyền hay tốc độ bit.
 
-Tốc độ truyền hay tốc độ bit được tính bằng số bit dữ liệu được truyền đi trong một giây, tính bằng bit/s hoặc bps (bit per second). Nếu tần số nhịp được ký hiệu là f và số bit truyền đi trong một nhịp là n, số bit được truyền đi trong một giây sẽ là v = f * n. Như vậy, có hai cách để tăng tốc độ truyền tải là tăng tần số nhịp hoặc tăng số bit truyền đi trong một nhịp. Nếu mỗi nhịp chỉ có một bit duy nhất được truyền đi thì v = f. Như vậy, chỉ đối với các phương pháp mã hóa bit sử dụng hai trạng tín hiệu, và trạng thái tín hiệu thay đổi luân phiên sau mỗi nhịp thì tốc độ bit mới tương đương với tốc độ baud, hay 1Baud tương đương với 1bit/s.
+Tốc độ truyền hay tốc độ bit được tính bằng số bit dữ liệu được truyền đi trong một giây, tính bằng bit/s hoặc bps (bit per second). Nếu tần số nhịp được ký hiệu là f và số bit truyền đi trong một nhịp là n, số bit được truyền đi trong một giây sẽ là v = f * n. Như vậy, có hai cách để tăng tốc độ truyền tải là tăng tần số nhịp hoặc tăng số bit truyền đi trong một nhịp. Nếu mỗi nhịp chỉ có một bit duy nhất được truyền đi thì v = f. Như vậy, chỉ đối với các phương pháp mã hóa bit sử dụng hai trạng thái tín hiệu, và trạng thái tín hiệu thay đổi luân phiên sau mỗi nhịp thì tốc độ bit mới tương đương với tốc độ baud, hay 1Baud tương đương với 1bit/s.
 
 Cần phân biệt giữa tốc độ truyền thông tin hữu ích và tốc độ truyền thông tin tổng thể. Một thông tin cần truyền đi (thông tin hữu ích) sẽ mã hóa nguồn, tức được đóng gói và bổ sung các thông tin phụ trợ cần thiết cho việc truyền tải (overhead). Vì vậy tốc độ truyền thông tin tổng thể có thể lớn hơn rất nhiều so với tốc độ truyền thông tin hữu ích, phụ thuộc vào hệ thống truyền thông. Thực tế, tốc độ truyền thông tin hữu ích rất khó xác định được một cách chính xác.
 
@@ -1149,7 +1116,7 @@ Phương pháp truyền bit song song (Hình 2.5a) được dùng phổ biến t
 Với phương pháp truyền bit nối tiếp, từng bit được chuyển đi một cách tuần tự qua một đường truyền duy nhất (Hình 2.5b). Tuy tốc độ bit vì thế bị hạn chế, nhưng cách thực hiện lại đơn giản, độ tin cậy của dữ liệu cao. Tất cả các mạng truyền thông công nghiệp đều sử dụng phương pháp truyền này.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.5: Truyền bit song song (a) và truyền bit nối tiếp (b), Chương 2, Trang 36 (trang sách 21).
+1. Định danh & Vị trí: Hình 2.5: Truyền bit song song (a) và truyền bit nối tiếp (b), Chương 2, Trang PDF 36 (trang sách 21).
 2. Thành phần & Cấu trúc trường/khối:
    - (a) Truyền bit song song: 8 đường dây dẫn song song đặt chồng từ trên xuống dưới, tại cùng một thời điểm truyền đồng thời 8 bit (từ trên xuống): `1, 0, 0, 1, 0, 1, 0, 1` theo mũi tên từ trái sang phải.
    - (b) Truyền bit nối tiếp: 1 đường dây dẫn duy nhất truyền tuần tự từng bit của chuỗi `10010101` nối đuôi nhau theo một mũi tên từ trái sang phải.
@@ -1163,7 +1130,7 @@ Một mạng truyền thông công nghiệp có nhiệm vụ kết nối các th
 ## Nguyên tắc truyền bit nối tiếp
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.6: Nguyên tắc truyền bit nối tiếp, Chương 2, Trang 37 (trang sách 22).
+1. Định danh & Vị trí: Hình 2.6: Nguyên tắc truyền bit nối tiếp, Chương 2, Trang PDF 37 (trang sách 22).
 2. Thành phần & Cấu trúc trường/khối: Sơ đồ hai trạm đối xứng nối qua [Kênh truyền dẫn]:
    - Trạm trái (từ trên xuống dưới): Bus nội bộ (mũi tên 2 chiều) <-> [Bộ chuyển đổi Song song / Nối tiếp] <-> (mũi tên 2 chiều) <-> [Mã hóa/ Giải mã] <-> (mũi tên 2 chiều chữ L) <-> [Kênh truyền dẫn].
    - Trạm phải (từ dưới lên trên): [Kênh truyền dẫn] <-> [Mã hóa/ Giải mã] <-> [Bộ chuyển đổi Song song / Nối tiếp] <-> Bus nội bộ.
@@ -1174,7 +1141,7 @@ Một mạng truyền thông công nghiệp có nhiệm vụ kết nối các th
 
 Sự phân biệt giữa chế độ truyền đồng bộ và không đồng bộ chỉ liên quan tới phương thức truyền bit nối tiếp. Vấn đề đặt ra ở đây là việc đồng bộ hóa giữa bên gửi và bên nhận dữ liệu, tức là vấn đề làm thế nào để bên nhận biết khi nào một tín hiệu trên đường truyền mang dữ liệu gửi và khi nào không.
 
-Trong chế độ truyền đồng bộ, các đối tác truyền thông làm việc theo cùng một nhịp, tức với cùng tần số và độ lệch pha cố định. Có thể qui định một trạm có vai trò tạo nhịp và dùng một đường dây riêng mang nhịp đồng bộ cho các trạm khác. Biện pháp kinh tế hơn là dùng một phương pháp mã hóa bit thích hợp để bên nhận có thể tái tạo nhịp đồng bộ từ chính tín hiệu mang dữ liệu. Nếu phương pháp mã hóa bit không cho phép như vậy, thì có thể dùng kỹ thuật đóng gói dữ liệu và bổ sung một dây bit mang thông tin đồng bộ hóa vào phần đầu mỗi gói dữ liệu. Lưu ý rằng, bên gửi và bên nhận chỉ cần hoạt động đồng bộ trong khi trao đổi dữ liệu.
+Trong chế độ truyền đồng bộ, các đối tác truyền thông làm việc theo cùng một nhịp, tức với cùng tần số và độ lệch pha cố định. Có thể qui định một trạm có vai trò tạo nhịp và dùng một đường dây riêng mang nhịp đồng bộ cho các trạm khác. Biện pháp kinh tế hơn là dùng một phương pháp mã hóa bit thích hợp để bên nhận có thể tái tạo nhịp đồng bộ từ chính tín hiệu mang dữ liệu. Nếu phương pháp mã hóa bit không cho phép như vậy, thì có thể dùng kỹ thuật đóng gói dữ liệu và bổ sung một dãy bit mang thông tin đồng bộ hóa vào phần đầu mỗi gói dữ liệu. Lưu ý rằng, bên gửi và bên nhận chỉ cần hoạt động đồng bộ trong khi trao đổi dữ liệu.
 
 Với chế độ truyền không đồng bộ, bên gửi và bên nhận không làm việc theo một nhịp chung. Dữ liệu trao đổi thường được chia thành từng nhóm 7 hoặc 8 bit, gọi là ký tự. Các ký tự được chuyển đi vào những thời điểm không đồng đều, vì vậy cần thêm hai bit để đánh dấu khởi đầu và kết thúc cho mỗi ký tự. Việc đồng bộ hóa được thực hiện với từng ký tự. Ví dụ, các mạch UART (Universal Asynchronous Receiver/Transmitter) thông dụng dùng bức điện 11 bit, bao gồm 8 bit ký tự, 2 bit khởi đầu cũng như kết thúc và 1 bit kiểm tra lỗi chẵn lẻ.
 
@@ -1184,10 +1151,10 @@ Với chế độ truyền không đồng bộ, bên gửi và bên nhận khôn
 
 Tương tự như các đường giao thông, một đường truyền dữ liệu có khả năng hoặc làm việc dưới chế độ một chiều, hai chiều toàn phần hoặc hai chiều gián đoạn, như Hình 2.7 minh họa. Chế độ truyền này ít phụ thuộc vào tính chất vật lý của môi trường truyền dẫn, mà phụ thuộc vào phương pháp truyền dẫn tín hiệu, chuẩn truyền dẫn (RS-232, RS-422, RS-485, ...) và vào cấu hình của hệ thống truyền dẫn.
 
-Trong chế độ truyền một chiều, thông tin chỉ được chuyển đi theo một chiều, một trạm chỉ có thể đóng vai trò hoặc bên phát (transmitter) hoặc bên nhận thông tin (receiver) trong suốt quá trình giao tiếp. Có thể nếu một vài ví dụ trong kỹ thuật máy tính sử dụng chế độ truyền này như giao diện giữa bàn phím, chuột hoặc màn hình với máy tính. Các hệ thống phát thanh và truyền hình cũng là những ví dụ tiêu biểu. Hiển nhiên, chế độ truyền một chiều hầu như không có vai trò đối với mạng công nghiệp.
+Trong chế độ truyền một chiều, thông tin chỉ được chuyển đi theo một chiều, một trạm chỉ có thể đóng vai trò hoặc bên phát (transmitter) hoặc bên nhận thông tin (receiver) trong suốt quá trình giao tiếp. Có thể nêu một vài ví dụ trong kỹ thuật máy tính sử dụng chế độ truyền này như giao diện giữa bàn phím, chuột hoặc màn hình với máy tính. Các hệ thống phát thanh và truyền hình cũng là những ví dụ tiêu biểu. Hiển nhiên, chế độ truyền một chiều hầu như không có vai trò đối với mạng công nghiệp.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.7: Truyền simplex, half-duplex và duplex, Chương 2, Trang 38 (trang sách 23).
+1. Định danh & Vị trí: Hình 2.7: Truyền simplex, half-duplex và duplex, Chương 2, Trang PDF 38 (trang sách 23).
 2. Thành phần & Cấu trúc trường/khối: Gồm 3 sơ đồ từ trên xuống dưới:
    - a) Simplex: [Bộ phát] ---(mũi tên nét liền sang phải, dữ liệu `10110101`)---> [Bộ thu].
    - b) Half-duplex: [Bộ thu phát] ---(mũi tên nét liền sang phải, `10110101`)---> [Bộ thu phát]; bên dưới là <---(mũi tên nét đứt sang trái)--- biểu thị truyền luân phiên từng chiều.
@@ -1215,7 +1182,7 @@ Trong một số trường hợp, dải tần cơ sở không tương thích tro
 
 <!-- PAGE: 40 -->
 
-**hợp - gọi là dải mang. Dải tần này thường lớn hơn nhiều so với tần số nhịp. Dữ liệu cần truyền tải sẽ dùng để điều chế tần số, biên độ hoặc pha của tín hiệu mang. Bên nhận sẽ thực hiện quá trình giải điều chế để hồi phục thông tin nguồn. Khác với truyền tải dải rộng nếu dưới đây, phương thức truyền tải dải mang chỉ áp dụng cho một kênh truyền tin duy nhất, giống như truyền tải dải cơ sở.**
+**hợp - gọi là dải mang. Dải tần này thường lớn hơn nhiều so với tần số nhịp. Dữ liệu cần truyền tải sẽ dùng để điều chế tần số, biên độ hoặc pha của tín hiệu mang. Bên nhận sẽ thực hiện quá trình giải điều chế để hồi phục thông tin nguồn. Khác với truyền tải dải rộng nêu dưới đây, phương thức truyền tải dải mang chỉ áp dụng cho một kênh truyền tin duy nhất, giống như truyền tải dải cơ sở.**
 
 ## Truyền tải dải rộng
 
@@ -1274,30 +1241,16 @@ Tuy nhiên việc dùng chung một đường dẫn đòi hỏi một phương p
 <!-- TIER3B2_FIG_START: 43 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
 
-1. Định danh & Vị trí: Hình 2.8: Các cấu trúc dạng bus, Trang 43 (trang sách 28).
+1. Định danh & Vị trí: Hình 2.8: Các cấu trúc dạng bus, Trang PDF 43 (trang sách 28).
 
-2. Thành phần & Cấu trúc trường/khối:
+2. Thành phần & Cấu trúc trường/khối: 
+   - a) Daisy-chain: bốn khối thiết bị nối qua các đoạn dây dẫn; không vẽ chiều truyền bắt buộc.
+   - b) trunk-line/drop-line: một đường trục và ba đường nhánh nối các thiết bị.
+   - c) Mạch vòng không tích cực: đường dẫn khép kín, tám khối thiết bị nối vào đường dẫn.
 
-   - a) Daisy-chain:
-     * Các đoạn dây dẫn
 
-   - b) trunk-line/drop-line:
-     * trunk-line
-     * drop-line
-     * drop-line
-     * drop-line
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Ba dạng bố trí vật lý của bus: nối chuỗi, đường trục/đường nhánh và mạch vòng không tích cực.
 
-   - c) Mạch vòng không tích cực:
-     * Các thành viên mạng được gửi tín hiệu
-     * Các thành viên khác chỉ có quyền nhận
-
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
-
-   - a) Daisy-chain: Kết nối các thiết bị theo chuỗi, mỗi thiết bị chỉ nhận tín hiệu từ thiết bị trước và truyền cho thiết bị sau.
-
-   - b) trunk-line/drop-line: Sử dụng một đường trục để truyền dữ liệu giữa các thiết bị, với các mạch phụ (drop-line) để kết nối đến các thiết bị cụ thể.
-
-   - c) Mạch vòng không tích cực: Một hệ thống mạng sử dụng một đường trục duy nhất mà các thiết bị có thể truy cập vào bất kỳ thời điểm nào, nhưng chỉ có một thành viên được phép gửi tín hiệu tại một thời điểm nhất định.
 
 4. Thông số & Chú thích nguyên văn:
 
@@ -1335,12 +1288,14 @@ ngăn cách mạch vòng ra làm hai phần, và tín hiệu chỉ được truy
 ## Cấu trúc mạch vòng
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.9: Cấu trúc mạch vòng, Chương 2, Trang 45 (trang sách 30).
+1. Định danh & Vị trí: Hình 2.9: Cấu trúc mạch vòng, Chương 2, Trang PDF 45 (trang sách 30).
 2. Thành phần & Cấu trúc trường/khối: Gồm hai sơ đồ mạch vòng khép kín truyền tín hiệu một chiều theo mũi tên vòng tròn ở tâm (chiều kim đồng hồ):
    - a) Không có điều khiển trung tâm: 8 khối trạm bình đẳng nối nối tiếp thành vòng tròn khép kín (liên kết điểm-điểm giữa hai trạm kế cận), ở tâm có mũi tên vòng theo chiều kim đồng hồ.
-   - b) Có điều khiển trung tâm: Vòng tròn gồm 7 khối trạm thường và 1 khối trạm chủ [Master] ở đỉnh trên, ở tâm có mũi tên vòng theo chiều kim đồng hồ.
+   - b) Có điều khiển trung tâm: Vòng tròn gồm 6 khối trạm thường và 1 khối trạm chủ [Master] ở đỉnh trên, ở tâm có mũi tên vòng theo chiều kim đồng hồ.
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Tín hiệu truyền theo một chiều quy định qua từng trạm liên tiếp; ở cấu trúc (a) các trạm tự phân chia kiểm soát đường dẫn, còn ở (b) trạm chủ Master kiểm soát việc truy nhập đường dẫn.
 4. Thông số & Chú thích nguyên văn: "a) Không có điều khiển trung tâm", "b) Có điều khiển trung tâm", "Master"; "Hình 2.9: Cấu trúc mạch vòng".
+
+Trên Hình 2.9 có hai kiểu mạch vòng được minh họa:
 
 - Với kiểu mạch vòng không có điều khiển trung tâm, các trạm đều bình đẳng như nhau trong quyền nhận và phát tín hiệu. Như vậy việc kiểm soát đường dẫn sẽ do các trạm tự phân chia.
 
@@ -1355,7 +1310,7 @@ Trong trường hợp thứ nhất, các trạm lân cận với điểm xảy r
 <!-- PAGE: 46 -->
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.10: Xử lý sự cố trong mạch vòng đúp, Chương 2, Trang 46 (trang sách 31).
+1. Định danh & Vị trí: Hình 2.10: Xử lý sự cố trong mạch vòng đúp, Chương 2, Trang PDF 46 (trang sách 31).
 2. Thành phần & Cấu trúc trường/khối: Gồm 2 sơ đồ mạch vòng kép gồm 8 trạm đánh số từ 1 đến 8 (theo chiều kim đồng hồ), có đường dây chính ngoài (chiều thuận) và đường dây dự phòng trong (chiều ngược):
    - a) By-pass sự cố đường dây giữa 1 và 2: Đứt đường dây giữa trạm 1 và trạm 2; hai trạm lân cận 1 và 2 tự đấu vòng chuyển mạch sang đường dây dự phòng phía trong, tạo thành mạch vòng khép kín nét đậm đi vòng qua chỗ đứt.
    - b) Đấu tắt do sự cố tại trạm 3: Trạm 3 bị hỏng; hai trạm lân cận (trạm 2 và trạm 4) tự động đấu tắt qua đường dây phụ, loại trạm 3 ra khỏi mạch vòng kín nét đậm (tạo cấu hình giống daisy-chain).
@@ -1363,7 +1318,7 @@ Trong trường hợp thứ nhất, các trạm lân cận với điểm xảy r
 4. Thông số & Chú thích nguyên văn: "a) By-pass sự cố đường dây giữa 1 và 2", "b) Đấu tắt do sự cố tại trạm 3", các trạm 1..8; "Hình 2.10: Xử lý sự cố trong mạch vòng đúp".
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.11: Sử dụng bộ chuyển mạch by-pass trong mạch vòng, Chương 2, Trang 46 (trang sách 31).
+1. Định danh & Vị trí: Hình 2.11: Sử dụng bộ chuyển mạch by-pass trong mạch vòng, Chương 2, Trang PDF 46 (trang sách 31).
 2. Thành phần & Cấu trúc trường/khối: Gồm 2 trạng thái đấu nối của [Thiết bị] với mạch vòng thông qua [Bộ chuyển mạch by-pass]:
    - a) Trước khi xảy ra sự cố: Tín hiệu đi vào [Bộ chuyển mạch by-pass], rẽ nhánh đi lên qua [Thiết bị] rồi quay xuống đi tiếp trên mạch vòng.
    - b) Sau khi xảy ra sự cố: Khi [Thiết bị] gặp sự cố, [Bộ chuyển mạch by-pass] tự động ngắt đường lên thiết bị và nối thẳng (ngắn mạch) đường truyền qua bên dưới, bỏ qua [Thiết bị].
@@ -1383,7 +1338,7 @@ Cấu trúc hình sao là một cấu trúc mạng có một trạm trung tâm q
 **Một nhược điểm tiếp theo của cấu trúc hình sao là tốn dây dẫn, nếu như khoảng trung bình giữa các trạm nhỏ hơn khoảng cách từ chúng tới trạm trung tâm. Tuy nhiên, trong các hệ thống viễn thông không thể tránh khỏi phải dùng cấu trúc này. Đối với mạng truyền thông công nghiệp, cấu trúc hình sao tìm thấy trong các phạm vi nhỏ, ví dụ các bộ chia, thường dùng vào mục đích mở rộng các cấu trúc khác. Lưu ý rằng, trong nhiều trường hợp một mạng cấu trúc hình sao về mặt vật lý lại có cấu trúc logic như một hệ bus, bởi các trạm vẫn có thể tự do liên lạc như không có sự tồn tại của trạm trung tâm. Chính các hệ thống mạng Ethernet công nghiệp ngày nay sử dụng phổ biến cấu trúc này kết hợp với kỹ thuật chuyển mạch và phương pháp truyền dẫn tốc độ cao.**
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.12: Cấu trúc hình sao, Chương 2, Trang 47 (trang sách 32).
+1. Định danh & Vị trí: Hình 2.12: Cấu trúc hình sao, Chương 2, Trang PDF 47 (trang sách 32).
 2. Thành phần & Cấu trúc trường/khối: Gồm 1 nút trung tâm đánh dấu `*` (trạm trung tâm tích cực hoặc thụ động) nằm ở giữa, nối trực tiếp điểm-điểm theo hình tia tới 6 trạm xung quanh (3 trạm phía trên và 3 trạm phía dưới).
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Mọi thành viên liên kết gián tiếp với nhau qua trạm trung tâm; sự cố ở trạm trung tâm làm tê liệt toàn mạng. Tuy liên kết vật lý là điểm-điểm nhưng logic có thể hoạt động như một hệ bus (như Ethernet công nghiệp kết hợp switch).
 4. Thông số & Chú thích nguyên văn: Hình vẽ nút trung tâm `*` nối 6 trạm; "Hình 2.12: Cấu trúc hình sao".
@@ -1397,11 +1352,11 @@ Cấu trúc hình sao là một cấu trúc mạng có một trạm trung tâm q
 muốn tăng số trạm cũng như phạm vi của một mạng đồng nhất có thể dùng các bộ lặp (repeater). Trong trường hợp các mạng con này hoàn toàn khác loại thì phải dùng tới các bộ liên kết mạng khác như bridge, router và gateway. Một số hệ thống cho phép xây dựng cấu trúc cây cho một mạng đồng nhất là LonWorks, DeviceNet và AS-i.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.13: Cấu trúc cây, Chương 2, Trang 48 (trang sách 33).
+1. Định danh & Vị trí: Hình 2.13: Cấu trúc cây, Chương 2, Trang PDF 48 (trang sách 33).
 2. Thành phần & Cấu trúc trường/khối: Sơ đồ phân cấp từ đường trục bus chính phía trên chia ra các nhánh/mạng con thông qua các thiết bị liên kết:
    - Nhánh trái trên đường trục: 3 trạm nối kiểu bus đường thẳng.
    - Giữa đường trục: khối [bộ nối] chia xuống một nhánh dọc (gồm 2 trạm + khối [bộ nối vòng] mở rộng ra 1 mạch vòng gồm 2 trạm), nối tiếp qua khối [bộ lặp] (repeater) trên trục chính.
-   - Nhánh phải trên đường trục: khối [bộ nối sao] chia ra 4 trạm theo cấu trúc hình sao.
+   - Nhánh phải trên đường trục: khối [bộ nối sao] chia ra 3 trạm theo cấu trúc hình sao (hai bên phải, một bên dưới).
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Cấu trúc cây là sự liên kết phân cấp nhiều mạng con (bus thẳng, mạch vòng, hình sao). Nếu các mạng con đồng nhất có thể dùng bộ nối tích cực hoặc bộ lặp (LonWorks, DeviceNet, AS-i); nếu khác loại phải dùng bridge, router hoặc gateway.
 4. Thông số & Chú thích nguyên văn: "bộ nối", "bộ lặp", "bộ nối sao", "bộ nối vòng"; "Hình 2.13: Cấu trúc cây".
 
@@ -1415,7 +1370,7 @@ Một hệ thống truyền thông cung cấp dịch vụ truyền thông cho c�
 
 <!-- PAGE: 49 -->
 
-mền quản lý mạng), hoặc qua các thư viện phần mềm phổ thông khác dưới dạng các hàm dịch vụ (ví dụ với C/C++, VisualBasic, Delphi, OLE/DDE).
+mềm quản lý mạng), hoặc qua các thư viện phần mềm phổ thông khác dưới dạng các hàm dịch vụ (ví dụ với C/C++, VisualBasic, Delphi, OLE/DDE).
 
 Mỗi hệ thống truyền thông khác nhau có thể qui định một chuẩn riêng về tập hợp các dịch vụ truyền thông của mình. Ví dụ PROFIBUS định nghĩa các hàm dịch vụ khác so với INTERBUS hay ControlNet. Một phần mềm chuyên dụng không nhất thiết phải hỗ trợ toàn bộ các dịch vụ truyền thông của một hệ thống, nhưng cũng có thể cùng một lúc hỗ trợ nhiều hệ thống truyền thông khác nhau. Ví dụ với một công cụ phần mềm SCADA ta có thể đồng thời khai thác dữ liệu từ các đầu đo hay các PLC liên kết với các bus trường khác nhau, nhưng không cần tới dịch vụ hỗ trợ cài đặt chương trình điều khiển cho các PLC.
 
@@ -1434,35 +1389,13 @@ Dựa trên quan hệ giữa bên cung cấp dịch vụ và bên yêu cầu d�
 
 <!-- TIER3B2_FIG_START: 50 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
+1. Định danh & Vị trí: Hình 2.14: Dịch vụ có xác nhận và dịch vụ không xác nhận, Chương 2, Trang PDF 50 (trang sách 35).
+2. Thành phần & Cấu trúc trường/khối: Hai đường đời Bên cầu và Bên cung trong mỗi sơ đồ.
+   - a) Dịch vụ có xác nhận: 1: connect.req (Bên cầu → Bên cung); 2: connect.ind (Bên cung → Bên cầu); 3: connect.res (Bên cung → Bên cầu); 4: connect.con (Bên cầu → Bên cung).
+   - b) Dịch vụ không xác nhận: 1: disconnect.req (Bên cầu → Bên cung); 2: diconnect.ind (Bên cung → Bên cầu).
 
-1. Định danh & Vị trí: Hình 2.14: Dịch vụ có xác nhận và dịch vụ không xác nhận, Trang 50 (trang sách 35).
-
-2. Thành phần & Cấu trúc trường/khối:
-
-- **a) Dịch vụ có xác nhận**
-    - Bên cầu: 
-        * 1: connect.req
-        * 2: connect.ind
-        * 3: connect.res
-        * 4: connect.con
-    - Bên cung: 
-
-- **b) Dịch vụ không xác nhận**
-    - Bên cầu: 
-        * 1: disconnect.req
-    - Bên cung: 
-        * 2: disconnect.ind
-
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
-   - Hình minh họa cho hai loại dịch vụ truyền thông: dịch vụ có xác nhận và dịch vụ không xác nhận.
-
-4. Thông số & Chú thích nguyên văn:
-   - 1: connect.req
-   - 2: connect.ind
-   - 3: connect.res
-   - 4: connect.con
-   - 1: disconnect.req
-   - 2: disconnect.ind
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Dịch vụ có xác nhận (ví dụ tạo nối connect) dùng đủ 4 nguyên hàm dịch vụ (`.req`, `.ind`, `.res`, `.con`); dịch vụ không xác nhận (ví dụ ngắt nối disconnect) bỏ qua đáp ứng (`.res`) và xác nhận (`.con`).
+4. Thông số & Chú thích nguyên văn: "a) Dịch vụ có xác nhận", "b) Dịch vụ không xác nhận", "Bên cầu", "Bên cung", "1: connect.req", "2: connect.ind", "3: connect.res", "4: connect.con", "1: disconnect.req", "2: diconnect.ind"; "Hình 2.14: Dịch vụ có xác nhận và dịch vụ không xác nhận".
 <!-- TIER3B2_FIG_END: 50 -->
 
 ## 2.4.2 Giao thức
@@ -1478,11 +1411,6 @@ Một qui chuẩn giao thức bao gồm các thành phần sau:
 - Định thời (timing): Qui định về trình tự, thủ tục giao tiếp, chế độ truyền (đồng bộ hay không đồng bộ), tốc độ truyền thông,...
 
 Việc thực hiện một dịch vụ truyền thông trên cơ sở các giao thức tương ứng được gọi là xử lý giao thức. Nói một cách khác, quá trình xử lý giao thức có thể là mã hóa (xử lý giao thức bên gửi) và giải mã (xử lý giao thức bên nhận). Tương tự như các dịch vụ truyền thông, có thể phân biệt các giao thức cấp thấp và giao thức cao cấp. Các giao thức cao cấp là cơ sở cho các dịch vụ cao cấp và các giao thức cấp thấp là cơ sở cho các dịch vụ cấp thấp.
-
-  a) Dịch vụ có xác nhận: 1: connect.req, 2: connect.ind, 3: connect.res, 4: connect.con
-  b) Dịch vụ không xác nhận: 1: disconnect.req, 2: disconnect.ind
-
-- Kết nối/ý nghĩa: Mũi tên chỉ hướng từ bên cầu đến bên cung và ngược lại, biểu thị luồng tín hiệu giữa hai bên trong quá trình kết nối và kết thúc kết nối.
 
 <!-- PAGE: 51 -->
 
@@ -1509,10 +1437,11 @@ Trong HDLC có ba loại bức điện, được phân biệt qua ô thông tin 
 
 Cấu trúc của ô thông tin điều khiển được qui định như sau:
 
-| I-Format | 0 | N(S) | P/F | N(R) |
-|----------|----|-------|------|-------|
-| S-Format | 1 | 0     | S    | N(R)  |
-| U-Format | 1 | 1     | M    | M     |
+| Loại khung | Bit 1 | Bit 2 | Bit 3 | Bit 4 | Bit 5 | Bit 6 | Bit 7 | Bit 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| I-Format | 0 | N(S) | N(S) | N(S) | P/F | N(R) | N(R) | N(R) |
+| S-Format | 1 | 0 | S | S | P/F | N(R) | N(R) | N(R) |
+| U-Format | 1 | 1 | M | M | P/F | M | M | M |
 
 N(S): Số thứ tự khung đã được gửi chia modulo cho 8  
 N(R): Số thứ tự khung chờ nhận được chia modulo cho 8  
@@ -1527,7 +1456,7 @@ UART (Universal Asynchronous Receiver/Transmitter) là một mạch vi điện t
 
 | Start | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | P | Stop |
 |-------|---|---|---|---|---|---|---|---|---|-----|
-|       | LSB |   |   |   |   |   |   | MSB |   | 1   |
+| 0     | LSB |   |   |   |   |   |   | MSB |   | 1   |
 
 Bit khởi đầu (Start bit) bao giờ cũng là 0 và bit kết thúc (Stop bit) bao giờ cũng là 1. Các bit trong một ký tự được truyền theo thứ tự từ bit thấp (LSB) tới bit cao (MSB). Giá trị của bit chẵn lẻ P phụ thuộc vào cách chọn:
 - Nếu chọn parity chẵn, thì P bằng 0 khi tổng số bit 1 là chẵn.
@@ -1539,9 +1468,11 @@ Như tên của nó đã thể hiện, chế độ truyền không đồng bộ 
 
 ## 2.4.3 Mô hình lớp
 
-Để trao đổi dữ liệu giữa hai thiết bị, các thủ tục, giao thức cần thiết có thể tương đối phức tạp. Rõ ràng điều cần ở đây là sự cộng tác của hai đối tác truyền thông trên một mức trừu tượng cao. Thay vì phải thực hiện tất cả các bước cần thiết trong một module duy nhất, có thể chia nhỏ thành các phần việc có thể thực hiện độc lập. Trong mô hình lớp, các phần việc được sắp xếp theo chiều dọc thành từng lớp, tương ứng với các lớp dịch vụ và các lớp giao thức khác nhau. Mỗi lớp giải quyết một nhiệm vụ rõ ràng phục vụ việc truyền thông. Một dịch vụ ở lớp trên sử dụng dịch vụ của lớp dưới ngay kế nó.
+Để trao đổi dữ liệu giữa hai thiết bị, các thủ tục, giao thức cần thiết có thể tương đối phức tạp. Rõ ràng điều cần ở đây là sự cộng tác của hai đối tác truyền thông trên một mức trừu tượng cao. Thay vì phải thực hiện tất cả các bước cần thiết trong một module duy nhất, có thể chia nhỏ thành các phần việc có thể thực hiện độc lập. Trong mô hình lớp, các phần việc được sắp xếp theo chiều dọc thành từng lớp, tương ứng với các lớp dịch vụ và các lớp giao thức khác nhau. Mỗi lớp giải quyết một nhiệm vụ rõ ràng phục vụ việc truyền thông. Một dịch vụ ở lớp trên sử dụng dịch vụ của lớp dưới ngay kề nó.
 
 Để thực hiện một dịch vụ truyền thông, mỗi bức điện được xử lý qua nhiều lớp trên cơ sở các giao thức qui định, gọi là xử lý giao thức theo mô hình lớp. Mỗi lớp ở đây có thể thuộc chức năng của phần cứng hoặc phần mềm. Càng ở lớp cao hơn thì phần mềm càng chiếm vai trò quan trọng, trong khi việc xử lý giao thức ở các lớp dưới thường được các vi mạch điện tử trực tiếp thực hiện.
+
+Hình 2.15 minh họa nguyên tắc xử lý giao thức theo mô hình lớp. Đứng từ bên gửi thông tin, qua mỗi lớp từ trên xuống dưới, một số thông tin bổ trợ lại được gắn thêm vào phần dữ liệu do lớp trên đưa xuống, gọi là đầu giao thức (protocol header). Bên cạnh đó, thông tin cần truyền đi có thể được chia thành nhiều bức điện có đánh số thứ tự, hoặc một bức điện có thể tổng hợp nhiều nguồn thông tin khác nhau. Người ta cũng dùng các khái niệm như "đóng gói dữ liệu" hoặc "tạo khung" để chỉ các thao tác này.
 
 Một quá trình ngược lại sẽ diễn ra bên nhận thông tin. Các phần header sẽ được các lớp tương ứng đọc, phân tích và tách ra trước khi gửi tiếp lên lớp trên. Các bức điện mang một nguồn thông tin sẽ được tổng hợp lại, hoặc một bức điện mang nhiều nguồn thông tin khác nhau sẽ được phân chia tương ứng. Đến lớp trên cùng, thông tin nguồn được tái tạo.
 
@@ -1552,7 +1483,7 @@ Với mô hình phân lớp, ý nghĩa của giao thức một lần nữa thể
 tùy theo lớp giao thức đang quan tâm. Vấn đề mấu chốt ở đây để có thể thực hiện được việc chuyển đổi là sự thống nhất về dịch vụ truyền thông của các lớp tương đương trong hai hệ thống khác nhau. Nếu hai hệ thống lại qui định các chuẩn khác nhau về dịch vụ thì việc chuyển đổi rất bị hạn chế và nhiều khi hoàn toàn không có ý nghĩa. Ví dụ, một bên đòi hỏi cài đặt các dịch vụ cao cấp như cài đặt và kiểm soát chạy chương trình từ xa, trong khi bên đối tác chỉ cung cấp dịch vụ trao đổi dữ liệu thuần túy thì việc chuyển đổi ở đây không có vai trò gì cũng như không thể thực hiện được. Tuy nhiên, càng những dịch vụ ở cấp thấp càng dễ có cơ hội đưa ra một chuẩn thống nhất cho cả hai phía.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.15: Xử lý giao thức theo mô hình lớp, Chương 2, Trang 54 (trang sách 39).
+1. Định danh & Vị trí: Hình 2.15: Xử lý giao thức theo mô hình lớp, Chương 2, Trang PDF 54 (trang sách 39).
 2. Thành phần & Cấu trúc trường/khối: Gồm 3 lớp xếp chồng từ trên xuống dưới (Lớp N+1 -> Lớp N -> Lớp N-1):
    - Tại Lớp N+1: khối `(N + 1) - PDU` đi qua ranh giới dịch vụ xuống Lớp N trở thành `(N) - SDU`.
    - Tại Lớp N: `(N) - PCI` được ghép vào đầu `(N) - SDU` tạo thành `(N) - PDU` = `(N) - PCI | (N) - SDU`.
@@ -1581,7 +1512,7 @@ Các lớp trong mô hình qui chiếu OSI và quan hệ giữa chúng với nha
 <!-- PAGE: 56 -->
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.16: Mô hình qui chiếu ISO/OSI, Chương 2, Trang 56 (trang sách 41).
+1. Định danh & Vị trí: Hình 2.16: Mô hình qui chiếu ISO/OSI, Chương 2, Trang PDF 56 (trang sách 41).
 2. Thành phần & Cấu trúc trường/khối: Sơ đồ 2 cột đối xứng [Bên gửi] và [Bên nhận], trên cùng là [Chương trình ứng dụng] (giao tiếp logic ngang qua mũi tên nét đứt 2 chiều), dưới cùng là khối chung [Môi trường truyền thông]; ở giữa là 7 lớp từ trên xuống dưới:
    - Lớp 7: Application — Lớp ứng dụng
    - Lớp 6: Presentation — Lớp biểu diễn dữ liệu
@@ -1675,7 +1606,7 @@ Lớp vật lý là lớp dưới cùng trong mô hình phân lớp chức năng
 - Phương pháp mã hóa bit (NRZ, Manchester, FSK,...)
 - Chế độ truyền tải (dải rộng/dải cơ sở/dải mang, đồng bộ/không đồng bộ)
 - Các tốc độ truyền cho phép
-- Giao diện cơ học (phích cắm, giác cắm,...).
+- Giao diện cơ học (phích cắm, giắc cắm,...).
 
 Lưu ý rằng lớp vật lý hoàn toàn không đề cập tới môi trường truyền thông, mà chỉ nói tới giao diện với nó. Có thể nói, qui định về môi trường truyền thông nằm ngoài phạm vi của mô hình OSI.
 
@@ -1688,7 +1619,7 @@ Khi chương trình điều khiển ở trạm A cần cập nhật giá trị �
 <!-- PAGE: 62 -->
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.17: Ví dụ giao tiếp theo mô hình OSI, Chương 2, Trang 62 (trang sách 47).
+1. Định danh & Vị trí: Hình 2.17: Ví dụ giao tiếp theo mô hình OSI, Chương 2, Trang PDF 62 (trang sách 47).
 2. Thành phần & Cấu trúc trường/khối: Hai cột [Máy tính điều khiển (Trạm A)] và [Thiết bị đo (Trạm B)] nối với nhau ở đáy qua [Cáp truyền]. Mỗi trạm xếp chồng từ trên xuống gồm:
    - [CT điều khiển] (Trạm A) / [CT thu thập DL] (Trạm B)
    - [Lớp ứng dụng] (có mũi tên nét đứt 2 chiều giữa A và B)
@@ -1707,7 +1638,7 @@ Quá trình ngược lại diễn ra bên B. Qua lớp vật lý, tín hiệu nh
 
 <!-- PAGE: 63 -->
 
-Ứng. Trước khi chuyển lên lớp trên tiếp theo, phần thông tin này được tách ra. Đương nhiên, các quá trình này đòi hỏi hai lớp đối tác của hai bên phải hiểu được thông tin đó có cấu trúc và ý nghĩa như thế nào, tức là phải sử dụng cùng một giao thức. Cuối cùng, chương trình thu thập dữ liệu bên thiết bị đo nhận được yêu cầu và chuyển giá trị đo cập nhật trở lại trạm A cũng theo đúng trình tự như trên.
+ứng. Trước khi chuyển lên lớp trên tiếp theo, phần thông tin này được tách ra. Đương nhiên, các quá trình này đòi hỏi hai lớp đối tác của hai bên phải hiểu được thông tin đó có cấu trúc và ý nghĩa như thế nào, tức là phải sử dụng cùng một giao thức. Cuối cùng, chương trình thu thập dữ liệu bên thiết bị đo nhận được yêu cầu và chuyển giá trị đo cập nhật trở lại trạm A cũng theo đúng trình tự như trên.
 
 ## 2.4.5 Kiến trúc giao thức TCP/IP
 
@@ -1735,7 +1666,7 @@ Tương tự như lớp mạng ở OSI, lớp Internet có chức năng chuyển
 
 <!-- TIER3B2_FIG_START: 64 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.18: So sánh TCP/IP với OSI, Chương 2, Trang 64 (trang sách 49).
+1. Định danh & Vị trí: Hình 2.18: So sánh TCP/IP với OSI, Chương 2, Trang PDF 64 (trang sách 49).
 2. Thành phần & Cấu trúc trường/khối: Bảng đối chiếu 7 lớp của mô hình ISO/OSI (cột trái) với 5 lớp của mô hình TCP/IP (cột phải):
 
 | Mô hình OSI (7 lớp) | Mô hình TCP/IP (5 lớp) | Giao thức tiêu biểu |
@@ -1743,8 +1674,8 @@ Tương tự như lớp mạng ở OSI, lớp Internet có chức năng chuyển
 | Lớp ứng dụng; Lớp biểu diễn dữ liệu; Lớp kiểm soát nối | Lớp ứng dụng | TELNET, FTP, SNMP, SMTP, DNS |
 | Lớp vận chuyển | Lớp vận chuyển | TCP, UDP |
 | Lớp mạng | Lớp Internet | ICMP, IP, ARP, RARP |
-| Lớp liên kết dữ liệu | Lớp truy nhập mạng | Các chuẩn truy nhập mạng cục bộ |
-| Lớp vật lý | Lớp vật lý | Giao diện vật lý |
+| Lớp liên kết dữ liệu | Lớp truy nhập mạng | |
+| Lớp vật lý | Lớp vật lý | |
 
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Ba lớp trên cùng của OSI (ứng dụng, biểu diễn dữ liệu, kiểm soát nối) tương ứng với một lớp ứng dụng duy nhất trong TCP/IP; lớp vận chuyển tương ứng TCP và UDP; lớp mạng tương ứng lớp Internet (ICMP, IP, ARP, RARP); lớp liên kết dữ liệu tương ứng lớp truy nhập mạng và lớp vật lý tương đương nhau ở cả hai mô hình.
 4. Thông số & Chú thích nguyên văn: "OSI", "TCP/IP", "Lớp ứng dụng", "Lớp biểu diễn dữ liệu", "Lớp kiểm soát nối", "Lớp vận chuyển", "Lớp mạng", "Lớp liên kết dữ liệu", "Lớp vật lý", "TELNET", "FTP", "SNMP", "SMTP", "DNS", "TCP", "UDP", "Lớp Internet", "ICMP", "IP", "ARP", "RARP", "Lớp truy nhập mạng"; "Hình 2.18: So sánh TCP/IP với OSI".
@@ -1771,7 +1702,7 @@ MMS có xuất xứ từ MAP (Manufacturing Automation Protocol), một giao th�
 
 <!-- PAGE: 66 -->
 
-Ứng dụng trong nhiều hệ thống bus trường. Một số ví dụ như FMS (Fieldbus Message Specification) của PROFIBUS, PMS (Peripheral Message Specification) của INTERBUS, MPS (Manufacturing Periodic/aperiodic Services) của WorldFIP và RAC (Remote Access Control) của Bitbus đều là các tập con các dịch vụ MMS.
+ứng dụng trong nhiều hệ thống bus trường. Một số ví dụ như FMS (Fieldbus Message Specification) của PROFIBUS, PMS (Peripheral Message Specification) của INTERBUS, MPS (Manufacturing Periodic/aperiodic Services) của WorldFIP và RAC (Remote Access Control) của Bitbus đều là các tập con các dịch vụ MMS.
 
 Các dịch vụ được định nghĩa trong MMS có tính chất thông dụng và đa dạng, có thể thích hợp với rất nhiều loại thiết bị, nhiều ứng dụng và ngành công nghiệp khác nhau. Ví dụ, dịch vụ Read cho phép một chương trình ứng dụng hoặc một thiết bị đọc một hoặc nhiều biến một lúc từ một chương trình ứng dụng hoặc một thiết bị khác. Bất kể một thiết bị là PLC hay robot, một chương trình điều khiển tự động hay chương trình điều khiển giám sát, các dịch vụ và thông báo MMS đều như nhau.
 
@@ -1807,7 +1738,7 @@ Trên quan điểm hướng đối tượng, mô hình VMD cho phép các thiế
 - **Operator Station:** Một trạm có màn hình và bàn phím dùng cho thao tác viên vận hành quá trình.
 - **Event Condition:** Một đối tượng đại diện cho trạng thái của một sự kiện
 - **Event Action:** Một đối tượng đại diện hành động được thực hiện khi trạng thái của một sự kiện thay đổi
-- **Event Enrollment:** Một đối tượng đại diện cho một chương trình ứng dụng mạng được thông báo khi khi trạng thái của một sự kiện thay đổi.
+- **Event Enrollment:** Một đối tượng đại diện cho một chương trình ứng dụng mạng được thông báo khi trạng thái của một sự kiện thay đổi.
 - **Journal:** Một đối tượng ghi lại diễn biến của các sự kiện và biến theo thời gian.
 - **File:** Một file trong một trạm server.
 - **Transaction:** Đại diện một yêu cầu dịch vụ MMS riêng biệt.
@@ -1827,7 +1758,7 @@ Các loại dịch vụ tương ứng với các đối tượng cơ bản đư�
 | Variable Access Services | Truy nhập các biến của một VMD | - Read<br>- Write |
 | Semaphore Management Services | Đồng bộ hóa việc truy nhập cạnh tranh tài nguyên của VMD | - DefineSemaphore<br>- DeleteSemaphore<br>- ReportSemaphoreStatus |
 | Operator Communication Services | Hỗ trợ việc giao tiếp với một trạm thao tác | - Input<br>- Output |
-| Event Management Services | Xử lý sự kiện, sự cố | - AlterEventCondition<br>- Monitoring<br>- EventNotification<br>- AcknowledgeEvent<br>- Notification |
+| Event Management Services | Xử lý sự kiện, sự cố | - AlterEventConditionMonitoring<br>- EventNotification<br>- AcknowledgeEventNotification |
 | Journal Management Services | Ghi biên bản các sự kiện và thông tin | - InitiateJournal<br>- ReportJournalStatus |
 
 <!-- PAGE: 69 -->
@@ -1870,7 +1801,7 @@ nhập bus. Mật độ lưu thông thấp dẫn đến hiệu suất thấp, nh
 Có thể phân loại cách truy nhập bus thành nhóm các phương pháp tiền định và nhóm các phương pháp ngẫu nhiên (Hình 2.19). Với các phương pháp tiền định, trình tự truy nhập bus được xác định rõ ràng. Việc truy nhập bus được kiểm soát chặt chẽ theo cách tập trung ở một trạm chủ (phương pháp Master/Slave hay chủ/tớ), theo sự qui định trước về thời gian (phương pháp TDMA) hoặc phân tán bởi các thành viên (phương pháp Token Passing). Nếu mỗi hoạt động truyền thông được hạn chế bởi một khoảng thời gian hoặc một độ dài dữ liệu nhất định, thì thời gian đáp ứng tối đa cũng như chu kỳ bus có thể tính toán được. Các hệ thống này vì thế được gọi có tính năng thời gian thực.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.19: Phân loại các phương pháp truy nhập bus, Chương 2, Trang 71 (trang sách 56).
+1. Định danh & Vị trí: Hình 2.19: Phân loại các phương pháp truy nhập bus, Chương 2, Trang PDF 71 (trang sách 56).
 2. Thành phần & Cấu trúc trường/khối: Sơ đồ cây 3 tầng từ trên xuống dưới:
    - Gốc: [Phương pháp truy nhập bus]
    - Nhánh trái: [Truy nhập tiền định] chia thành 2 nhánh con:
@@ -1893,7 +1824,7 @@ các hệ thống sử dụng các phương pháp này không có khả năng th
 Trong phương pháp chủ/tớ, một trạm chủ (master) có trách nhiệm chủ động phân chia quyền truy nhập bus cho các trạm tớ (slave). Các trạm tớ đóng vai trò bị động, chỉ có quyền truy nhập bus và gửi tín hiệu đi khi có yêu cầu. Trạm chủ có thể dùng phương pháp hỏi tuần tự (polling) theo chu kỳ để kiểm soát toàn bộ hoạt động giao tiếp của cả hệ thống. Nhờ vậy, các trạm tớ có thể gửi các dữ liệu thu thập từ quá trình kỹ thuật tới trạm chủ (có thể là một PLC, một PC, v.v...) cũng như nhận các thông tin điều khiển từ trạm chủ.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.20: Phương pháp chủ/tớ, Chương 2, Trang 72 (trang sách 57).
+1. Định danh & Vị trí: Hình 2.20: Phương pháp chủ/tớ, Chương 2, Trang PDF 72 (trang sách 57).
 2. Thành phần & Cấu trúc trường/khối: Khối [Master] đặt phía trên đường bus ngang; phía dưới đường bus là 4 khối [Slave] nằm song song nhau; từ [Master] có các mũi tên nét mảnh hướng tới từng [Slave] biểu thị việc trạm chủ hỏi tuần tự/điều khiển từng trạm tớ qua đường bus chung.
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Trạm chủ (Master) chủ động phân chia quyền truy nhập bus bằng cách hỏi tuần tự (polling); các trạm tớ (Slave) chỉ gửi tín hiệu khi được Master yêu cầu.
 4. Thông số & Chú thích nguyên văn: "Master", "Slave" (4 trạm tớ); "Hình 2.20: Phương pháp chủ/tớ".
@@ -1908,12 +1839,12 @@ Trình tự được tham gia giao tiếp, hay trình tự được hỏi của 
 
 Phương pháp chủ/tớ có một ưu điểm là việc kết nối mạng các trạm tớ đơn giản, đỡ tốn kém bởi gần như toàn bộ "trí tuệ" tập trung tại trạm chủ. Một trạm chủ thường lại là một thiết bị điều khiển, vì vậy việc tích hợp thêm chức năng xử lý truyền thông là điều không khó khăn.
 
-Một nhược điểm của phương pháp kiểm soát tập trung chủ/tớ là hiệu suất trao đổi thông tin giữa các trạm tớ bị giảm do phải dữ liệu phải đi qua khâu trung gian là trạm chủ, dẫn đến giảm hiệu suất sử dụng đường truyền. Nếu hai trạm tớ cần trao đổi một biến dữ liệu đơn giản với nhau (một PLC có thể là trạm tớ), thì trong trường hợp xấu nhất thời gian đáp ứng vẫn có thể kéo dài tới hơn một chu kỳ bus. Một biện pháp để cải thiện tình huống này là cho phép các trạm tớ trao đổi dữ liệu trực tiếp trong một chừng mực được kiểm soát, như Hình 2.21 minh họa. Tình huống ở đây là trạm tớ 2 muốn gửi dữ liệu cho trạm tớ 1, trong khi trạm tớ 2 lại được trạm chủ hỏi tới sau trạm tớ 1. Sau khi trạm chủ yêu cầu trạm tớ 1 nhận dữ liệu (receive_request) và trạm tớ 2 gửi dữ liệu (send_request), trạm tớ 2 có thể gửi trực tiếp tới trạm tớ 1 (send_data). Nhận được lệnh kết thúc từ trạm tớ 2 (send_completed), trạm tớ 1 sẽ có trách nhiệm thông báo ngược trở lại trạm chủ (receive_completed). Như vậy, việc truy nhập đường truyền cũng không bị chồng chéo lên nhau, mà hai trạm tớ vẫn trao đổi được dữ liệu nội trong một chu kỳ bus.
+Một nhược điểm của phương pháp kiểm soát tập trung chủ/tớ là hiệu suất trao đổi thông tin giữa các trạm tớ bị giảm do dữ liệu phải đi qua khâu trung gian là trạm chủ, dẫn đến giảm hiệu suất sử dụng đường truyền. Nếu hai trạm tớ cần trao đổi một biến dữ liệu đơn giản với nhau (một PLC có thể là trạm tớ), thì trong trường hợp xấu nhất thời gian đáp ứng vẫn có thể kéo dài tới hơn một chu kỳ bus. Một biện pháp để cải thiện tình huống này là cho phép các trạm tớ trao đổi dữ liệu trực tiếp trong một chừng mực được kiểm soát, như Hình 2.21 minh họa. Tình huống ở đây là trạm tớ 2 muốn gửi dữ liệu cho trạm tớ 1, trong khi trạm tớ 2 lại được trạm chủ hỏi tới sau trạm tớ 1. Sau khi trạm chủ yêu cầu trạm tớ 1 nhận dữ liệu (receive_request) và trạm tớ 2 gửi dữ liệu (send_request), trạm tớ 2 có thể gửi trực tiếp tới trạm tớ 1 (send_data). Nhận được lệnh kết thúc từ trạm tớ 2 (send_completed), trạm tớ 1 sẽ có trách nhiệm thông báo ngược trở lại trạm chủ (receive_completed). Như vậy, việc truy nhập đường truyền cũng không bị chồng chéo lên nhau, mà hai trạm tớ vẫn trao đổi được dữ liệu nội trong một chu kỳ bus.
 
 <!-- TIER3B2_FIG_START: 73 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
 
-1. Định danh & Vị trí: Hình 2.21: Cải thiện trao đổi dữ liệu giữa hai trạm tớ, Trang 73 (trang sách 58).
+1. Định danh & Vị trí: Hình 2.21: Cải thiện trao đổi dữ liệu giữa hai trạm tớ, Trang PDF 73 (trang sách 58).
 
 2. Thành phần & Cấu trúc trường/khối:
 
@@ -1921,11 +1852,8 @@ Một nhược điểm của phương pháp kiểm soát tập trung chủ/tớ 
 - Slave 1
 - Slave 2
 
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Trình tự mũi tên: (1) Master → Slave 1: receive_request; (2) Master → Slave 2: send_request; (3) Slave 2 → Slave 1: send_data; (4) Slave 2 → Slave 1: send_completed; (5) Slave 1 → Master: receive_completed.
 
-- Trạm tớ 2 muốn gửi dữ liệu cho trạm tớ 1.
-- Sau khi trạm chủ yêu cầu trạm tớ 1 nhận dữ liệu (receive_request), trạm tớ 2 gửi dữ liệu (send_data).
-- Nhận được lệnh kết thúc từ trạm tớ 2 (send_completed), trạm tớ 1 sẽ có trách nhiệm thông báo ngược lại trạm chủ (receive_completed).
 
 4. Thông số & Chú thích nguyên văn:
 
@@ -1946,14 +1874,10 @@ Chính vì hai lý do nêu trên, phương pháp chủ/tớ chỉ được dùng
 
 Trong phương pháp kiểm soát truy nhập phân chia thời gian TDMA (Time Division Multiple Access), mỗi trạm được phân một thời gian truy nhập bus nhất định. Các trạm có thể lần lượt thay nhau gửi thông tin trong khoảng thời gian cho phép - gọi là khe thời gian hay lát thời gian (time slot, time slice) - theo một tuần tự qui định sẵn. Việc phân chia này được thực hiện trước khi hệ thống đi vào hoạt động (tiền định). Khác với phương pháp chủ/tớ, ở đây có thể có hoặc không có một trạm chủ. Trong trường hợp có một trạm chủ thì vai trò của nó chỉ hạn chế ở mức độ kiểm soát việc tuân thủ đảm bảo giữ đúng lát thời gian của các trạm khác. Mỗi trạm đều có khả năng đảm nhiệm vai trò chủ động trong giao tiếp trực tiếp với các trạm khác.
 
-| Khe 1 | Khe 2 | ... | Khe N | Theo yêu cầu | Dự trữ |
-| --- | --- | --- | --- | --- | --- |
-| Lát 1 | Lát 2 | ... | Lát N | Truyền bất thường | Khoảng dự phòng |
-
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.22: Phương pháp TDMA, Chương 2, Trang 74 (trang sách 59).
-2. Thành phần & Cấu trúc trường/khối: Thanh ngang chia thành các lát thời gian liên tiếp từ trái sang phải: `[1] [2] [...] [N] [Theo yêu cầu] [khoảng dự trữ cuối]`. Bên dưới có đoạn mũi tên 2 chiều đánh dấu chiều dài `Chu kỳ bus (chu kỳ TDMA)` bao phủ từ đầu lát `1` hết lát `Theo yêu cầu`.
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Mỗi trạm được gán cố định một khe/lát thời gian (`1..N`) để gửi dữ liệu định kỳ theo trình tự tiền định; phần `Theo yêu cầu` dành cho thông tin cảnh báo, cấu hình, tham số hoặc setpoint bất thường.
+1. Định danh & Vị trí: Hình 2.22: Phương pháp TDMA, Chương 2, Trang PDF 74 (trang sách 59).
+2. Thành phần & Cấu trúc trường/khối: Thanh ngang chia thành các ô thời gian liên tiếp từ trái sang phải: `[1] [2] [...] [N] [Theo yêu cầu] [ô cuối không có nhãn]`. Bên dưới có đoạn mũi tên 2 chiều đánh dấu chiều dài `Chu kỳ bus (chu kỳ TDMA)` bao phủ từ đầu ô `1` hết ô `Theo yêu cầu`.
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Mỗi trạm được gán cố định một khe/lát thời gian (`1..N`) để gửi dữ liệu định kỳ theo trình tự tiền định; phần `Theo yêu cầu` (cùng khoảng dự trữ nêu trong đoạn văn cạnh hình) dành cho thông tin cảnh báo, cấu hình, tham số hoặc setpoint bất thường.
 4. Thông số & Chú thích nguyên văn: "1", "2", "...", "N", "Theo yêu cầu", "Chu kỳ bus (chu kỳ TDMA)"; "Hình 2.22: Phương pháp TDMA".
 
 Hình 2.22 minh họa cách phân chia thời gian cho các trạm trong một chu kỳ bus. Ngoài các lát thời gian phân chia cố định cho các trạm dùng để trao đổi dữ liệu định kỳ (đánh số từ 1 tới N), thường còn có một khoảng dự trữ dành cho việc trao đổi dữ liệu bất thường theo yêu cầu, ví dụ gửi thông tin cảnh báo, mệnh lệnh đặt cấu hình, dữ liệu tham số, setpoint...
@@ -1970,19 +1894,14 @@ Token là một bức điện ngắn không mang dữ liệu, có cấu trúc đ
 
 <!-- TIER3B2_FIG_START: 75 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.23: Hai dạng của phương pháp Token Passing, Trang 75 (trang sách 60).
+1. Định danh & Vị trí: Hình 2.23: Hai dạng của phương pháp Token Passing, Trang PDF 75 (trang sách 60).
 
-2. Thành phần & Cấu trúc trường/khối:
-   - Trạm 1
-   - Trạm 2
-   - Trạm 3
-   - Trạm 4
-   - Trạm 5
-   - Trạm 6
+2. Thành phần & Cấu trúc trường/khối: Hai sơ đồ, mỗi sơ đồ sáu trạm. Token Ring: trạm 2 phía trên, trạm 1 trái trên, trạm 3 phải trên, trạm 4 trái dưới, trạm 6 phải dưới, trạm 5 ở đáy; đường truyền tạo thành vòng. Token Bus: trạm 1 và 2 phía trên đường bus; trạm 3–6 phía dưới, token đi trên vòng logic.
+
 
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
    - Token Ring: Mạch vòng với token được truyền qua các trạm theo thứ tự định sẵn.
-   - Token Bus: Mạch bus với token được truyền qua các trạm theo trình tự địa chỉ.
+   - Token Bus: Mạch bus với token được truyền qua các trạm theo một trình tự logic.
 
 4. Thông số & Chú thích nguyên văn:
    - Trạm 1, Trạm 2, Trạm 3, Trạm 4, Trạm 5, Trạm 6
@@ -2008,12 +1927,10 @@ Token Passing cũng có thể sử dụng kết hợp với phương pháp chủ
 <!-- TIER3B2_FIG_START: 77 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
 
-1. Định danh & Vị trí: Hình 2.24: Truy nhập bus kết hợp nhiều chủ (Multi-Master), Trang 77 (trang sách 62).
+1. Định danh & Vị trí: Hình 2.24: Truy nhập bus kết hợp nhiều chủ (Multi-Master), Trang PDF 77 (trang sách 62).
 
-2. Thành phần & Cấu trúc trường/khối:
-   - Master (5 lần lặp)
-     - Token passing giữa các trạm tích cực
-   - Slave (4 lần lặp)
+2. Thành phần & Cấu trúc trường/khối: Năm Master ở hàng trên và bốn Slave ở hàng dưới đường bus chung. Mũi tên token (1) giữa các Master; các mũi tên chủ/tớ (2) từ Master thứ nhất đến Slave 1 và từ Master cuối đến các Slave 2–4.
+
 
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
    - Token passing giữa các trạm tích cực.
@@ -2043,7 +1960,7 @@ Theo phương pháp CSMA/CD, mỗi trạm đều có quyền truy nhập bus mà
 <!-- PAGE: 78 -->
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.25: Minh họa phương pháp CSMA/CD, Chương 2, Trang 78 (trang sách 63).
+1. Định danh & Vị trí: Hình 2.25: Minh họa phương pháp CSMA/CD, Chương 2, Trang PDF 78 (trang sách 63).
 2. Thành phần & Cấu trúc trường/khối: Sơ đồ gồm 3 trạm A, B, C nối trên cùng một đường bus, biểu diễn theo 4 bước thời gian từ trên xuống dưới:
    - `1. carrier sense`: Trạm A nghe đường dẫn rỗi và bắt đầu phát tín hiệu ra hai phía.
    - `2. multiple access`: Tín hiệu từ A lan truyền gần tới C; trong lúc tín hiệu A chưa kịp tới, trạm C cũng nghe thấy đường dẫn rỗi và bắt đầu phát tín hiệu.
@@ -2052,7 +1969,7 @@ Theo phương pháp CSMA/CD, mỗi trạm đều có quyền truy nhập bus mà
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Trong CSMA/CD, mỗi trạm nghe đường truyền trước khi phát (carrier sense) và tiếp tục nghe trong khi phát để phát hiện xung đột (collision detection); khi có xung đột, cả hai trạm hủy bức điện và chờ một thời gian ngẫu nhiên (bội số của $2T_s$) trước khi phát lại.
 4. Thông số & Chú thích nguyên văn: "1. carrier sense", "2. multiple access", "3. collision", "4. detection", trạm "A", "B", "C", "A phát hiện xung đột, hủy bỏ bức điện / Chờ một thời gian ngẫu nhiên và lặp lại", "C phát hiện xung đột, hủy bỏ bức điện / Chờ một thời gian ngẫu nhiên và lặp lại"; "Hình 2.25: Minh họa phương pháp CSMA/CD".
 
-Một tình huống xảy ra xung đột tiêu biểu và cách khắc phục được minh họa trên Hình 2.25. Trạm A và C cùng nghe đường dẫn. Đường dẫn rỗi nên A có thể gửi trước. Trong khi tín hiệu từ trạm A gửi đi chưa kịp tới nên trạm C không hay biết và cũng gửi, gây ra xung đột tại một điểm gần C. A và C sẽ lần lượt nhận được tín hiệu phản hồi, so sánh với tín hiệu gửi đi và phát hiện xung đột. Cả hai trạm sẽ cùng phải hủy bức điện đã gửi đi bằng cách không phát tiếp, các trạm muốn nhận sẽ không nhận được cờ hiệu kết thúc bức điện và sẽ coi như bức điện không hợp lệ. A và C cũng có thể gửi đi một tín hiệu "jam" đặc biệt để báo cho các trạm cần nhận biết. Sau đó mỗi trạm sẽ chờ một thời gian chờ ngẫu nhiên, trước khi thử phát lại. Thời gian chờ ngẫu nhiên ở đây tùy nhiên phải được tính theo một thuật toán nào đó để sao cho thời gian chờ ngắn một cách hợp lý và không giống nhau giữa các trạm cùng chờ. Thông thường thời gian chờ này là một bội số của hai lần thời gian lan truyền tín hiệu $T_s$.
+Một tình huống xảy ra xung đột tiêu biểu và cách khắc phục được minh họa trên Hình 2.25. Trạm A và C cùng nghe đường dẫn. Đường dẫn rỗi nên A có thể gửi trước. Trong khi tín hiệu từ trạm A gửi đi chưa kịp tới nên trạm C không hay biết và cũng gửi, gây ra xung đột tại một điểm gần C. A và C sẽ lần lượt nhận được tín hiệu phản hồi, so sánh với tín hiệu gửi đi và phát hiện xung đột. Cả hai trạm sẽ cùng phải hủy bức điện đã gửi đi bằng cách không phát tiếp, các trạm muốn nhận sẽ không nhận được cờ hiệu kết thúc bức điện và sẽ coi như bức điện không hợp lệ. A và C cũng có thể gửi đi một tín hiệu "jam" đặc biệt để báo cho các trạm cần nhận biết. Sau đó mỗi trạm sẽ chờ một thời gian chờ ngẫu nhiên, trước khi thử phát lại. Thời gian chờ ngẫu nhiên ở đây tuy nhiên phải được tính theo một thuật toán nào đó để sao cho thời gian chờ ngắn một cách hợp lý và không giống nhau giữa các trạm cùng chờ. Thông thường thời gian chờ này là một bội số của hai lần thời gian lan truyền tín hiệu $T_s$.
 
 Ưu điểm của CSMA/CD là tính chất đơn giản, linh hoạt. Khác với các phương pháp tiền định, việc ghép thêm hay bỏ đi một trạm trong mạng không ảnh hưởng gì tới hoạt động của hệ thống. Chính vì vậy, phương pháp này được áp dụng rộng rãi trong mạng Ethernet.
 
@@ -2085,7 +2002,7 @@ $$ <=> lv < 100.000.000n $$
 CSMA/CA là thuật ngữ viết tắt từ Carrier Sense Multiple Access with Collision Avoidance. Tương tự như CSMA/CD, mỗi trạm đều phải nghe đường dẫn trước khi gửi cũng như sau khi gửi thông tin. Tuy nhiên, một phương pháp mã hóa bit thích hợp được sử dụng ở đây để trong trường hợp xảy ra xung đột, một tín hiệu sẽ lấn át tín hiệu kia. Ví dụ tương ứng với bit 0 là mức điện áp cao sẽ lấn át mức điện áp thấp của bit 1.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.26: Minh họa phương pháp CSMA/CA, Chương 2, Trang 80 (trang sách 65).
+1. Định danh & Vị trí: Hình 2.26: Minh họa phương pháp CSMA/CA, Chương 2, Trang PDF 80 (trang sách 65).
 2. Thành phần & Cấu trúc trường/khối: Biểu đồ 4 hàng so sánh từng bit theo thời gian giữa Trạm 1 (`T1`, `R1`) và Trạm 2 (`T2`, `R2`):
    - `T1`: `0 | 1 | 0* | 0 | 1` -> (mũi tên tiếp tục phát), chú thích tại bit thứ 3 (`0*`): `Mức tín hiệu lấn át --> phát tiếp`.
    - `R1`: `0 | 1 | 0 | 0 | 1` -> (mũi tên tiếp tục).
@@ -2094,7 +2011,7 @@ CSMA/CA là thuật ngữ viết tắt từ Carrier Sense Multiple Access with C
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Hai trạm cùng bắt đầu phát hai bit đầu giống nhau (`0, 1`); tới bit thứ 3, Trạm 1 phát `0*` (mức trội/lấn át) còn Trạm 2 phát `1*` (mức lặn). Trạm 2 nghe lại đường truyền `R2` thấy bit `0` khác với `1*` mình phát nên phát hiện xung đột và ngừng phát ngay, nhường đường truyền cho Trạm 1 tiếp tục phát trọn vẹn mà không làm hỏng khung của Trạm 1.
 4. Thông số & Chú thích nguyên văn: "T1: 0, 1, 0*, 0, 1", "R1: 0, 1, 0, 0, 1", "T2: 0, 1, 1*", "R2: 0, 1, 0", "Mức tín hiệu lấn át --> phát tiếp", "Phát hiện lỗi --> ngừng phát"; "Hình 2.26: Minh họa phương pháp CSMA/CA".
 
-Khi hai bức điện khác nhau ở một bit nào đó, trạm thứ hai sẽ phát hiện ra xung đột và ngừng phát, còn trạm thứ nhất có mức tín hiệu lấn át nên coi như không có chuyện gì xảy ra và tiếp tục phát. Trạm thứ hai có thể chờ một thời gian ngẫu nhiên, hoặc chờ khi nào đường dẫn rỗi trở lại sẽ gửi.
+Một tình huống tiêu biểu được minh họa trên Hình 2.26. T1 là thông tin do trạm 1 gửi đi và R1 là thông tin trạm 1 nghe được phản hồi từ đường dẫn, T2 là thông tin do trạm 2 phát đi và R2 là thông tin trạm 2 nghe được. Khi hai bức điện khác nhau ở một bit nào đó, trạm thứ hai sẽ phát hiện ra xung đột và ngừng phát, còn trạm thứ nhất có mức tín hiệu lấn át nên coi như không có chuyện gì xảy ra và tiếp tục phát. Trạm thứ hai có thể chờ một thời gian ngẫu nhiên, hoặc chờ khi nào đường dẫn rỗi trở lại sẽ gửi.
 
 ### Điều kiện ràng buộc
 
@@ -2156,15 +2073,15 @@ cả các bit để khôi phục lại dữ liệu. Khi p = 0,5 tức xác suấ
 
 **Tỉ lệ lỗi còn lại**
 
-Tỉ lệ lỗi còn lại R là thông số đặc trưng cho độ tin cậy dữ liệu của một hệ thống truyền thông, sau khi đã thực hiện các biện pháp bảo toàn (kể cả truyền lại trong trường hợp phát hiện ra lỗi). Tỉ lệ lỗi còn lại được tính bằng tỉ lệ giữa số bức điện còn bị lỗi không phát hiện được trên tổng số bức điện đã được truyền. Tuy nhiên, giá trị này không phụ thuộc vào tỉ lệ bit lỗi và phương pháp bảo toàn dữ liệu mà còn phụ thuộc vào chiều dài trung bình của các bức điện. Một bức điện càng dài thì xác suất lỗi càng lớn.
+Tỉ lệ lỗi còn lại R là thông số đặc trưng cho độ tin cậy dữ liệu của một hệ thống truyền thông, sau khi đã thực hiện các biện pháp bảo toàn (kể cả truyền lại trong trường hợp phát hiện ra lỗi). Tỉ lệ lỗi còn lại được tính bằng tỉ lệ giữa số bức điện còn bị lỗi không phát hiện được trên tổng số bức điện đã được truyền. Đương nhiên, giá trị này không những phụ thuộc vào tỉ lệ bit lỗi và phương pháp bảo toàn dữ liệu mà còn phụ thuộc vào chiều dài trung bình của các bức điện. Một bức điện càng dài thì xác suất lỗi càng lớn.
 
 **Thời gian trung bình giữa hai lần lỗi**
 
 Tỉ lệ lỗi còn lại là một thông số tương đối khó hình dung, vì vậy trong thực tế người ta hay xét tới thời gian trung bình giữa hai lần lỗi $T_{MTBF}$ (Mean Time Between Failures). Thông số này có liên quan chặt chẽ tới giá trị tỉ lệ lỗi còn lại:
 
-$$ T_{MTBF} = n / (\upsilon * R) $$
+$$ T_{MTBF} = n / (v * R) $$
 
-với $n$ là chiều dài bức điện tính bằng bit và $\upsilon$ là tốc độ truyền tính bằng bit/s. Giả sử một bức điện có chiều dài $n = 100$ bit được truyền liên tục với tốc độ 1200 bit/s, quan hệ giữa tỉ lệ bit lỗi và thời gian trung bình giữa hai lần lỗi sẽ được thể hiện như sau:
+với $n$ là chiều dài bức điện tính bằng bit và $v$ là tốc độ truyền tính bằng bit/s. Giả sử một bức điện có chiều dài $n = 100$ bit được truyền liên tục với tốc độ 1200 bit/s, quan hệ giữa tỉ lệ bit lỗi và thời gian trung bình giữa hai lần lỗi sẽ được thể hiện như sau:
 
 | $R$ | $T_{MTBF}$ |
 |---------|----------------|
@@ -2180,7 +2097,7 @@ Khoảng cách Hamming (gọi theo nhà khoa học Mỹ R.W. Hamming) là thông
 
 **chắn phát hiện được trong một bức điện. Nếu trong một bức điện chỉ có thể phát hiện một cách chắc chắn k bit bị lỗi, thì HD = k+1. Ví dụ, nếu một lỗi duy nhất có thể phát hiện được một cách chắc chắn (như trong phương pháp dùng parity bit 1 chiều), thì khoảng cách Hamming là 2. Đây là giá trị tối thiểu mà một phương pháp truyền đòi hỏi. Các hệ thống bus trường thông dụng thường có khoảng cách Hamming là 4, các hệ thống đạt độ tin cậy rất cao với HD = 6.**
 
-Theo lý thuyết thông tin thì số lượng bit lỗi chắc chắn phát hiện được không bao giờ lớn hơn lượng thông tin phụ trợ dùng để kiểm lỗi. đương nhiên, muốn đạt được giá trị HD lớn thì phải tăng lượng thông tin phụ trợ, nhưng ta cũng chú ý khía cạnh phản tác dụng của thông tin phụ trợ đã được nhắc tới - khi mà thông tin phụ trợ cũng có thể bị lỗi.
+Theo lý thuyết thông tin thì số lượng bit lỗi chắc chắn phát hiện được không bao giờ lớn hơn lượng thông tin phụ trợ dùng để kiểm lỗi. Đương nhiên, muốn đạt được giá trị HD lớn thì phải tăng lượng thông tin phụ trợ, nhưng ta cũng chú ý khía cạnh phản tác dụng của thông tin phụ trợ đã được nhắc tới - khi mà thông tin phụ trợ cũng có thể bị lỗi.
 
 ## Hiệu suất truyền dữ liệu
 
@@ -2243,7 +2160,7 @@ Dãy bit gửi đi: 10011010
 
 Giả sử chỉ một hoặc ba bit trong bức điện gửi đi bị đảo, bên nhận sẽ so sánh và phát hiện được. Nhưng chỉ cần hai bit trong một bức điện bị lỗi, thì bên nhận sẽ không phát hiện được nhờ bit chẵn lẻ. Nói một cách khác, số bit lỗi chắc chắn phát hiện được ở đây là chỉ 1. Vì vậy, khoảng cách Hamming của phương pháp bit chẵn lẻ một chiều luôn là 2. Điều này nói lên khả năng phát hiện lỗi thấp, vì vậy bit chẵn lẻ ít khi được dùng độc lập mà thường phải kết hợp với các phương pháp khác.
 
-Như đã nêu, tỉ giữa chiều dài thông tin nguồn và thông tin bổ trợ ảnh hưởng mạnh tới hiệu quả của phương pháp. Ở đây, thông tin bổ trợ chỉ là 1 bit. Trong thực tế, chiều dài thông tin nguồn thường được chọn là 7 hoặc 8 bit. Một ví dụ tiêu biểu sử dụng bit chẵn lẻ đã được nêu trong giao thức UART (xem phần 2.4.2).
+Như đã nêu, tỉ lệ giữa chiều dài thông tin nguồn và thông tin bổ trợ ảnh hưởng mạnh tới hiệu quả của phương pháp. Ở đây, thông tin bổ trợ chỉ là 1 bit. Trong thực tế, chiều dài thông tin nguồn thường được chọn là 7 hoặc 8 bit. Một ví dụ tiêu biểu sử dụng bit chẵn lẻ đã được nêu trong giao thức UART (xem phần 2.4.2).
 
 <!-- PAGE: 86 -->
 
@@ -2424,11 +2341,11 @@ Tần số của tín hiệu ảnh hưởng tới nhiều tính năng của hệ
 
 phải sử dụng các bộ lặp, trong khi nhược điểm thứ hai ảnh hưởng tới hạn chế phạm vi sử dụng. Điều này cũng ảnh hưởng trực tiếp trở lại tới khả năng nâng cao tốc độ truyền. Trong phương pháp truyền tải dải cơ sở thì cách duy nhất để nâng cao tốc độ truyền là tăng tần số nhịp của bus, đồng nghĩa với việc gián tiếp tăng tần số tín hiệu.
 
-Tần số tín hiệu cao cũng đòi hỏi các thiết bị có khả năng làm việc với tần số cao. Đương nhiên, giá thành sản xuất các thiết bị này sẽ là một yếu tố cần trở khả năng ứng dụng.
+Tần số tín hiệu cao cũng đòi hỏi các thiết bị có khả năng làm việc với tần số cao. Đương nhiên, giá thành sản xuất các thiết bị này sẽ là một yếu tố cản trở khả năng ứng dụng.
 
 **Thông tin đồng bộ hóa có trong tín hiệu**
 
-Trong trường hợp chế độ truyền dẫn được chọn là đồng bộ, nếu một phương pháp mã hóa bit tạo ra tín hiệu có mang kèm theo thông tin đồng bộ hóa nhịp sẽ tiết kiệm dây dẫn tín hiệu nhịp. Ví dụ, nếu tín hiệu mang thông tin là một dao động điều hòa có tần số trùng với tần số nhịp của bus hoặc là một bội số của tần số nhịp, tức là ở mỗi nhịp bus đều có ít nhất một xung tín hiệu thì việc đồng bộ hóa giữa bên gửi và bên nhận thông tin sẽ được dễ dàng hơn. Tuy nhiên, các hệ thống thường không yêu cầu tín hiệu đồng bộ có ở mỗi nhịp, mà có thể ở cách quang đều đặn vài nhịp.
+Trong trường hợp chế độ truyền dẫn được chọn là đồng bộ, nếu một phương pháp mã hóa bit tạo ra tín hiệu có mang kèm theo thông tin đồng bộ hóa nhịp sẽ tiết kiệm dây dẫn tín hiệu nhịp. Ví dụ, nếu tín hiệu mang thông tin là một dao động điều hòa có tần số trùng với tần số nhịp của bus hoặc là một bội số của tần số nhịp, tức là ở mỗi nhịp bus đều có ít nhất một xung tín hiệu thì việc đồng bộ hóa giữa bên gửi và bên nhận thông tin sẽ được dễ dàng hơn. Tuy nhiên, các hệ thống thường không yêu cầu tín hiệu đồng bộ có ở mỗi nhịp, mà có thể ở cách quãng đều đặn vài nhịp.
 
 **Triệt tiêu dòng một chiều**
 
@@ -2459,18 +2376,10 @@ Một trong những ưu điểm của phương pháp NRZ là tín hiệu có t�
 <!-- TIER3B2_FIG_START: 93 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
 
-1. Định danh & Vị trí: Hình 2.27: Mã hóa bit NRZ và RZ, Trang 93 (trang sách 78).
+1. Định danh & Vị trí: Hình 2.27: Mã hóa bit NRZ và RZ, Trang PDF 93 (trang sách 78).
 
-2. Thành phần & Cấu trúc trường/khối:
+2. Thành phần & Cấu trúc trường/khối: Hai giản đồ NRZ và RZ biểu diễn cùng chuỗi 8 bit 0 1 1 0 1 0 0 1 theo tám khoảng thời gian liên tiếp.
 
-- Dòng 0: 0
-- Dòng 1: 1
-- Dòng 2: 1
-- Dòng 3: 0
-- Dòng 4: 1
-- Dòng 5: 0
-- Dòng 6: 0
-- Dòng 7: 1
 
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
 
@@ -2494,7 +2403,7 @@ Mã Manchester và các dạng dẫn xuất của nó không những được s�
 Như thấy rõ trên Hình 2.28, đặc điểm của tín hiệu là có tần số tương đương với tần số nhịp bus, các xung của nó có thể sử dụng trong việc đồng bộ hóa giữa bên gửi và bên nhận. Sử dụng tín hiệu lưỡng cực, dòng một chiều sẽ bị triệt tiêu. Do đó phương pháp này thích hợp với các ứng dụng đòi hỏi khả năng đồng tải nguồn. Một điểm đáng chú ý nữa là do sử dụng sườn xung, mã Manchester rất bền vững đối với nhiễu bên ngoài. Nhưng ngược lại, nhiễu xạ của tín hiệu cũng tương đối lớn bởi tần số cao.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.28: Mã hóa bit Manchester-II và AFP, Chương 2, Trang 94 (trang sách 79).
+1. Định danh & Vị trí: Hình 2.28: Mã hóa bit Manchester-II và AFP, Chương 2, Trang PDF 94 (trang sách 79).
 2. Thành phần & Cấu trúc trường/khối: Gồm 2 giản đồ xung đặt cạnh nhau, cùng biểu diễn dãy 8 bit `0 1 1 0 1 0 0 1`:
    - Bên trái (`Manchester-II`): Trong mỗi chu kỳ bit luôn có một chuyển mức ở giữa chu kỳ: bit `0` ứng với sườn lên (từ thấp lên cao ở giữa chu kỳ bit), bit `1` ứng với sườn xuống (từ cao xuống thấp ở giữa chu kỳ bit).
    - Bên phải (`AFP`): Dạng sóng hình sin nửa chu kỳ đổi chiều luân phiên mỗi khi bit thay đổi giữa `0` và `1` (từ 0 sang 1 tạo xung sườn lên / nửa chu kỳ dương-âm luân phiên, từ 1 sang 0 đổi chiều ngược lại; khi các bit giống nhau liên tiếp thì giữ mức 0).
@@ -2514,7 +2423,7 @@ Với phương pháp xung sườn xoay chiều AFP (Alternate Flanked Pulse, xun
 Trong phương pháp điều chế dịch tần số FSK (Frequency Shift Keying), hai tần số khác nhau được dùng để mã hóa các trạng thái logic 0 và 1, như được mô tả trên Hình 2.29. Đây chính là phương pháp điều chế tần số tín hiệu mang, hay truyền tải dải mang.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.29: Mã hóa dịch tần số FSK, Chương 2, Trang 95 (trang sách 80).
+1. Định danh & Vị trí: Hình 2.29: Mã hóa dịch tần số FSK, Chương 2, Trang PDF 95 (trang sách 80).
 2. Thành phần & Cấu trúc trường/khối: Giản đồ sóng hình sin biểu diễn dãy 8 bit `0 1 1 0 1 0 0 1`: mỗi chu kỳ bit `0` chứa 2 chu kỳ sóng hình sin (tần số cao hơn), mỗi chu kỳ bit `1` chứa 1 chu kỳ sóng hình sin (tần số thấp hơn, bằng một nửa tần số của bit 0).
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: FSK (Frequency Shift Keying) mã hóa trạng thái logic `0` và `1` bằng hai tần số hình sin khác nhau; nhờ tính điều hòa nên triệt tiêu dòng một chiều (cho phép đồng tải nguồn) và bền vững trước nhiễu, nhưng tốc độ truyền bị hạn chế.
 4. Thông số & Chú thích nguyên văn: Dãy bit `0 1 1 0 1 0 0 1`; "FSK: 0 và 1 ứng với các tần số khác nhau"; "Hình 2.29: Mã hóa dịch tần số FSK".
@@ -2553,29 +2462,17 @@ Hai phương thức truyền dẫn tín hiệu cơ bản được dùng trong c�
 
 ### Truyền dẫn không đối xứng
 
-Truyền dẫn không đối xứng sử dụng điện áp của một dây dẫn so với đất để thể hiện các trạng thái logic (1 và 0) của một tín hiệu số. Chú ý rằng sự liên quan giữa trạng thái logic của một tín hiệu với trạng thái logic của dây bit mang thông tin được truyền phụ thuộc vào phương pháp mã hóa bit, tức là giá trị logic của tín hiệu tại một thời điểm không nhất thiết phải đồng nhất với giá trị logic của bit tương ứng mang thông tin.
+Truyền dẫn không đối xứng sử dụng điện áp của một dây dẫn so với đất để thể hiện các trạng thái logic (1 và 0) của một tín hiệu số. Chú ý rằng sự liên quan giữa trạng thái logic của một tín hiệu với trạng thái logic của dãy bit mang thông tin được truyền phụ thuộc vào phương pháp mã hóa bit, tức là giá trị logic của tín hiệu tại một thời điểm không nhất thiết phải đồng nhất với giá trị logic của bit tương ứng mang thông tin.
 
 Một trong những ưu điểm của phương thức truyền dẫn không đối xứng là chỉ cần một đường dây đất chung cho nhiều kênh tín hiệu trong trường hợp cần thiết, như Hình 2.30 minh họa. Nhờ vậy tiết kiệm được số lượng dây dẫn và các linh kiện ghép nối.
 
 <!-- TIER3B2_FIG_START: 97 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
+1. Định danh & Vị trí: Hình 2.30: Truyền dẫn không đối xứng (3 kênh, 4 dây dẫn), Chương 2, Trang PDF 97 (trang sách 82).
+2. Thành phần & Cấu trúc trường/khối: Ba kênh và bốn dây dẫn: ba dây tín hiệu riêng và một dây đất chung. Ở kênh trên và dưới, D ở trái, R ở phải; ở kênh giữa, D ở phải, R ở trái. Dây đất nối các bộ D/R ở hai phía.
 
-1. Định danh & Vị trí: Hình 2.30: Truyền dẫn không đối xứng (3 kênh, 4 dây dẫn), Trang 97 (trang sách 82).
-
-2. Thành phần & Cấu trúc trường/khối:
-   - Dòng 1: 
-     - Bộ phát (D) ở bên trái và bộ thu (R) ở bên phải.
-     - Một đường dây nối giữa hai bộ này.
-   - Dòng 2: 
-     - Một đường dây nối giữa bộ phát (D) ở bên trái với một bộ thu (R) ở bên phải.
-     - Một đường dây nối giữa bộ phát (D) ở bên phải với một bộ thu (R) ở bên trái.
-
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
-   - Hình minh họa cho truyền dẫn không đối xứng sử dụng ba kênh tín hiệu qua bốn dây dẫn.
-   - Mỗi kênh tín hiệu được truyền qua một cặp dây dẫn riêng biệt.
-
-4. Thông số & Chú thích nguyên văn:
-   - "Hình 2.30: Truyền dẫn không đối xứng (3 kênh, 4 dây dẫn)"
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Trong truyền dẫn không đối xứng (unbalanced / single-ended), trạng thái logic được đo bằng điện áp của từng dây tín hiệu so với dây đất chung, giúp tiết kiệm dây dẫn (n kênh chỉ cần n+1 dây) nhưng chống nhiễu kém.
+4. Thông số & Chú thích nguyên văn: "D", "R" (3 cặp bộ kích thích - bộ thu, 1 dây đất chung); "Hình 2.30: Truyền dẫn không đối xứng (3 kênh, 4 dây dẫn)".
 <!-- TIER3B2_FIG_END: 97 -->
 
 <!-- PAGE: 98 -->
@@ -2591,15 +2488,10 @@ Khái niệm "chênh lệch đối xứng" ở đây được thể hiện qua s
 <!-- TIER3B2_FIG_START: 98 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
 
-1. Định danh & Vị trí: Hình 2.31: Truyền dẫn chênh lệch đối xứng (3 kênh, 7 dây dẫn), Trang 98 (trang sách 83).
+1. Định danh & Vị trí: Hình 2.31: Truyền dẫn chênh lệch đối xứng (3 kênh, 7 dây dẫn), Trang PDF 98 (trang sách 83).
 
-2. Thành phần & Cấu trúc trường/khối:
+2. Thành phần & Cấu trúc trường/khối: Ba cặp dây tín hiệu A/B, A'/B', A''/B'' và một dây đất chung (tổng bảy dây). Kênh trên và dưới có D trái, R phải; kênh giữa có D phải, R trái. Các trở T nối hai dây ở các đầu cặp theo sơ đồ.
 
-   - Dây A và B: Kết nối giữa các thiết bị truyền thông.
-   - Dây A': Kết nối giữa các thiết bị truyền thông.
-   - Dây B': Kết nối giữa các thiết bị truyền thông.
-   - Dây A'': Kết nối giữa các thiết bị truyền thông.
-   - Dây B'': Kết nối giữa các thiết bị truyền thông.
 
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
 
@@ -2609,15 +2501,15 @@ Khái niệm "chênh lệch đối xứng" ở đây được thể hiện qua s
 4. Thông số & Chú thích nguyên văn:
 
    - "D" và "R": Biểu tượng cho các thiết bị đầu cuối hoặc trung gian.
-   - "T": Biểu tượng cho các điểm tiếp địa.
-   - "A", "B", "A'", "B'", "A''", "B'": Biểu tượng cho các dây dẫn.
+   - "T": Trở chặn đầu cuối.
+   - "A", "B", "A'", "B'", "A''", "B''": Biểu tượng cho các dây dẫn.
    - "Hình 2.31": Truyền dẫn chênh lệch đối xứng (3 kênh, 7 dây dẫn).
 <!-- TIER3B2_FIG_END: 98 -->
 
 <!-- PAGE: 99 -->
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.32: Điện áp chênh lệch đầu ra $V_{OD}$ và điện áp lệch $V_{OS}$, Chương 2, Trang 99 (trang sách 84).
+1. Định danh & Vị trí: Hình 2.32: Điện áp chênh lệch đầu ra $V_{OD}$ và điện áp lệch $V_{OS}$, Chương 2, Trang PDF 99 (trang sách 84).
 2. Thành phần & Cấu trúc trường/khối: Sơ đồ mạch bộ kích thích `D` nối ra hai dây `A`, `B` và dây đất `C` (nối đất):
    - Giữa dây `A` và `B` mắc tải chia đôi gồm hai điện trở `27Ω` nối tiếp nhau; điểm giữa hai điện trở `27Ω` nối ra chuẩn đo điện áp dịch.
    - Các ký hiệu điện áp trên hình: `$V_{OD}$` đo giữa dây `A` và `B`; `$V_A$` đo từ dây `A` xuống đất; `$V_B$` đo từ dây `B` xuống đất; `$V_{OS}$` đo từ điểm giữa hai trở `27Ω` xuống đất.
@@ -2625,7 +2517,7 @@ Khái niệm "chênh lệch đối xứng" ở đây được thể hiện qua s
 4. Thông số & Chú thích nguyên văn: "D", "A", "B", "C", "27Ω", "27Ω", "$V_{OD}$", "$V_{OS}$", "$V_A$", "$V_B$"; "Hình 2.32: Điện áp chênh lệch đầu ra $V_{OD}$ và điện áp lệch $V_{OS}$".
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.33: Điện áp chế độ chung $V_{CM}$ và chênh lệch điện áp đất $V_{GPD}$, Chương 2, Trang 99 (trang sách 84).
+1. Định danh & Vị trí: Hình 2.33: Điện áp chế độ chung $V_{CM}$ và chênh lệch điện áp đất $V_{GPD}$, Chương 2, Trang PDF 99 (trang sách 84).
 2. Thành phần & Cấu trúc trường/khối: Sơ đồ truyền dẫn đối xứng giữa bộ kích thích `D` (đầu phát với dây `A`, `B`, `C`) và bộ thu `R` (đầu thu với dây `A'`, `B'`, `C'`):
    - Đầu phát `D`: `$V_{OS}$` đo so với đất tại `C`.
    - Trên đường truyền `A-A'` và `B-B'`: có thành phần nhiễu `$V_{NOISE}$` tác động vào đường dây.
@@ -2657,7 +2549,7 @@ Thông thường, một tín hiệu được phát đi khi tới một đầu d�
 RS-232 (tương ứng với chuẩn châu Âu là CCITT V.24) lúc đầu được xây dựng phục vụ chủ yếu trong việc ghép nối điểm-điểm giữa hai thiết bị đầu cuối (DTE, Data Terminal Equipment), ví dụ giữa hai máy tính (PC, PLC, v.v...), giữa máy tính và máy in, hoặc giữa một thiết bị đầu cuối và một thiết bị truyền dữ liệu (DCE, Data Communication Equipment), ví dụ giữa máy tính và Modem (Hình 2.34).
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.34: Giao tiếp giữa hai máy tính thông qua Modem và RS-232, Chương 2, Trang 100 (trang sách 85).
+1. Định danh & Vị trí: Hình 2.34: Giao tiếp giữa hai máy tính thông qua Modem và RS-232, Chương 2, Trang PDF 100 (trang sách 85).
 2. Thành phần & Cấu trúc trường/khối: Chuỗi kết nối 2 chiều đối xứng từ trái sang phải:
    `[Máy tính (DTE)] <--(ĐƯỜNG RS-232)--> [MODEM (DCE)] <--(Đường truyền VIỄN THÔNG)--> [MODEM (DCE)] <--(ĐƯỜNG RS-232)--> [Máy tính (DTE)]`.
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Minh họa mô hình ghép nối điểm-điểm cổ điển của RS-232: mỗi máy tính đóng vai trò thiết bị đầu cuối dữ liệu (DTE) nối qua giao diện RS-232 với thiết bị truyền dữ liệu Modem (DCE) để truyền thông từ xa qua mạng viễn thông.
@@ -2676,7 +2568,7 @@ RS-232 sử dụng phương thức truyền không đối xứng, tức là sử
 Chính vì từ -3V tới 3V là phạm vi không được định nghĩa, trong trường hợp thay đổi giá trị logic từ 0 lên 1 hoặc từ 1 xuống 0 một tín hiệu phải vượt qua khoảng quá độ đó trong một thời gian ngắn hợp lý. Ví dụ, tiêu chuẩn DIN 66259 phần 2 qui định độ dốc tối thiểu của một tín hiệu phải là 6V/ms hoặc 3% nhịp xung, tùy theo giá trị nào nhỏ hơn. Điều này dẫn đến việc phải hạn chế về điện dung của các thiết bị tham gia và của cả đường truyền.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.35: Qui định trạng thái logic của tín hiệu RS-232, Chương 2, Trang 101 (trang sách 86).
+1. Định danh & Vị trí: Hình 2.35: Qui định trạng thái logic của tín hiệu RS-232, Chương 2, Trang PDF 101 (trang sách 86).
 2. Thành phần & Cấu trúc trường/khối: Gồm 2 phần đặt cạnh nhau:
    - Bên trái: Sơ đồ nguyên lý truyền không đối xứng từ bộ kích thích `D` (nối đất) qua `Giao diện RS-232` (dây tín hiệu và dây đất chung) tới bộ thu `R` (nối đất).
    - Bên phải: Đồ thị mức điện áp theo trục đứng với các mốc từ trên xuống dưới: `+25V`, `+15V`, `+3V`, `-3V`, `-15V`, `-25V`:
@@ -2719,7 +2611,7 @@ Chuẩn EIA/TIA-232F quy định ba loại giắc cắm RS-232 là DB-9 (chín c
 <!-- PAGE: 103 -->
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.36: Sơ đồ giắc cắm và chiều tín hiệu RS-232 loại DB-9, Chương 2, Trang 103 (trang sách 88).
+1. Định danh & Vị trí: Hình 2.36: Sơ đồ giắc cắm và chiều tín hiệu RS-232 loại DB-9, Chương 2, Trang PDF 103 (trang sách 88).
 2. Thành phần & Cấu trúc trường/khối: Gồm phần (a) Sơ đồ chân giắc cắm DB-9 (cột phải chân 1–5, cột trái chân 6–9) và phần (b) Sơ đồ chiều tín hiệu giữa `DTE` và `DCE`:
 
 | Chân | Ký hiệu | Tên đầy đủ | Chiều tín hiệu (DTE ↔ DCE) |
@@ -2773,8 +2665,8 @@ Hình 2.38b minh họa một ví dụ ghép nối trực tiếp giữa hai thi�
 
 <!-- TIER3B2_FIG_START: 104 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.37: Sơ đồ giắc cắm RS-232 loại DB-25, Chương 2, Trang 104 (trang sách 89).
-2. Thành phần & Cấu trúc trường/khối: Sơ đồ đầu nối hình thang DB-25 gồm 25 chân xếp thành 2 hàng (hàng trên chân 1–13, hàng dưới chân 14–25) kèm bảng gán chức năng 25 chân ngay tại Trang 104: các chân chính gồm 1 (Shield), 2 (TxD), 3 (RxD), 4 (RTS), 5 (CTS), 6 (DSR), 7 (GND), 8 (DCD), 20 (DTR), 22 (RI), cùng các đường thứ cấp (12, 13, 14, 16, 19), định thời (15, 17, 24), loopback/thử (18, 21, 25) và chọn tốc độ (23).
+1. Định danh & Vị trí: Hình 2.37: Sơ đồ giắc cắm RS-232 loại DB-25, Chương 2, Trang PDF 104 (trang sách 89).
+2. Thành phần & Cấu trúc trường/khối: Sơ đồ đầu nối hình thang DB-25 gồm 25 chân xếp thành hai cột dọc (cột phải chân 1–13, cột trái chân 14–25) kèm bảng gán chức năng 25 chân ngay tại Trang 104: các chân chính gồm 1 (Shield), 2 (TxD), 3 (RxD), 4 (RTS), 5 (CTS), 6 (DSR), 7 (GND), 8 (DCD), 20 (DTR), 22 (RI), cùng các đường thứ cấp (12, 13, 14, 16, 19), định thời (15, 17, 24), loopback/thử (18, 21, 25) và chọn tốc độ (23).
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Quy định thứ tự chân và chức năng tín hiệu của đầu nối 25 chân chuẩn EIA/TIA-232F dùng cho giao tiếp nối tiếp giữa thiết bị đầu cuối dữ liệu (DTE) và Modem/DCE.
 4. Thông số & Chú thích nguyên văn: "DB-25", chân 1..25 ("Shield", "TxD", "RxD", "RTS", "CTS", "DSR", "GND", "DCD", "DTR", "RI", "Loopback cục bộ", "Loopback xa", "Chọn tốc độ truyền", "Chế độ thử"); "Hình 2.37: Sơ đồ giắc cắm RS-232 loại DB-25".
 <!-- TIER3B2_FIG_END: 104 -->
@@ -2783,40 +2675,12 @@ Hình 2.38b minh họa một ví dụ ghép nối trực tiếp giữa hai thi�
 
 <!-- TIER3B2_FIG_START: 105 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-
-1. Định danh & Vị trí: Hình 2.38: Một số ví dụ ghép nối với RS-232, Trang 105 (trang sách 90).
-
-2. Thành phần & Cấu trúc trường/khối:
-
-a) Cấu hình ghép nối tối thiểu:
-   - TxD
-   - RxD
-   - RTS
-   - CTS
-   - DTR
-   - DSR
-   - GND
-
-b) Chế độ bắt tay:
-   - TxD
-   - RxD
-   - RTS
-   - CTS
-   - DTR
-   - DSR
-   - GND
-
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
-   - Hình minh họa các cách kết nối tín hiệu truyền dữ liệu giữa hai thiết bị sử dụng chuẩn RS-232.
-
-4. Thông số & Chú thích nguyên văn:
-   - Transmit Data
-   - Receive Data
-   - Request To Send
-   - Clear To Send
-   - Data Terminal Ready
-   - Data Set Ready
-   - Ground
+1. Định danh & Vị trí: Hình 2.38: Một số ví dụ ghép nối với RS-232, Chương 2, Trang PDF 105 (trang sách 90).
+2. Thành phần & Cấu trúc trường/khối: Gồm 2 sơ đồ đấu nối trực tiếp giữa hai thiết bị (không qua modem) với 7 chân ký hiệu `TxD, RxD, RTS, CTS, DTR, DSR, GND`:
+   - a) Cấu hình ghép nối tối thiểu (3 dây): Nối chéo `TxD` bên này sang `RxD` bên kia, nối chéo `RxD` bên này sang `TxD` bên kia, và nối thẳng `GND — GND`; các chân `RTS, CTS, DTR, DSR` để trống.
+   - b) Chế độ bắt tay (handshake mode): Nối chéo `TxD ↔ RxD`, nối tắt cục bộ `RTS — CTS` ở từng thiết bị, nối chéo `DTR` bên này sang `DSR` bên kia (và ngược lại `DSR ↔ DTR`), và nối thẳng `GND — GND`.
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Cấu hình tối thiểu 3 dây cho phép truyền full-duplex nhưng kiểm soát an toàn truyền thuộc trách nhiệm phần mềm; chế độ bắt tay sử dụng thêm cặp dây chéo `DTR/DSR` (nối tắt `RTS/CTS`) để đảm bảo an toàn giao tiếp phần cứng.
+4. Thông số & Chú thích nguyên văn: "TxD (Transmit Data)", "RxD (Receive Data)", "RTS (Request To Send)", "CTS (Clear To Send)", "DTR (Data Terminal Ready)", "DSR (Data Set Ready)", "GND (Ground)", "a) Cấu hình ghép nối tối thiểu", "b) Chế độ bắt tay"; "Hình 2.38: Một số ví dụ ghép nối với RS-232".
 <!-- TIER3B2_FIG_END: 105 -->
 
 ## 2.8.3 RS-422
@@ -2840,8 +2704,6 @@ Khác với RS-232, RS-422 sử dụng tín hiệu điện áp chênh lệch đ�
 * T<sub>B</sub> - Thời gian bit
 
 Trong cấu hình ghép nối tối thiểu cho RS-422 cần một đôi dây dùng truyền dẫn tín hiệu (A và B). Trong cấu hình này chỉ có thể dùng phương pháp truyền một chiều (simplex) hoặc hai chiều gián đoạn (half-duplex).
-
-## Hình 2.38: Một số ví dụ ghép nối với RS-232
 
 <!-- PAGE: 106 -->
 
@@ -2868,7 +2730,7 @@ Bảng 2.4: Tóm tắt các thông số quan trọng của RS-485
 | Điện áp chế độ chung đầu ra $V_{OC}$ | $R_{LOAD} = 54\Omega$ | -1V       | 3V     |
 | Độ nhạy cảm đầu vào | -7V ≤ $V_{CM}$ ≤ 12V |            | ±200mV |
 | Điện áp chế độ chung $V_{CM}$ |            | -7V       | 12V    |
-| Trở kháng đầu vào |            |           | 12kΩ   |
+| Trở kháng đầu vào |            | 12kΩ      |        |
 
 * $T_B$ là thời gian biểu diễn của bit.
 
@@ -2886,29 +2748,12 @@ RS-485 cho phép nối mạng 32 tải đơn vị (unit load, UL), ứng với 3
 
 <!-- TIER3B2_FIG_START: 107 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-
-1. Định danh & Vị trí: Hình 2.39: Sơ đồ bộ kích thích (driver) và bộ thu (receiver) RS-485, Trang 107 (trang sách 92).
-
-2. Thành phần & Cấu trúc trường/khối:
-   - Bộ Kích Thích (Driver):
-     * A: Đầu ra tín hiệu
-     * D: Mạch khuếch đại
-     * Enable: Nhập vào để kích hoạt
-     * B và C: Đầu vào tín hiệu
-
-   - Bộ Thu (Receiver):
-     * R: Mạch nhận tín hiệu
-     * A: Đầu ra tín hiệu
-     * B và C: Đầu vào tín hiệu
-     * Vcc: Nguồn điện
-
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
-   - Bộ Kích Thích (Driver): Phát sinh tín hiệu cho các trạm khác.
-   - Bộ Thu (Receiver): Nhận tín hiệu từ các trạm khác.
-
-4. Thông số & Chú thích nguyên văn:
-   - "Enable": Nhập vào để kích hoạt.
-   - "Vcc": Nguồn điện.
+1. Định danh & Vị trí: Hình 2.39: Sơ đồ bộ kích thích (driver) và bộ thu (receiver) RS-485, Chương 2, Trang PDF 107 (trang sách 92).
+2. Thành phần & Cấu trúc trường/khối: Gồm 2 sơ đồ mạch đặt cạnh nhau:
+   - Trái (`RS-485 Driver`): Bộ khuếch đại vi sai `D` có 1 đầu vào tín hiệu bên trái, 1 chân điều khiển `Enable` phía dưới (chuyển giữa trạng thái phát và trở kháng cao tri-state), 2 đầu ra tín hiệu vi sai `A` (không đảo) và `B` (đảo pha), cùng dây nối đất `C`.
+   - Phải (`RS-485 Receiver`): Bộ thu vi sai `R` có 2 đầu vào tín hiệu `A` và `B`, dây nối đất `C` và 1 đầu ra dữ liệu bên phải. Phía đầu vào mô hình hóa điện áp chênh lệch gồm hai nguồn `1/2 V_I` mắc trên nhánh `A` và `B`, cùng nguồn điện áp chế độ chung `$V_{CM}$` nối giữa điểm chung và đất `C`.
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Bộ kích thích RS-485 sử dụng tín hiệu `Enable` để đưa đầu ra về trạng thái trở kháng cao (`tri-state`) khi rỗi, cho phép tối đa 32 trạm ghép nối đa điểm trên cùng 1 đoạn bus; bộ thu đánh giá hiệu điện áp vi sai giữa `A` và `B` dưới tác động của điện áp chế độ chung `$V_{CM}$`.
+4. Thông số & Chú thích nguyên văn: "RS-485 Driver" ("D", "Enable", "A", "B", "C"), "RS-485 Receiver" ("R", "A", "B", "C", "1/2 V_I", "V_CM"); "Hình 2.39: Sơ đồ bộ kích thích (driver) và bộ thu (receiver) RS-485".
 <!-- TIER3B2_FIG_END: 107 -->
 
 <!-- PAGE: 108 -->
@@ -2916,7 +2761,7 @@ RS-485 cho phép nối mạng 32 tải đơn vị (unit load, UL), ứng với 3
 phải giảm tốc độ truyền thông, vì các trạm có trở kháng lớn sẽ hoạt động chậm hơn.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.40: Qui định trạng thái logic của tín hiệu RS-485, Chương 2, Trang 108 (trang sách 93).
+1. Định danh & Vị trí: Hình 2.40: Qui định trạng thái logic của tín hiệu RS-485, Chương 2, Trang PDF 108 (trang sách 93).
 2. Thành phần & Cấu trúc trường/khối: Đồ thị mức điện áp chênh lệch theo trục đứng gồm các mốc từ trên xuống dưới: `+6V`, `+5V`, `+1.5V/+0.2V`, `-1.5V/-0.2V`, `-5V`, `-6V`:
    - Logic `0`: từ `+1.5V` (bên phát) / `+0.2V` (bên thu) đến `+5V`.
    - `Khu vực quá độ`: từ `-1.5V/-0.2V` đến `+1.5V/+0.2V`.
@@ -2931,10 +2776,10 @@ Giới hạn 32 tải đơn vị xuất phát từ đặc tính kỹ thuật c�
 - 32 tải đơn vị mắc song song với dòng 1mA qua mỗi tải (trường hợp xấu nhất), tạo dòng tương đương với 32mA.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.41: Định nghĩa một tải đơn vị, Chương 2, Trang 108 (trang sách 93).
+1. Định danh & Vị trí: Hình 2.41: Định nghĩa một tải đơn vị, Chương 2, Trang PDF 108 (trang sách 93).
 2. Thành phần & Cấu trúc trường/khối: Đồ thị đặc tuyến dòng-áp (trục ngang là điện áp từ `-7V` đến `+12V` với các mốc `-7V`, `-3V`, `5V`, `12V`; trục đứng là dòng điện từ `-0.8mA` đến `+1mA`), vùng tô xám biểu diễn miền dòng điện cho phép của 1 tải đơn vị (Unit Load, UL):
-   - Tại `-7V`: dòng rò cho phép xuống tới `-0.8mA` (tiến tuyến về 0 tại `-3V`).
-   - Tại `+12V`: dòng cho phép lên tới `+1mA` (tiến tuyến từ 0 tại `+5V`, với đường giới hạn trên nối từ `-3V` lên `+12V` đạt `1mA`, và đường giới hạn dưới nối từ `-7V` tại `-0.8mA` lên `+5V`).
+   - Tại `-7V`: dòng rò cho phép xuống tới `-0.8mA` (tuyến tính về 0 tại `-3V`).
+   - Tại `+12V`: dòng cho phép lên tới `+1mA` (tuyến tính từ 0 tại `+5V`, với đường giới hạn trên nối từ `-3V` lên `+12V` đạt `1mA`, và đường giới hạn dưới nối từ `-7V` tại `-0.8mA` lên `+5V`).
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Quy định đặc tuyến V-I chuẩn của 1 tải đơn vị (1 UL) trong RS-485: ở phạm vi điện áp chế độ chung `-7V..+12V`, dòng tiêu thụ tối đa nằm trong khoảng `-0,8 mA` đến `+1 mA`, là cơ sở cho giới hạn tối đa 32 UL trên một đoạn bus RS-485.
 4. Thông số & Chú thích nguyên văn: "-7V", "-3V", "5V", "12V", "1mA", "-0.8mA"; "Hình 2.41: Định nghĩa một tải đơn vị".
 
@@ -2947,13 +2792,13 @@ Cũng như RS-422, RS-485 cho phép khoảng cách tối đa giữa trạm đầ
 Tốc độ truyền tối đa cũng phụ thuộc vào chất lượng cáp mạng, cụ thể là đôi dây xoắn kiểu STP có khả năng chống nhiễu tốt hơn loại UTP và vì thế có thể truyền với tốc độ cao hơn. Có thể sử dụng các bộ lặp để tăng số trạm trong một mạng, cũng như chiều dài dây dẫn lên nhiều lần, đồng thời đảm bảo được chất lượng tín hiệu.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.42: Quan hệ giữa tốc độ truyền và chiều dài dây dẫn tối đa trong RS-422/RS-485 sử dụng đôi dây xoắn AWG 24, Chương 2, Trang 109 (trang sách 94).
+1. Định danh & Vị trí: Hình 2.42: Quan hệ giữa tốc độ truyền và chiều dài dây dẫn tối đa trong RS-422/RS-485 sử dụng đôi dây xoắn AWG 24, Chương 2, Trang PDF 109 (trang sách 94).
 2. Thành phần & Cấu trúc trường/khối: Đồ thị log-log với trục hoành là `Tốc độ truyền tải (bit/s)` (các mốc `100`, `1k`, `10k`, `100k`, `1M`, `10M`) và trục tung là `Chiều dài dây (m)` (các mốc `3`, `12`, `30`, `300`, `1200`, `3000`):
    - Đoạn nằm ngang (tốc độ `100 bit/s` đến `100k bit/s`): chiều dài dây tối đa không đổi ở mức `1200 m`.
    - Đoạn dốc giảm tuyến tính trên thang log-log (từ `100k bit/s` đến `10M bit/s`):
      - Tại `100k bit/s`: `1200 m`
      - Tại `1M bit/s`: khoảng `120 m`
-     - Tại `10M bit/s`: `12 m`
+     - Tại `10M bit/s`: khoảng `12 m`; đường đặc tuyến còn có đoạn thẳng đứng xuống gần mốc `3 m`. Các giá trị đọc từ đường đặc tuyến là xấp xỉ.
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Thể hiện sự đánh đổi bắt buộc giữa tốc độ truyền và chiều dài dây tối đa trong RS-422/RS-485: không thể đồng thời truyền ở tốc độ tối đa `10 Mbit/s` với khoảng cách tối đa `1200 m`.
 4. Thông số & Chú thích nguyên văn: Trục tung "Chiều dài dây (m)" (`3, 12, 30, 300, 1200, 3000`); trục hoành "Tốc độ truyền tải (bit/s)" (`100, 1k, 10k, 100k, 1M, 10M`); "Hình 2.42: Quan hệ giữa tốc độ truyền và chiều dài dây dẫn tối đa trong RS-422/RS-485 sử dụng đôi dây xoắn AWG 24.".
 
@@ -2968,12 +2813,12 @@ Cấu hình phổ biến nhất là sử dụng hai dây dẫn cho việc truy�
 **đường dẫn được kết thúc bằng hai trở tại hai đầu chứ không được phép ở giữa đường dây. Vì mục đích đơn giản, dây đất không được vẽ ở đây, tuy nhiên trong thực tế việc nối dây đất là rất cần thiết.**
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.43: Cấu hình mạng RS-485 hai dây, Chương 2, Trang 110 (trang sách 95).
+1. Định danh & Vị trí: Hình 2.43: Cấu hình mạng RS-485 hai dây, Chương 2, Trang PDF 110 (trang sách 95).
 2. Thành phần & Cấu trúc trường/khối: Gồm 2 dây dẫn truyền tín hiệu chạy song song nối 4 trạm thu phát (mỗi trạm gồm 1 bộ kích thích `D` có chân điều khiển tri-state và 1 bộ thu `R` nối chung vào 2 dây bus; 2 trạm nằm ở hai đầu, 2 trạm nằm ở giữa). Tại hai đầu đoạn bus mắc hai điện trở đầu cuối `$R_T$` song song giữa hai dây (trước hai trạm đầu cuối).
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Cấu hình 2 dây chuẩn của RS-485 hoạt động theo chế độ hai chiều gián đoạn (half-duplex), tất cả các trạm nối chung một đường dẫn và kết thúc bằng đúng hai trở đầu cuối `$R_T$` ở hai đầu dây (dây đất không vẽ trên hình nhưng rất cần thiết trong thực tế).
 4. Thông số & Chú thích nguyên văn: "D", "R", "$R_T$" (ở hai đầu); "Hình 2.43: Cấu hình mạng RS-485 hai dây".
 
-Một mạng RS-485 cũng có thể được nối theo kiểu 4 dây, như **Hình 2.44** mô tả. Một trạm chủ (master) đóng vai trò điều khiển toàn bộ giao tiếp giữa các trạm kế cả việc truy nhập đường dẫn. Các trạm tớ (slave) không thể liên hệ trực tiếp mà đều phải qua trạm chủ. Trạm chủ phát tín hiệu yêu cầu và các trạm tớ có trách nhiệm đáp ứng. Vấn đề kiểm soát thâm nhập đường dẫn ở đây chính là việc không cho các trạm tớ không trả cùng một lúc. Với cấu hình này, việc truyền thông có thể thực hiện chế độ hai chiều toàn phần (full-duplex), phù hợp với các ứng dụng đòi hỏi tốc độ truyền tải thông tin cao, tuy nhiên ở đây phải trả giá cho hai đường dây bổ sung.
+Một mạng RS-485 cũng có thể được nối theo kiểu 4 dây, như **Hình 2.44** mô tả. Một trạm chủ (master) đóng vai trò điều khiển toàn bộ giao tiếp giữa các trạm kể cả việc truy nhập đường dẫn. Các trạm tớ (slave) không thể liên hệ trực tiếp mà đều phải qua trạm chủ. Trạm chủ phát tín hiệu yêu cầu và các trạm tớ có trách nhiệm đáp ứng. Vấn đề kiểm soát thâm nhập đường dẫn ở đây chính là việc khống chế các trạm tớ không trả lời cùng một lúc. Với cấu hình này, việc truyền thông có thể thực hiện chế độ hai chiều toàn phần (full-duplex), phù hợp với các ứng dụng đòi hỏi tốc độ truyền tải thông tin cao, tuy nhiên ở đây phải trả giá cho hai đường dây bổ sung.
 
 **Cáp nối**
 
@@ -2988,7 +2833,7 @@ Do tốc độ truyền thông và chiều dài dây dẫn có thể khác nhau 
 tác hại nghiêm trọng trong thực tế là dùng trở đầu cuối tại mỗi trạm. Đối với một mạng bus có 10 trạm thì trở kháng tạo ra do các trở đầu cuối mắc song song sẽ là 10Ω thay chứ không phải 50Ω như thông thường. Chú ý rằng tải của các trở đầu cuối chiếm phần lớn trong toàn mạch, nên trong trường hợp này hậu quả gây ra là dòng qua các trở đầu cuối sẽ lấn át, các tín hiệu mang thông tin tới các bộ thu sẽ suy yếu mạnh dẫn tới sai lệch hoàn toàn. Một số bộ nối có tích hợp sẵn trở đầu cuối, có thể dùng jumper để chọn chế độ thích hợp tùy theo vị trí của trạm trong mạng.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.44: Cấu hình mạng RS-485 sử dụng 4 dây, Chương 2, Trang 111 (trang sách 96).
+1. Định danh & Vị trí: Hình 2.44: Cấu hình mạng RS-485 sử dụng 4 dây, Chương 2, Trang PDF 111 (trang sách 96).
 2. Thành phần & Cấu trúc trường/khối: Gồm 4 dây dẫn chia thành 2 cặp riêng biệt nối giữa 1 trạm `Master` (bên trái) và 3 trạm `Slave` (2 trạm ở dưới và 1 trạm ở bên phải):
    - Cặp dây trên (kênh phát của Master -> thu của các Slave): ngõ ra `D` của `Master` nối tới các ngõ vào `R` của tất cả các `Slave`; hai đầu cặp dây mắc trở đầu cuối `$R_T$`.
    - Cặp dây dưới (kênh phát của các Slave -> thu của Master): ngõ ra `D` (có chân điều khiển tri-state) của các `Slave` nối về ngõ vào `R` của `Master`; hai đầu cặp dây mắc trở đầu cuối `$R_T$`.
@@ -3002,7 +2847,7 @@ Phương pháp được dùng phổ biến nhất là chỉ dùng một điện 
 <!-- PAGE: 112 -->
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 2.45: Các phương pháp chặn đầu cuối RS-485/RS-422, Chương 2, Trang 112 (trang sách 97).
+1. Định danh & Vị trí: Hình 2.45: Các phương pháp chặn đầu cuối RS-485/RS-422, Chương 2, Trang PDF 112 (trang sách 97).
 2. Thành phần & Cấu trúc trường/khối: Gồm 4 sơ đồ mạch giữa hai dây `A` và `B` đặt cạnh nhau kèm bảng so sánh 4 phương pháp ngay bên dưới:
    - `Không chặn`: Hai đầu dây `A`, `B` để hở.
    - `Song song`: Một điện trở thuần `R` mắc trực tiếp giữa hai dây `A` và `B`.
@@ -3018,7 +2863,7 @@ Phương pháp được dùng phổ biến nhất là chỉ dùng một điện 
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Chặn song song triệt phản xạ tốt nhưng hao nguồn; chặn RC giảm hao nguồn một chiều nhưng tạo mạch thông thấp hạn chế tốc độ cao; chặn tin cậy vừa triệt phản xạ ở tốc độ cao vừa đảm bảo dòng/áp thiên áp tối thiểu khi bus rỗi hoặc đứt dây.
 4. Thông số & Chú thích nguyên văn: "A", "B", "V+", "PHƯƠNG PHÁP: Không chặn / Song song / RC / Tin cậy", "TỐC ĐỘ", "C. LƯỢNG", "TỔN HAO NGUỒN"; "Hình 2.45: Các phương pháp chặn đầu cuối RS-485/RS-422".
 
-Phương pháp thứ hai được gọi là **chặn RC**, sử dụng kết hợp một tụ C mắc nối tiếp với điện trở R. Mạch RC này cho phép khắc phục nhược điểm của cách sử dụng một điện trở thuần nêu trên. Trong lúc tín hiệu ở giai đoạn quá độ, tụ C có tác dụng ngắn mạch và trở R có tác dụng chặn đầu cuối. Khi tụ C đảo chiều sẽ cân trở dòng một chiều và vì thế có tác dụng giảm tải. Tuy nhiên, hiệu ứng thông thấp (lowpass) của mạch RC không cho phép hệ thống làm việc với tốc độ cao.
+Phương pháp thứ hai được gọi là **chặn RC**, sử dụng kết hợp một tụ C mắc nối tiếp với điện trở R. Mạch RC này cho phép khắc phục nhược điểm của cách sử dụng một điện trở thuần nêu trên. Trong lúc tín hiệu ở giai đoạn quá độ, tụ C có tác dụng ngắn mạch và trở R có tác dụng chặn đầu cuối. Khi tụ C đảo chiều sẽ cản trở dòng một chiều và vì thế có tác dụng giảm tải. Tuy nhiên, hiệu ứng thông thấp (lowpass) của mạch RC không cho phép hệ thống làm việc với tốc độ cao.
 
 Một biến thể của phương pháp chặn song song cũng được sử dụng rộng rãi có tên là **chặn tin cậy**, bởi nó có tác dụng khác nữa là tạo thiên áp tin cậy (fail-safe biasing) đảm bảo một dòng tối thiểu cho trường hợp bus rỗi hoặc có sự cố.
 
@@ -3114,7 +2959,7 @@ Chương này giới thiệu các thành phần cơ bản trong một hệ thố
 
 ## 3.1 Phương tiện truyền dẫn
 
-Môi trường truyền dẫn hay phương tiện truyền dẫn ảnh hưởng lớn tới chất lượng tín hiệu, tốc độ bền vững của tín hiệu với nhiễu bên ngoài và tính tương thích điện tử của hệ thống truyền thông. Tốc độ truyền và khoảng cách truyền dẫn tối đa cho phép cũng phụ thuộc vào sự lựa chọn phương tiện truyền dẫn. Ngoài các đặc tính kỹ thuật, các phương tiện truyền dẫn còn khác nhau ở mức độ tiện lợi sử dụng (lắp đặt, đấu dây) và giá thành. Bên cạnh chuẩn truyền dẫn, mỗi hệ thống bus đều có qui định chặt chẽ về chủng loại và các chỉ tiêu chất lượng của môi trường truyền dẫn được phép sử dụng. Tuy nhiên, trong khi qui định về chuẩn truyền dẫn thuộc lớp vật lý thì môi trường truyền dẫn lại nằm ngoài phạm vi đề cập của mô hình qui chiếu OSI.
+Môi trường truyền dẫn hay phương tiện truyền dẫn ảnh hưởng lớn tới chất lượng tín hiệu, tới độ bền vững của tín hiệu với nhiễu bên ngoài và tính tương thích điện từ của hệ thống truyền thông. Tốc độ truyền và khoảng cách truyền dẫn tối đa cho phép cũng phụ thuộc vào sự lựa chọn phương tiện truyền dẫn. Ngoài các đặc tính kỹ thuật, các phương tiện truyền dẫn còn khác nhau ở mức độ tiện lợi sử dụng (lắp đặt, đấu dây) và giá thành. Bên cạnh chuẩn truyền dẫn, mỗi hệ thống bus đều có qui định chặt chẽ về chủng loại và các chỉ tiêu chất lượng của môi trường truyền dẫn được phép sử dụng. Tuy nhiên, trong khi qui định về chuẩn truyền dẫn thuộc lớp vật lý thì môi trường truyền dẫn lại nằm ngoài phạm vi đề cập của mô hình qui chiếu OSI.
 
 Nếu không xét tới các đặc điểm riêng biệt của từng hệ thống mạng cụ thể (ví dụ phương pháp truy nhập bus), tốc độ truyền tối đa của một kênh truyền dẫn phụ thuộc vào (độ rộng) băng thông của kênh truyền. Đối với môi trường không có nhiễu, theo thuyết Nyquist thì:
 
@@ -3144,22 +2989,11 @@ Trong kỹ thuật truyền thông nói chung như truyền thông công nghiệ
 
 Dải tần của một số phương tiện truyền dẫn tiêu biểu được mô tả trên Hình 3.1.
 
-| Dải tần | Khoảng tần số f(Hz) |
-| --- | --- |
-| LF | $10^4 - 10^5$ |
-| MF | $10^5 - 10^6$ |
-| HF | $10^6 - 10^7$ |
-| VHF | $10^7 - 10^8$ |
-| UHF | $10^8 - 10^9$ |
-| SHF | $10^9 - 10^{10}$ |
-| EHF | $10^{10} - 10^{11}$ |
-| THF | $10^{11} - 10^{12}$ |
-| (Trên THF) | $10^{12} - 10^{16}$ |
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.1: Dải tần của các phương tiện truyền dẫn tiêu biểu, Chương 3, Trang 118 (trang sách 103).
-2. Thành phần & Cấu trúc trường/khối: Biểu đồ phổ tần số f(Hz) từ $10^4$ đến $10^{16}$ Hz (trục trên là $f(\text{Hz})$, trục dưới là tên dải tần `LF, MF, HF, VHF, UHF, SHF, EHF, THF`), thể hiện khoảng tần số làm việc của 9 phương tiện:
-   - Đôi dây xoắn: từ $10^4$ Hz đến khoảng $10^6$ Hz (vùng LF–MF).
+1. Định danh & Vị trí: Hình 3.1: Dải tần của các phương tiện truyền dẫn tiêu biểu, Chương 3, Trang PDF 118 (trang sách 103).
+2. Thành phần & Cấu trúc trường/khối: Biểu đồ phổ tần số f(Hz) từ $10^4$ đến $10^{16}$ Hz (trục trên là $f(\text{Hz})$, trục dưới là tên dải tần `LF, MF, HF, VHF, UHF, SHF, EHF, THF`), thể hiện khoảng tần số làm việc của 9 phương tiện; các giá trị đầu/cuối dưới đây là đọc xấp xỉ từ đồ thị, không phải số liệu bảng:
+   - Đôi dây xoắn: từ $10^4$ Hz đến trên mốc $10^6$ Hz.
    - Cáp đồng trục: từ $10^5$ Hz đến gần $10^9$ Hz (MF–UHF).
    - AM radio: khoảng $5 \times 10^5$ đến gần $2 \times 10^6$ Hz (vùng MF–HF).
    - FM radio: quanh $10^8$ Hz (VHF–UHF).
@@ -3167,7 +3001,7 @@ Dải tần của một số phương tiện truyền dẫn tiêu biểu đượ
    - Vệ tinh: từ dưới $10^9$ Hz đến khoảng $10^{11}$ Hz (UHF–EHF).
    - Vi sóng mặt đất: khoảng $10^9$ đến $10^{11}$ Hz (SHF–EHF).
    - Sợi quang: khoảng $10^{14}$ đến $10^{15}$ Hz.
-   - Hồng ngoại: khoảng $10^{13}$ đến $10^{16}$ Hz.
+   - Hồng ngoại: khoảng $10^{14}$ đến $10^{16}$ Hz.
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: So sánh dải tần làm việc của cáp điện (đôi dây xoắn, cáp đồng trục), vô tuyến (AM, FM, TV, vi sóng, vệ tinh) và cáp quang/hồng ngoại; dải tần càng rộng thì khả năng đạt tốc độ truyền bit tối đa càng cao.
 4. Thông số & Chú thích nguyên văn: "f(Hz): $10^4..10^{16}$", "Dải tần: LF, MF, HF, VHF, UHF, SHF, EHF, THF", "Đôi dây xoắn", "Cáp đồng trục", "AM radio", "FM radio", "TV", "Vệ tinh", "Vi sóng mặt đất", "Sợi quang", "Hồng ngoại"; "Hình 3.1: Dải tần của các phương tiện truyền dẫn tiêu biểu".
 
@@ -3186,7 +3020,7 @@ Trong các hệ thống truyền thông công nghiệp, đôi dây xoắn thư�
 <!-- TIER3B2_FIG_START: 119 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
 
-1. Định danh & Vị trí: Hình 3.2: Đôi dây xoắn và tác dụng trung hòa trường điện từ, Trang 119 (trang sách 104).
+1. Định danh & Vị trí: Hình 3.2: Đôi dây xoắn và tác dụng trung hòa trường điện từ, Trang PDF 119 (trang sách 104).
 
 2. Thành phần & Cấu trúc trường/khối: 
    - Hai sợi dây đồng xoắn với nhau.
@@ -3219,7 +3053,7 @@ Tuy tốc độ truyền của các loại cáp đôi dây xoắn không cao l�
 
 <!-- TIER3B2_FIG_START: 120 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.3: Hai kiểu cáp đôi dây xoắn - STP và UTP, Chương 3, Trang 120 (trang sách 105).
+1. Định danh & Vị trí: Hình 3.3: Hai kiểu cáp đôi dây xoắn - STP và UTP, Chương 3, Trang PDF 120 (trang sách 105).
 2. Thành phần & Cấu trúc trường/khối: Gồm hai hình cắt minh họa cấu tạo hai loại cáp đôi dây xoắn đặt cạnh nhau:
    - a) STP (Shielded Twisted Pair): Ngoài lớp vỏ bọc bảo vệ chung bên ngoài của cả sợi cáp, từng đôi dây xoắn bên trong có thêm lớp lưới/lá kim loại che chắn riêng.
    - b) UTP (Unshielded Twisted Pair): Chỉ có lớp vỏ bọc chung bên ngoài bao quanh các đôi dây xoắn, không có lớp che chắn riêng cho từng đôi dây.
@@ -3233,8 +3067,8 @@ Tuy tốc độ truyền của các loại cáp đôi dây xoắn không cao l�
 
 <!-- TIER3B2_FIG_START: 121 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.4: Cáp đôi dây xoắn STP (Siemens), Chương 3, Trang 121 (trang sách 106).
-2. Thành phần & Cấu trúc trường/khối: Hình ảnh mặt cắt thực tế sản phẩm cáp đôi dây xoắn có bọc bảo vệ (STP) của hãng Siemens dùng cho mạng MPI và PROFIBUS, gồm lớp vỏ bọc ngoài cùng, lớp lưới kim loại và màng bọc chống nhiễu bao quanh lõi đôi dây đồng xoắn có vỏ cách điện màu xanh và đỏ.
+1. Định danh & Vị trí: Hình 3.4: Cáp đôi dây xoắn STP (Siemens), Chương 3, Trang PDF 121 (trang sách 106).
+2. Thành phần & Cấu trúc trường/khối: Hình ảnh mặt cắt thực tế sản phẩm cáp đôi dây xoắn có bọc bảo vệ (STP) của hãng Siemens dùng cho mạng MPI và PROFIBUS, gồm lớp vỏ bọc ngoài cùng, lớp lưới kim loại và màng bọc chống nhiễu bao quanh lõi đôi dây đồng xoắn (ảnh chụp đơn sắc, trên thân vỏ cáp in dòng chữ `SIEMENS SINEC L2 ...`).
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Minh họa cấu tạo cáp đôi dây xoắn STP công nghiệp chuẩn chống nhiễu cao của Siemens, cho phép truyền thông tốc độ tối đa tới 12 Mbit/s trong mạng MPI và PROFIBUS.
 4. Thông số & Chú thích nguyên văn: "Hình 3.4: Cáp đôi dây xoắn STP (Siemens)".
 <!-- TIER3B2_FIG_END: 121 -->
@@ -3247,7 +3081,7 @@ Cáp đồng trục thích hợp cho cả truyền tín hiệu tương tự và 
 
 <!-- TIER3B2_FIG_START: 121 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.5: Cấu tạo cáp đồng trục, Chương 3, Trang 121 (trang sách 106).
+1. Định danh & Vị trí: Hình 3.5: Cấu tạo cáp đồng trục, Chương 3, Trang PDF 121 (trang sách 106).
 2. Thành phần & Cấu trúc trường/khối: Hình cắt đồng tâm từ ngoài vào trong gồm 4 lớp:
    - Vỏ bọc (PVC) ở ngoài cùng
    - Lớp dẫn ngoài (Cu) dạng ống/lưới bao bọc xung quanh
@@ -3264,7 +3098,7 @@ Phạm vi ứng dụng cổ điển của cáp đồng trục chính là trong c
 Nhờ cấu trúc đặc biệt cũng như tác dụng của lớp dẫn ngoài, các điện trường và từ trường được giữ gần như hoàn toàn bên trong một cáp đồng trục. Chính vì vậy hiện tượng xuyên âm không đáng kể so với ở cáp đôi dây xoắn. Bên cạnh đó, hiệu ứng bề mặt<sup>5</sup> cũng làm giảm sự tổn hao trên đường truyền khi sử dụng cáp truyền có đường kính lớn. Hình 3.6 biểu thị sự suy giảm đường truyền giữa cáp đồng trục so sánh với đôi dây xoắn. Về đặc tính động học, cáp đồng trục có dải tần lớn hơn đôi dây xoắn nên việc tăng tần số nhịp để nâng tốc độ truyền cũng dễ thực hiện hơn. Tốc độ truyền tối đa cho phép có thể tới 1-2 Gbit/s. Với tốc độ thấp, khoảng cách truyền có thể tới vài nghìn mét mà không cần bộ lặp. Tuy nhiên, bên cạnh giá thành cao hơn đôi dây xoắn thì việc lắp đặt, đấu dây phức tạp cũng là một nhược điểm của chúng. Vì vậy trong truyền thông công nghiệp, cáp đồng trục chủ yếu được dùng ở các cấp trên (bus hệ thống, bus xí nghiệp) như ControlNet và Ethernet.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.6: Suy giảm đường truyền của đôi dây xoắn và cáp đồng trục, Chương 3, Trang 122 (trang sách 107).
+1. Định danh & Vị trí: Hình 3.6: Suy giảm đường truyền của đôi dây xoắn và cáp đồng trục, Chương 3, Trang PDF 122 (trang sách 107).
 2. Thành phần & Cấu trúc trường/khối: Đồ thị log-log với trục hoành là `Tần số (MHz)` (các mốc `1`, `10`, `100`, `1000`) và trục tung là `Suy giảm (dB/100m)` (các mốc `1`, `10`, `100`), gồm 2 đường đặc tuyến đi lên theo tần số:
    - Đường nét đậm (`STP` — đôi dây xoắn có bọc lót): từ `(1 MHz, ~3 dB/100m)` qua `(10 MHz, ~10 dB/100m)` tới `(100 MHz, ~30 dB/100m)`.
    - Đường nét mảnh (`Coax` — cáp đồng trục): nằm thấp hơn đường STP trên toàn dải, từ `(1 MHz, ~1,4 dB/100m)` qua `(10 MHz, ~5 dB/100m)`, `(100 MHz, ~17 dB/100m)` tới gần `(500 MHz, ~40 dB/100m)`.
@@ -3296,8 +3130,8 @@ Nguyên tắc làm việc của cáp quang được minh họa trên Hình 3.8.
 
 <!-- TIER3B2_FIG_START: 123 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.7: Nguyên tắc phản xạ toàn phần ($n_1 > n_2$), Chương 3, Trang 123 (trang sách 108).
-2. Thành phần & Cấu trúc trường/khối: Mặt phân cách nằm ngang giữa môi trường phía dưới có chiết suất $n_1$ và môi trường phía trên có chiết suất $n_2$ ($n_1 > n_2$), có đường pháp tuyến (đường trực giao) thẳng đứng. Tia sáng tới từ môi trường $n_1$ hợp với đường trực giao góc lệch $\alpha$: khi $\alpha \ge \arctan(n_1/n_2)$, tia sáng bị phản xạ toàn phần quay trở lại môi trường $n_1$ với cùng góc $\alpha$.
+1. Định danh & Vị trí: Hình 3.7: Nguyên tắc phản xạ toàn phần ($n_1 > n_2$), Chương 3, Trang PDF 123 (trang sách 108).
+2. Thành phần & Cấu trúc trường/khối: Mặt phân cách nằm ngang giữa môi trường phía trên có chiết suất $n_1$ và môi trường phía dưới có chiết suất $n_2$ ($n_1 > n_2$), có đường pháp tuyến (đường trực giao) thẳng đứng. Tia sáng tới từ môi trường $n_1$ hợp với đường trực giao góc lệch $\alpha$: khi $\alpha \ge \arctan(n_1/n_2)$, tia sáng bị phản xạ toàn phần quay trở lại môi trường $n_1$ với cùng góc $\alpha$.
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Minh họa điều kiện phản xạ toàn phần tại bề mặt tiếp xúc giữa lõi sợi quang ($n_1$) và lớp bọc ($n_2$, với $n_1$ lớn hơn $n_2$ khoảng 1%) làm cơ sở truyền tín hiệu ánh sáng trong cáp quang.
 4. Thông số & Chú thích nguyên văn: "$n_1$", "$n_2$", "$\alpha$", "$n_1 > n_2$"; "Hình 3.7: Nguyên tắc phản xạ toàn phần ($n_1 > n_2$)".
 <!-- TIER3B2_FIG_END: 123 -->
@@ -3305,7 +3139,7 @@ Nguyên tắc làm việc của cáp quang được minh họa trên Hình 3.8.
 <!-- PAGE: 124 -->
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.8: Nguyên tắc làm việc của cáp quang, Chương 3, Trang 124 (trang sách 109).
+1. Định danh & Vị trí: Hình 3.8: Nguyên tắc làm việc của cáp quang, Chương 3, Trang PDF 124 (trang sách 109).
 2. Thành phần & Cấu trúc trường/khối: Hình cắt trụ đồng tâm gồm lõi sợi quang ở trong có chiết suất `$n_1$` và lớp bọc bên ngoài có chiết suất `$n_2$`; tia ánh sáng đi vào mặt cắt đầu lõi với góc lệch `$\varphi$` so với trục dọc của sợi quang (nét gạch chấm), sau đó phản xạ toàn phần liên tiếp theo đường rích rắc bên trong lõi `$n_1$` tại mặt tiếp xúc với lớp bọc `$n_2$`.
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Khi tia sáng đi vào lõi với góc lệch `$\varphi$` thỏa mãn `$\sin \varphi = \sqrt{n_1^2 - n_2^2}$`, tia sáng bị phản xạ toàn phần tại biên lõi–vỏ (`$n_1 > n_2$`) và truyền đi theo đường rích rắc dọc theo cáp quang với suy giảm rất nhỏ.
 4. Thông số & Chú thích nguyên văn: "$\varphi$", "$n_1$", "$n_2$"; "Hình 3.8: Nguyên tắc làm việc của cáp quang".
@@ -3332,7 +3166,7 @@ Trên Hình 3.9 là hình ảnh một ví dụ sản phẩm cáp sợi thủy ti
 | --- | --- | --- | --- |
 | Đường đặc tính của hệ số khúc xạ | Dạng bậc thang (nhảy cấp từ lõi ra lớp bọc) | Dạng parabol liên tục (giảm dần từ tâm ra vỏ) | Dạng bậc thang với lõi rất hẹp |
 | Đường đi của tia sáng | Nhiều tia phản xạ gấp khúc (zig-zag) | Nhiều tia uốn lượn hình sin hội tụ | Một tia truyền thẳng dọc trục lõi |
-| Đường kính trong | 50 μm | | 9 μm |
+| Đường kính trong | 50 μm | 50 μm | 9 μm |
 | Đường kính ngoài | 250 μm | 125 μm | 125 μm |
 | Độ suy giảm 1dB/100m ở tần số | 100 MHz | 1GHz | 100GHz |
 | Bộ phát / bộ thu | LED / Điôt PIN hoặc APD¹ | LED / Điôt PIN hoặc APD¹ | Điôt laze / APD |
@@ -3343,22 +3177,10 @@ Trên Hình 3.9 là hình ảnh một ví dụ sản phẩm cáp sợi thủy ti
 
 <!-- TIER3B2_FIG_START: 125 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-
-1. Định danh & Vị trí: Hình 3.9: Ví dụ một sản phẩm cáp sợi thủy tinh, Trang 125 (trang sách 110).
-
-2. Thành phần & Cấu trúc trường/khối:
-
-- Cáp sợi thủy tinh
-    - Sợi sợi thủy tinh
-
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
-
-- Hình minh họa cho việc nối các sợi sợi thủy tinh lại với nhau để tạo thành một sản phẩm cáp sợi thủy tinh.
-
-4. Thông số & Chú thích nguyên văn:
-
-- LED: Light-emitting Diode
-- APD: Avalanche Photodiode
+1. Định danh & Vị trí: Hình 3.9: Ví dụ một sản phẩm cáp sợi thủy tinh, Chương 3, Trang PDF 125 (trang sách 110).
+2. Thành phần & Cấu trúc trường/khối: Ảnh chụp mặt cắt thực tế một đoạn cáp sợi thủy tinh công nghiệp loại duplex gồm lớp vỏ bảo vệ bên ngoài bao bọc hai sợi quang riêng biệt nằm song song (một sợi cho kênh thu, một sợi cho kênh phát) để lộ hai đầu sợi lõi ở phía trái.
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Minh họa cấu tạo vật lý cáp sợi quang công nghiệp loại duplex dùng hai lõi sợi riêng biệt cho truyền dẫn hai chiều toàn phần trên liên kết điểm-điểm.
+4. Thông số & Chú thích nguyên văn: "Hình 3.9: Ví dụ một sản phẩm cáp sợi thủy tinh".
 <!-- TIER3B2_FIG_END: 125 -->
 
 <!-- PAGE: 126 -->
@@ -3394,7 +3216,7 @@ Lưu ý rằng, nhiều khi ta không thể định nghĩa ranh giới rõ ràng
 <!-- PAGE: 128 -->
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.10: Phạm vi chức năng của các thành phần giao diện mạng, Chương 3, Trang 128 (trang sách 113).
+1. Định danh & Vị trí: Hình 3.10: Phạm vi chức năng của các thành phần giao diện mạng, Chương 3, Trang PDF 128 (trang sách 113).
 2. Thành phần & Cấu trúc trường/khối: Gồm 2 cột đối chiếu từ dưới lên trên:
    - Cột trái (`Mô hình OSI`): Lớp vật lý -> Lớp liên kết dữ liệu -> Lớp mạng -> Lớp vận chuyển -> Lớp kiểm soát nối -> Lớp biểu diễn dữ liệu -> Lớp ứng dụng.
    - Cột phải (`Thành phần thực hiện`) với các mũi tên hai chiều chỉ phạm vi phủ theo tầng OSI:
@@ -3407,7 +3229,7 @@ Lưu ý rằng, nhiều khi ta không thể định nghĩa ranh giới rõ ràng
 
 Hình 3.11 mô tả một cấu trúc tiêu biểu phần cứng ghép nối bus trường cho các thiết bị, sử dụng chủ yếu các vi mạch tích hợp cao. Phần cứng này có thể thực hiện dưới dạng một bảng mạch riêng để có thể ghép bổ sung, hoặc tích hợp sẵn trong bảng mạch của thiết bị.
 
-Chức năng xử lý giao thức truyền thông có thể được thực hiện bằng một bộ vi xử lý thông dụng kết hợp với vi mạch thu phát không đồng bộ đa năng UART (Universal Asynchronous Receiver/Transmitter). Vi mạch UART thực hiện việc chuyển đổi các dữ liệu song song từ vi xử lý sang một dây bit nối tiếp. Phần mềm xử lý giao thức được lưu trữ trong bộ nhớ EPROM/EEPROM hoặc Flash-ROM. Phương pháp này có nhược điểm là tính năng thời gian xử lý truyền thông rất khó xác định và kiểm nghiệm một cách chính xác. Bên cạnh đó chi phí cho thiết kế, phát triển, thử nghiệm và chứng nhận hợp chuẩn phần mềm xử lý giao thức cho một loại vi xử lý cụ thể có thể rất lớn.
+Chức năng xử lý giao thức truyền thông có thể được thực hiện bằng một bộ vi xử lý thông dụng kết hợp với vi mạch thu phát không đồng bộ đa năng UART (Universal Asynchronous Receiver/Transmitter). Vi mạch UART thực hiện việc chuyển đổi các dữ liệu song song từ vi xử lý sang một dãy bit nối tiếp. Phần mềm xử lý giao thức được lưu trữ trong bộ nhớ EPROM/EEPROM hoặc Flash-ROM. Phương pháp này có nhược điểm là tính năng thời gian xử lý truyền thông rất khó xác định và kiểm nghiệm một cách chính xác. Bên cạnh đó chi phí cho thiết kế, phát triển, thử nghiệm và chứng nhận hợp chuẩn phần mềm xử lý giao thức cho một loại vi xử lý cụ thể có thể rất lớn.
 
 Để khắc phục các vấn đề trên đây, nhiều công ty cho sản xuất hàng loạt các vi mạch chuyên dụng cho một loại bus, được gọi là ASIC (Application Specific Integrated Circuit), đa dạng về chất lượng, hiệu năng và giá thành. Một số ASIC thậm chí còn được tích hợp sẵn một số phần mềm ứng dụng như các thuật toán điều khiển, chức năng tiền xử lý tín hiệu và chức năng tự chẩn đoán. Nhờ đó, việc phân tán các chức năng tự động hóa
 
@@ -3416,7 +3238,7 @@ Chức năng xử lý giao thức truyền thông có thể được thực hi�
 xuống các thiết bị trường được nối mạng không những giảm tải cho máy tính điều khiển cấp trên, mà còn cải thiện tính năng thời gian thực của hệ thống.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.11: Cấu trúc tiêu biểu một bảng mạch giao diện bus, Chương 3, Trang 129 (trang sách 114).
+1. Định danh & Vị trí: Hình 3.11: Cấu trúc tiêu biểu một bảng mạch giao diện bus, Chương 3, Trang PDF 129 (trang sách 114).
 2. Thành phần & Cấu trúc trường/khối: Sơ đồ khối từ trên (phía `Bus`) xuống dưới (phía `Vi mạch thiết bị`):
    - Trục chính ở giữa (từ trên xuống dưới, nối bằng mũi tên 2 chiều): `Bus` <-> [Giắc cắm] <-> [Bộ thu phát (Ví dụ RS-485)] <-> [Cách ly] <-> [UART] <-> [Vi xử lý (Xử lý giao thức)] <-> [Giao diện với vi mạch thiết bị hoặc IO-Driver] <-> `Vi mạch thiết bị`.
    - Khối nét đứt bao quanh phần lõi: `Vi mạch chuyên dụng (ASIC)` bao gồm `UART`, `EPROM/EEPROM/Flash`, `RAM`, `Vi xử lý (Xử lý giao thức)`, và `Giao diện với vi mạch thiết bị hoặc IO-Driver`.
@@ -3448,7 +3270,7 @@ Tùy theo thiết kế của các sản phẩm khác nhau cũng như tùy theo l
 <!-- PAGE: 131 -->
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.12: Giao diện bus cho PLC với module truyền thông, Chương 3, Trang 131 (trang sách 116).
+1. Định danh & Vị trí: Hình 3.12: Giao diện bus cho PLC với module truyền thông, Chương 3, Trang PDF 131 (trang sách 116).
 2. Thành phần & Cấu trúc trường/khối: Khung giá đỡ `PLC` chứa các khe module từ trái sang phải: `PS | CPU | IM | IM | DI | DO | AI | AO`:
    - Module `IM` thứ nhất (khe 3): có đường nối đi lên tới đường truyền `Bus hệ thống (VD: Ethernet)`.
    - Module `IM` thứ hai (khe 4): có đường nối đi xuống tới đường truyền `Bus trường (VD: Profibus-DP)`.
@@ -3457,24 +3279,24 @@ Tùy theo thiết kế của các sản phẩm khác nhau cũng như tùy theo l
 
 ### CPU tích hợp giao diện mạng
 
-Bên cạnh phương pháp thực hiện thành phần giao diện mạng của một thiết bị dưới dạng một module tách rời, có một bộ vi xử lý riêng như giới thiệu trên đây thì một giải pháp kinh tế cho các thiết bị điều khiển khả trinh là lợi dụng chính CPU cho việc xử lý truyền thông. Các vi mạch giao diện mạng cũng như phần mềm xử lý giao thức được tích hợp sẵn trong CPU. Phương pháp này thích hợp cho cả các PLC có cấu trúc module và cấu trúc gọn nhẹ. Hình 3.14 minh họa việc ghép nối bus trường cho PLC bằng giải pháp sử dụng một loại CPU thích hợp, ví dụ có sẵn một cổng PROFIBUS-DP.
+Bên cạnh phương pháp thực hiện thành phần giao diện mạng của một thiết bị dưới dạng một module tách rời, có một bộ vi xử lý riêng như giới thiệu trên đây thì một giải pháp kinh tế cho các thiết bị điều khiển khả trình là lợi dụng chính CPU cho việc xử lý truyền thông. Các vi mạch giao diện mạng cũng như phần mềm xử lý giao thức được tích hợp sẵn trong CPU. Phương pháp này thích hợp cho cả các PLC có cấu trúc module và cấu trúc gọn nhẹ. Hình 3.14 minh họa việc ghép nối bus trường cho PLC bằng giải pháp sử dụng một loại CPU thích hợp, ví dụ có sẵn một cổng PROFIBUS-DP.
 
 <!-- TIER3B2_FIG_START: 131 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.13: Ví dụ sơ đồ bề mặt các module giao diện mạng, Chương 3, Trang 131 (trang sách 116).
-2. Thành phần & Cấu trúc trường/khối: Gồm mặt trước của 3 module giao diện mạng TOSLINE cho PLC họ PROSEC T3 của Toshiba đặt cạnh nhau từ trái sang phải:
-   - `SN 321 (Cáp đồng trục)`: LEDs trạng thái (`STN`, `OK`, `SCAN`), công tắc `RESET`, công tắc đặt địa chỉ trạm (`STN_H`, `STN_L`), cổng nạp (`LOADER`), cổng nối cáp truyền đồng trục (`COAX`), và công tắc trở đầu cuối/nối đất.
-   - `SN 322 (Cáp quang)`: LEDs trạng thái (`STN`, `OK`, `SCAN`), công tắc `RESET`, công tắc đặt địa chỉ trạm (`STN_H`, `STN_L`), cổng nạp (`LOADER`), và các cổng nối cáp quang (`OR1`, `OR2`, `OT1`, `OT2`).
-   - `SN 323 (Cáp đồng trục/cáp quang)`: LEDs trạng thái (`STN`, `OK`, `SCAN`), công tắc `RESET`, công tắc đặt địa chỉ trạm (`STN_H`, `STN_L`), cổng nạp (`LOADER`), tích hợp cả cổng nối cáp đồng trục và các cổng nối cáp quang (`OR1`, `OR2`, `OT1`, `OT2`).
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Minh họa bố trí thực tế các đèn LED trạng thái, công tắc đặt địa chỉ trạm, nút reset, cổng nạp và cổng kết nối cáp truyền (đồng trục/quang) trên mặt trước module giao diện mạng PLC.
-4. Thông số & Chú thích nguyên văn: "SN 321 (Cáp đồng trục)", "SN 322 (Cáp quang)", "SN 323 (Cáp đồng trục/cáp quang)", "STN", "OK", "SCAN", "RESET", "STN_H", "STN_L", "LOADER", "OR1", "OR2", "OT1", "OT2", "LEDs trạng thái", "Công tắc reset", "Công tắc đặt địa chỉ trạm", "Cổng nạp", "Cổng nối cáp truyền (cáp đồng trục)", "Cổng nối cáp truyền (cáp quang)", "Công tắc trở đầu cuối, nối đất"; "Hình 3.13: Ví dụ sơ đồ bề mặt các module giao diện mạng".
+1. Định danh & Vị trí: Hình 3.13: Ví dụ sơ đồ bề mặt các module giao diện mạng, Chương 3, Trang PDF 131 (trang sách 116).
+2. Thành phần & Cấu trúc trường/khối: Mặt trước 3 module giao diện mạng TOSLINE cho PLC họ PROSEC T3 của Toshiba xếp từ trái sang phải:
+   - `SN 321 (Cáp đồng trục)`: 4 đèn LEDs trạng thái (`STN`, `ONL`, `SCAN`, `STN`), công tắc `RESET`, công tắc đặt địa chỉ trạm (`STN_H`, `STN_L`), cổng nạp (`LOADER`), cổng nối cáp truyền đồng trục (`COAX`), và công tắc trở đầu cuối, nối đất.
+   - `SN 322 (Cáp quang)`: 4 đèn LEDs trạng thái (`STN`, `ONL`, `SCAN`, `STN`), công tắc `RESET`, công tắc đặt địa chỉ trạm (`STN_H`, `STN_L`), cổng nạp (`LOADER`), và 4 cổng nối cáp quang (`OT1`, `OR1`, `OT2`, `OR2`).
+   - `SN 323 (Cáp đồng trục/cáp quang)`: 4 đèn LEDs trạng thái (`STN`, `ONL`, `SCAN`, `STN`), công tắc `RESET`, công tắc đặt địa chỉ trạm (`STN_H`, `STN_L`), cổng nạp (`LOADER`), tích hợp 1 cổng nối cáp đồng trục (`COAX`) và 2 cổng nối cáp quang (`OT1`, `OR1`).
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Minh họa cách bố trí các đèn LED trạng thái, công tắc reset, công tắc đặt địa chỉ trạm, cổng nạp và các cổng nối cáp đồng trục/cáp quang trên bề mặt module giao diện mạng PLC.
+4. Thông số & Chú thích nguyên văn: "SN 321 (Cáp đồng trục)", "SN 322 (Cáp quang)", "SN 323 (Cáp đồng trục/cáp quang)", "STN", "ONL", "SCAN", "RESET", "STN_H", "STN_L", "LOADER", "COAX", "OT1", "OR1", "OT2", "OR2", "LEDs trạng thái", "Công tắc reset", "Công tắc đặt địa chỉ trạm", "Cổng nạp", "Cổng nối cáp truyền (cáp đồng trục)", "Cổng nối cáp truyền (cáp quang)", "Công tắc trở đầu cuối, nối đất"; "Hình 3.13: Ví dụ sơ đồ bề mặt các module giao diện mạng".
 <!-- TIER3B2_FIG_END: 131 -->
 
 <!-- PAGE: 132 -->
 
 <!-- TIER3B2_FIG_START: 132 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.14: Sử dụng CPU tích hợp giao diện PROFIBUS-DP, Chương 3, Trang 132 (trang sách 117).
+1. Định danh & Vị trí: Hình 3.14: Sử dụng CPU tích hợp giao diện PROFIBUS-DP, Chương 3, Trang PDF 132 (trang sách 117).
 2. Thành phần & Cấu trúc trường/khối: Khung giá đỡ `PLC` gồm các khe module từ trái sang phải: `PS | CPU | (khe trống) | DI | DO | AI | AO`. Từ mặt dưới của module `CPU` có `Cổng DP` nối thẳng xuống đường bus `Profibus-DP` bên dưới.
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Giải pháp kinh tế sử dụng chính CPU của PLC đã tích hợp sẵn vi mạch giao diện mạng và phần mềm xử lý giao thức PROFIBUS-DP, giúp kết nối trực tiếp bus trường mà không cần module giao diện mạng rời.
 4. Thông số & Chú thích nguyên văn: "PLC", "PS", "CPU", "DI", "DO", "AI", "AO", "Cổng DP", "Profibus-DP"; "Hình 3.14: Sử dụng CPU tích hợp giao diện PROFIBUS-DP".
@@ -3482,12 +3304,8 @@ Bên cạnh phương pháp thực hiện thành phần giao diện mạng của 
 
 Đương nhiên, ta có thể kết hợp với giải pháp sử dụng một module giao diện riêng biệt để xây dựng một hệ thống mạng phân cấp, như ví dụ trên Hình 3.15 minh họa với các sản phẩm của Allen-Bradley.
 
-  - Khung PLC gồm các khe module: PS | CPU | (khe trống) | DI | DO | AI | AO
-  - Từ khe CPU đi xuống: Cổng DP nối vào đường bus Profibus-DP
-- Kết nối/ý nghĩa: CPU tích hợp sẵn cổng giao diện Profibus-DP để nối trực tiếp với đường truyền bus trường mà không cần module truyền thông tách rời.
-
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.15: Ví dụ cấu hình mạng PLC hỗn hợp, Chương 3, Trang 132 (trang sách 117).
+1. Định danh & Vị trí: Hình 3.15: Ví dụ cấu hình mạng PLC hỗn hợp, Chương 3, Trang PDF 132 (trang sách 117).
 2. Thành phần & Cấu trúc trường/khối: Mạng PLC hỗn hợp của hãng Allen-Bradley gồm 5 bộ điều khiển kết nối qua 3 mạng `Ethernet`, `ControlNet` và `DH+`:
    - Bên trái: `PLC-5 processor với Ethernet module` nối vào bus `Ethernet`.
    - Giữa trái (`ControlLogix 1`): `slot 0: CPU Logix5550`, `slot 1: Ethernet module 1756-ENET` (nối xuống `Ethernet`), `slot 2: ControlNet module 1756-CNB` (nối xuống `ControlNet`), `slot 3: DH+ module 1756-DHRIO` (nối xuống `DH+`).
@@ -3537,23 +3355,24 @@ Như được minh họa trên Hình 3.17, một bộ thích ứng mạng có va
 <!-- TIER3B2_FIG_START: 134 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
 
-1. Định danh & Vị trí: Hình 3.16: Card giao diện PROFIBUS CP5412 (Siemens), Trang 134 (trang sách 119).
+1. Định danh & Vị trí: Hình 3.16: Card giao diện PROFIBUS CP5412 (Siemens), Trang PDF 134 (trang sách 119).
 
-2. Thành phần & Cấu trúc trường/khối:
-   - Các thành phần cơ bản của card giao diện PROFIBUS CP5412 được hiển thị từ trái qua phải và từ trên xuống dưới.
+2. Thành phần & Cấu trúc trường/khối: Ảnh card giao diện có đầu nối phía trái và bảng mạch điện tử, phía trên có nhãn CP 5412 (A2).
+
 
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
    - Hình minh họa cho thấy các thành phần của card giao diện PROFIBUS CP5412, bao gồm các mạch điện tử, chip xử lý, và kết nối với các thiết bị khác thông qua cổng PROFIBUS.
 
 4. Thông số & Chú thích nguyên văn:
-   - Không có thông số cụ thể hoặc chú thích bổ sung trong hình vẽ này.
+   - CP 5412 (A2).
 <!-- TIER3B2_FIG_END: 134 -->
 
 <!-- PAGE: 135 -->
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.17: Ghép nối PC với bus trường qua cổng RS-232, Chương 3, Trang 135 (trang sách 120).
-2. Thành phần & Cấu trúc trường/khối: Từ trái sang phải: `[PC]` nối qua cáp `RS-232` vào `[Adapter]` (bộ thích ứng mạng), từ `[Adapter]` nối xuống đường `bus trường` có kết nối với các thiết bị/module khác.
+1. Định danh & Vị trí: Hình 3.17: Ghép nối PC với bus trường qua cổng RS-232, Chương 3, Trang PDF 135 (trang sách 120).
+2. Thành phần & Cấu trúc trường/khối: PC ở bên trái, nối qua đường RS-232 đến Adapter. Adapter nối xuống đường bus trường; hai khối thiết bị không có tên ở bên phải cũng nối xuống bus.
+
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Bộ thích ứng mạng (Adapter) đóng vai trò như một trạm trong mạng, chuyển đổi tín hiệu từ cổng RS-232 (hoặc USB, LPT) của PC sang chuẩn tín hiệu của bus trường và đảm nhiệm xử lý giao thức truyền thông; giải pháp đơn giản, linh hoạt nhưng tốc độ bị hạn chế bởi cổng PC.
 4. Thông số & Chú thích nguyên văn: "PC", "RS-232", "Adapter", "bus trường"; "Hình 3.17: Ghép nối PC với bus trường qua cổng RS-232".
 
@@ -3573,7 +3392,7 @@ Thực ra, một thiết bị vào/ra phân tán chỉ khác với một PLC ở
 
 <!-- TIER3B2_FIG_START: 136 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.18: Ghép nối vào/ra phân tán qua module giao diện DP, Chương 3, Trang 136 (trang sách 121).
+1. Định danh & Vị trí: Hình 3.18: Ghép nối vào/ra phân tán qua module giao diện DP, Chương 3, Trang PDF 136 (trang sách 121).
 2. Thành phần & Cấu trúc trường/khối: Khung giá đỡ `Distributed I/O` (vào/ra phân tán, không có CPU) gồm các khe module từ trái sang phải: `PS | Interface Module | DI | DO | AI | AO`. Từ đáy của `Interface Module` có `Cổng DP` nối xuống đường bus ngang `Profibus-DP`.
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Thiết bị vào/ra phân tán dạng module không có CPU mà thay bằng `Interface Module` tích hợp vi mạch giao diện mạng và phần mềm giao thức để nối trực tiếp các khối vào/ra (DI, DO, AI, AO) vào bus trường PROFIBUS-DP gần quá trình kỹ thuật, tiết kiệm dây dẫn.
 4. Thông số & Chú thích nguyên văn: "Distributed I/O", "PS", "Interface Module", "DI", "DO", "AI", "AO", "Cổng DP", "Profibus-DP"; "Hình 3.18: Ghép nối vào/ra phân tán qua module giao diện DP".
@@ -3587,7 +3406,7 @@ Tương tự như đối với PLC hoặc vào/ra phân tán, việc nối mạn
 
 <!-- TIER3B2_FIG_START: 136 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.19: Ghép nối thiết bị trường sử dụng DeviceNet module, Chương 3, Trang 136 (trang sách 121).
+1. Định danh & Vị trí: Hình 3.19: Ghép nối thiết bị trường sử dụng DeviceNet module, Chương 3, Trang PDF 136 (trang sách 121).
 2. Thành phần & Cấu trúc trường/khối: Phía trên là đường trục bus ngang `DeviceNet` có hai đầu nối chia nhánh chữ T đi xuống hai khối `DeviceNet module` riêng biệt:
    - Nhánh trái: `Bộ điều khiển số` nối cáp sang `DeviceNet module` rồi nối lên đầu chữ T của đường trục `DeviceNet`.
    - Nhánh phải: `Bộ khởi động động cơ` nối cáp sang `DeviceNet module` rồi nối lên đầu chữ T của đường trục `DeviceNet`.
@@ -3598,31 +3417,19 @@ Tương tự như đối với PLC hoặc vào/ra phân tán, việc nối mạn
 <!-- PAGE: 137 -->
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.20: Ghép nối thiết bị trường tích hợp giao diện DeviceNet, Chương 3, Trang 137 (trang sách 122).
+1. Định danh & Vị trí: Hình 3.20: Ghép nối thiết bị trường tích hợp giao diện DeviceNet, Chương 3, Trang PDF 137 (trang sách 122).
 2. Thành phần & Cấu trúc trường/khối: Đường trục `DeviceNet` ở phía trên nối qua các bộ chia/đầu nối chữ T trực tiếp xuống 3 thiết bị trường có tích hợp sẵn giao diện mạng bên trong (từ trái sang phải): `Truyền động` (biến tần), `Cảm biến điện-quang`, và `Thiết bị quan sát` (nút nhấn/đèn báo).
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Các thiết bị trường được tích hợp sẵn vi mạch giao diện mạng và chức năng xử lý thông tin giúp nối thẳng vào đường trục DeviceNet mà không cần module giao diện rời, tiết kiệm dây dẫn và tăng độ tin cậy.
 4. Thông số & Chú thích nguyên văn: "DeviceNet", "Truyền động", "Cảm biến điện-quang", "Thiết bị quan sát"; "Hình 3.20: Ghép nối thiết bị trường tích hợp giao diện DeviceNet".
 
-Đối với các hệ bus được sử dụng rộng rãi trong các ngành công nghiệp chế biến, xu hướng hiện nay một mặt là tích hợp sẵn giao diện mạng, mặt khác bổ sung các chức năng xử lý thông tin và điều khiển trên các thiết bị trường. Công nghệ vi xử lý tiên tiến ngày nay cho phép thực hiện toàn bộ các chức năng đó trên một bán vi mạch nhỏ gọn như minh họa trên Hình 3.21. Giải pháp này mang lại hàng loạt các ưu điểm như tiết kiệm dây dẫn, đầu tư ít hơn cho bộ điều khiển, tăng độ tin cậy của toàn hệ thống, tăng khả năng trao đổi thông tin. Hiện nay, Foundation Fieldbus là công nghệ đi đầu xu hướng này.
+Đối với các hệ bus được sử dụng rộng rãi trong các ngành công nghiệp chế biến, xu hướng hiện nay một mặt là tích hợp sẵn giao diện mạng, mặt khác bổ sung các chức năng xử lý thông tin và điều khiển trên các thiết bị trường. Công nghệ vi xử lý tiên tiến ngày nay cho phép thực hiện toàn bộ các chức năng đó trên một bản vi mạch nhỏ gọn như minh họa trên Hình 3.21. Giải pháp này mang lại hàng loạt các ưu điểm như tiết kiệm dây dẫn, đầu tư ít hơn cho bộ điều khiển, tăng độ tin cậy của toàn hệ thống, tăng khả năng trao đổi thông tin. Hiện nay, Foundation Fieldbus là công nghệ đi đầu xu hướng này.
 
 <!-- TIER3B2_FIG_START: 137 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-
-1. Định danh & Vị trí: Hình 3.21: Kích cỡ bản vi mạch giao diện nối bus trường so với đồng 1 Euro, Trang 137 (trang sách 122).
-
-2. Thành phần & Cấu trúc trường/khối:
-
-- Trên cùng: Một thành phần điện tử lớn hơn, có nhiều linh kiện và mạch điện tử.
-- Dưới cùng: Một thành phần điện tử nhỏ hơn, tương đương kích thước của một đồng xu.
-
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
-
-- Hình minh họa kích thước so sánh giữa hai thành phần điện tử.
-- Mục đích để thể hiện sự khác biệt về kích thước giữa hai loại thiết bị.
-
-4. Thông số & Chú thích nguyên văn:
-
-- Không có thông tin cụ thể về các thành phần hoặc kích thước được liệt kê trong hình.
+1. Định danh & Vị trí: Hình 3.21: Kích cỡ bản vi mạch giao diện nối bus trường so với đồng 1 Euro (hình ảnh chụp sản phẩm của hãng Burkert), Chương 3, Trang PDF 137 (trang sách 122).
+2. Thành phần & Cấu trúc trường/khối: Ảnh chụp gồm hai bản vi mạch hình chữ nhật đặt lệch nhau ở bên trái (trên và dưới), đồng xu 1 Euro ở bên phải để đối chiếu kích thước. Không thể đọc kích thước tuyệt đối từ hình.
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Minh họa mức độ thu nhỏ cao của công nghệ vi xử lý hiện đại cho phép tích hợp toàn bộ giao diện mạng và chức năng xử lý/điều khiển trực tiếp vào thiết bị trường trên một bản mạch siêu nhỏ.
+4. Thông số & Chú thích nguyên văn: "Hình 3.21: Kích cỡ bản vi mạch giao diện nối bus trường so với đồng 1 Euro (hình ảnh chụp sản phẩm của hãng Burkert)".
 <!-- TIER3B2_FIG_END: 137 -->
 
 <!-- PAGE: 138 -->
@@ -3631,13 +3438,9 @@ Tương tự như đối với PLC hoặc vào/ra phân tán, việc nối mạn
 Phần mềm của hệ thống mạng có thể được chia thành các lớp là phần mềm giao thức, phần mềm hệ thống bao gồm trình điều khiển (driver) và các trình tích hợp trong hệ điều hành, và phần mềm giao diện ứng dụng. Phần mềm giao thức thực hiện các chức năng thuộc các lớp phía trên trong mô hình OSI (có thể từ lớp 2 trở lên), ví dụ như xây dựng bức điện, bảo toàn dữ liệu, v.v... Trình điều khiển có vai trò liên kết phần cứng giao diện mạng (ví dụ một card PCI) với hệ điều hành. Các trình tích hợp trong hệ điều hành có chức năng quản lý phần cứng, sắp đặt các vùng nhớ và ngắt cho trình điều khiển, kiểm soát giao tiếp giữa các chương trình ứng dụng và phần cứng giao diện mạng. Phần mềm giao diện ứng dụng, còn được gọi là giao diện lập trình, nằm ở lớp trên cùng trước khi tới chương trình ứng dụng. Quan hệ giữa các thành phần phần mềm của một hệ thống mạng được minh họa trên Hình 3.22.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.22: Quan hệ giữa các phần mềm trong hệ thống mạng, Chương 3, Trang 138 (trang sách 123).
-2. Thành phần & Cấu trúc trường/khối: Gồm 3 khối bầu dục `Chương trình ứng dụng` ở trên cùng liên kết hai chiều xuống một khung phân lớp bên dưới (chia thành hai cột giao diện ứng dụng song song, hai bên rìa dọc là khối `PM giao thức`):
-   - Lớp trên giữa: `Phần mềm giao diện ứng dụng` (2 khối)
-   - Lớp giữa: `Hệ điều hành` (có mũi tên 2 chiều lớn nối thẳng giữa `Phần mềm giao diện ứng dụng` và `Trình điều khiển`)
-   - Lớp dưới: `Trình điều khiển` (driver)
-   - Đáy: `Phần cứng GD mạng` (phần cứng giao diện mạng)
-   - Hai cột đứng ngoài cùng bên trái và bên phải nối xuyên từ trên xuống Phần cứng GD mạng: `PM giao thức` (Phần mềm giao thức).
+1. Định danh & Vị trí: Hình 3.22: Quan hệ giữa các phần mềm trong hệ thống mạng, Chương 3, Trang PDF 138 (trang sách 123).
+2. Thành phần & Cấu trúc trường/khối: Ba chương trình ứng dụng: chương trình trái nối giao diện trái, chương trình giữa nối cả hai giao diện, chương trình phải nối giao diện phải. Hai cột phần mềm giao thức, hệ điều hành, hai driver và phần cứng giao diện ở bên dưới.
+
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Trình điều khiển liên kết phần cứng giao diện mạng với hệ điều hành; hệ điều hành quản lý phần cứng, vùng nhớ, ngắt và giao tiếp lên phần mềm giao diện ứng dụng (API) cho chương trình ứng dụng gọi sử dụng, phối hợp cùng phần mềm giao thức thực hiện các lớp trên của OSI.
 4. Thông số & Chú thích nguyên văn: "Chương trình ứng dụng", "Phần mềm giao diện ứng dụng", "Hệ điều hành", "Trình điều khiển", "Phần cứng GD mạng", "PM giao thức"; "Hình 3.22: Quan hệ giữa các phần mềm trong hệ thống mạng".
 
@@ -3660,7 +3463,7 @@ Phần mềm giao thức có thể thực hiện dưới hình thức là một 
 
 ## Phần mềm thư viện
 
-Phần mềm xử lý giao thức thực hiện dưới dạng một thư viện lập trình là hình thức linh hoạt nhất, cho phép chúng trực tiếp mã xử lý giao thức vào chương trình ứng dụng một cách có lựa chọn. Thông thường, nhà sản xuất phần cứng giao diện mạng có thể cung cấp kèm một thư viện hàm (C/C++). Cũng giống như dạng cài đặt trong hệ điều hành, mã phần mềm
+Phần mềm xử lý giao thức thực hiện dưới dạng một thư viện lập trình là hình thức linh hoạt nhất, cho phép nhúng trực tiếp mã xử lý giao thức vào chương trình ứng dụng một cách có lựa chọn. Thông thường, nhà sản xuất phần cứng giao diện mạng có thể cung cấp kèm một thư viện hàm (C/C++). Cũng giống như dạng cài đặt trong hệ điều hành, mã phần mềm
 
 <!-- PAGE: 140 -->
 
@@ -3704,7 +3507,7 @@ Tín hiệu từ một trạm phát ra trên đường truyền khi tới các t
 
 <!-- TIER3B2_FIG_START: 142 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.23: Repeater trong mô hình OSI, Chương 3, Trang 142 (trang sách 127).
+1. Định danh & Vị trí: Hình 3.23: Repeater trong mô hình OSI, Chương 3, Trang PDF 142 (trang sách 127).
 2. Thành phần & Cấu trúc trường/khối: Gồm hai trạm đầu cuối hai bên (mỗi trạm có `CT ứng dụng` và đủ 7 lớp OSI từ `7` xuống `1`) nối qua thiết bị trung gian `Repeater` ở giữa:
    - Bên trái: trạm nối vào đoạn mạng `VD: Profibus segment 1`.
    - Ở giữa: `Repeater` chỉ có khối lớp `1` (Lớp vật lý) kết nối trực tiếp giữa hai đoạn đường truyền vật lý.
@@ -3725,7 +3528,7 @@ Hình 3.24 minh họa nguyên tắc làm việc của một cầu nối. Đối 
 
 <!-- TIER3B2_FIG_START: 143 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.24: Bridge trong mô hình OSI, Chương 3, Trang 143 (trang sách 128).
+1. Định danh & Vị trí: Hình 3.24: Bridge trong mô hình OSI, Chương 3, Trang PDF 143 (trang sách 128).
 2. Thành phần & Cấu trúc trường/khối: Gồm hai trạm đầu cuối hai bên (mỗi trạm có `CT ứng dụng` và 7 lớp OSI `7..1`) nối qua thiết bị trung gian `Bridge` ở giữa:
    - Nhánh trái: đoạn mạng `VD: Token Bus`.
    - Ở giữa (`Bridge`): phía trên dùng chung lớp con `LLC` (phần trên của lớp 2), phía dưới tách làm hai nhánh riêng cho hai mạng con gồm `MAC` (phần dưới lớp 2) và lớp `1` (lớp vật lý) ở mỗi bên.
@@ -3746,7 +3549,7 @@ Trong việc giao tiếp liên mạng thì mã địa chỉ trong một bức đ
 
 <!-- TIER3B2_FIG_START: 144 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.25: Router trong mô hình OSI, Chương 3, Trang 144 (trang sách 129).
+1. Định danh & Vị trí: Hình 3.25: Router trong mô hình OSI, Chương 3, Trang PDF 144 (trang sách 129).
 2. Thành phần & Cấu trúc trường/khối: Gồm hai trạm đầu cuối hai bên (mỗi trạm có `CT ứng dụng` và 7 lớp OSI `7..1`) nối qua thiết bị trung gian `Router` ở giữa:
    - Nhánh trái: mạng `VD: Token Ring`.
    - Ở giữa (`Router`): có khối lớp `3` (Lớp mạng) chung ở trên để định tuyến, nối xuống hai nhánh độc lập gồm lớp `2` và lớp `1` cho hai mạng bên trái và bên phải.
@@ -3771,10 +3574,10 @@ Một câu hỏi mang tính chất lý thuyết nhiều hơn là ý nghĩa thự
 
 <!-- TIER3B2_FIG_START: 145 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.26: Gateway trong mô hình OSI, Chương 3, Trang 145 (trang sách 130).
+1. Định danh & Vị trí: Hình 3.26: Gateway trong mô hình OSI, Chương 3, Trang PDF 145 (trang sách 130).
 2. Thành phần & Cấu trúc trường/khối: Gồm hai trạm thuộc hai hệ thống bus khác nhau ở hai bên (mỗi trạm có `CT ứng dụng` và các lớp `7..1`) nối qua khối `Gateway` ở giữa:
    - Nhánh trái: `VD: Profibus`.
-   - Ở giữa (`Gateway`): thực hiện chuyển đổi giao thức ngay ở mức trên cùng (lớp ứng dụng / lớp `7`), phía dưới nối xuống hai ngăn giao thức đầy đủ độc lập (`7..1`) cho từng hệ thống mạng hai bên.
+   - Ở giữa (`Gateway`): thực hiện chuyển đổi giao thức ngay ở mức trên cùng (lớp ứng dụng / lớp `7`), phía dưới lớp 7 chung nối xuống hai ngăn giao thức độc lập (`6..1`) cho từng hệ thống mạng hai bên.
    - Nhánh phải: `VD: Interbus-S`.
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Gateway hoạt động ở lớp ứng dụng (lớp 7) để chuyển đổi giao thức cấp cao (thường bằng phần mềm), cho phép liên kết các hệ thống mạng/bus hoàn toàn khác nhau theo mô hình OSI hoặc không theo OSI (ví dụ PROFIBUS và INTERBUS-S).
 4. Thông số & Chú thích nguyên văn: "CT ứng dụng", lớp "7..1", "Gateway", "VD: Profibus", "VD: Interbus-S"; "Hình 3.26: Gateway trong mô hình OSI".
@@ -3801,12 +3604,10 @@ Bộ nối là linh kiện liên kết giữa cáp truyền với phần cứng 
 <!-- TIER3B2_FIG_START: 146 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
 
-1. Định danh & Vị trí: Hình 3.27: Một bộ nối PROFIBUS (Sub-D), Trang 146 (trang sách 131).
+1. Định danh & Vị trí: Hình 3.27: Một bộ nối PROFIBUS (Sub-D), Trang PDF 146 (trang sách 131).
 
 2. Thành phần & Cấu trúc trường/khối:
-   - Phía bên trái: Mạch điện tử và các linh kiện liên quan đến chức năng chuyển đổi tín hiệu.
-   - Phía giữa: Các chân kết nối của cổng Sub-D.
-   - Phía bên phải: Mạch điện tử và các linh kiện liên quan đến chức năng truyền dữ liệu.
+- Ảnh chụp một bộ nối (phích cắm) PROFIBUS loại Sub-D gồm phần thân vỏ, đầu nối chân Sub-D và công tắc gạt chọn chế độ trở đầu cuối (ON/OFF).
 
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
    - Bộ nối PROFIBUS sử dụng cổng Sub-D để kết nối thiết bị với mạng PROFIBUS.
@@ -3830,7 +3631,7 @@ Trong một mạng hoặc một phần mạng có cấu trúc hình sao, một t
 Lưu ý rằng trong một số mạng đơn giản, ví dụ DeviceNet hoặc AS-Interface, một module vào/ra cũng có thể kết hợp đóng vai trò một bộ chia.
 
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 3.28: Nguyên tắc làm việc của bộ chia và bộ chuyển mạch, Chương 3, Trang 147 (trang sách 132).
+1. Định danh & Vị trí: Hình 3.28: Nguyên tắc làm việc của bộ chia và bộ chuyển mạch, Chương 3, Trang PDF 147 (trang sách 132).
 2. Thành phần & Cấu trúc trường/khối: Gồm 2 sơ đồ đặt cạnh nhau, mỗi sơ đồ có 6 trạm (hàng trên `1, 2, 3`, hàng dưới `4, 5, 6`) nối hình sao vào thiết bị trung tâm:
    - Bên trái (`HUB` — bộ chia): Trạm `2` gửi khung dữ liệu vào `HUB` (mũi tên đi xuống vào HUB); `HUB` phát đồng loạt ra cả 5 cổng còn lại tới trạm `1, 3, 4, 5, 6` (5 mũi tên đi ra tới cả 5 trạm).
    - Bên phải (`SWITCH` — bộ chuyển mạch): Trạm `2` gửi khung dữ liệu cho trạm `4` đi vào `SWITCH` (mũi tên đi xuống từ 2 vào SWITCH); `SWITCH` chỉ chuyển duy nhất ra cổng tới trạm `4` (1 mũi tên đi ra tới trạm 4, các trạm `1, 3, 5, 6` không nhận dữ liệu này).
@@ -3899,7 +3700,7 @@ PROFIBUS (Process Field Bus) là một hệ thống bus trường được phát
 
 Với mục đích quảng bá cũng như hỗ trợ việc phát triển và sử dụng các sản phẩm tương thích PROFIBUS, một tổ chức người sử dụng đã được thành lập, mang tên PROFIBUS Nutzerorganisation (PNO). Từ năm 1995, tổ chức này nằm trong một hiệp hội lớn mang tên PROFIBUS International (PI) với hơn 1.100 thành viên trên toàn thế giới.
 
-PROFIBUS định nghĩa các đặc tính của một hệ thống bus cho phép kết nối nhiều thiết bị khác nhau, từ các các thiết bị trường cho tới vào/ra phân tán, các thiết bị điều khiển và giám sát. PROFIBUS định nghĩa ba loại giao thức là PROFIBUS-FMS, PROFIBUS-DP và PROFIBUS-PA. FMS là giao thức nguyên bản của PROFIBUS, được dùng chủ yếu cho việc giao tiếp giữa các máy tính điều khiển và điều khiển giám sát. Bước tiếp theo là sự ra đời của DP vào năm 1993 - một giao thức đơn giản và nhanh hơn nhiều so với FMS. PROFIBUS-DP được xây dựng tối ưu cho việc kết nối các thiết bị vào/ra phân tán và các thiết bị bị trường với các máy tính điều khiển. PROFIBUS-FMS và PROFIBUS-DP lúc đầu được sử dụng phổ biến trong các ngành công nghiệp chế tạo, lắp ráp. Tuy nhiên gần đây, vai trò của PROFIBUS-FMS ngày càng mở nhạt bởi sự cạnh tranh của các hệ dựa trên nền Ethernet (Ethernet/IP, PROFINet, High-Speed Ethernet,...). Trong khi
+PROFIBUS định nghĩa các đặc tính của một hệ thống bus cho phép kết nối nhiều thiết bị khác nhau, từ các thiết bị trường cho tới vào/ra phân tán, các thiết bị điều khiển và giám sát. PROFIBUS định nghĩa ba loại giao thức là PROFIBUS-FMS, PROFIBUS-DP và PROFIBUS-PA. FMS là giao thức nguyên bản của PROFIBUS, được dùng chủ yếu cho việc giao tiếp giữa các máy tính điều khiển và điều khiển giám sát. Bước tiếp theo là sự ra đời của DP vào năm 1993 - một giao thức đơn giản và nhanh hơn nhiều so với FMS. PROFIBUS-DP được xây dựng tối ưu cho việc kết nối các thiết bị vào/ra phân tán và các thiết bị trường với các máy tính điều khiển. PROFIBUS-FMS và PROFIBUS-DP lúc đầu được sử dụng phổ biến trong các ngành công nghiệp chế tạo, lắp ráp. Tuy nhiên gần đây, vai trò của PROFIBUS-FMS ngày càng mờ nhạt bởi sự cạnh tranh của các hệ dựa trên nền Ethernet (Ethernet/IP, PROFINet, High-Speed Ethernet,...). Trong khi
 
 <!-- PAGE: 150 -->
 
@@ -3923,7 +3724,7 @@ Cả ba giao thức FMS, DP và PA đều có chung lớp liên kết dữ liệ
 
 <!-- TIER3B2_FIG_START: 150 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.1: Kiến trúc giao thức của PROFIBUS, Chương 4, Trang 150 (trang sách 135).
+1. Định danh & Vị trí: Hình 4.1: Kiến trúc giao thức của PROFIBUS, Chương 4, Trang PDF 150 (trang sách 135).
 2. Thành phần & Cấu trúc trường/khối: Sơ đồ đối chiếu 3 biến thể `PROFIBUS-FMS`, `PROFIBUS-DP` và `PROFIBUS-PA` theo các tầng OSI (đã biểu diễn đầy đủ ở bảng phía trên):
    - Giao diện sử dụng: `FMS-Profiles` (cho FMS); `DP-Profiles` + các chức năng DP cơ sở và mở rộng (cho DP); `PA-Profiles` + các chức năng DP cơ sở và mở rộng (cho PA).
    - Lớp 7: chỉ `PROFIBUS-FMS` sử dụng `Fieldbus Message Specification (FMS)`; `PROFIBUS-DP` và `PROFIBUS-PA` không sử dụng lớp 7.
@@ -3936,7 +3737,7 @@ Cả ba giao thức FMS, DP và PA đều có chung lớp liên kết dữ liệ
 
 <!-- PAGE: 151 -->
 
-năng của các thiết bị được qui định khác nhầm phù hợp với môi trường làm việc dễ cháy nổ. Kỹ thuật truyền dẫn MBP (Manchester coded, Bus Powered) theo IEC 1158-2 cũ được áp dụng ở đây đảm bảo vấn đề an toàn và cung cấp nguồn cho các thiết bị qua cùng dây dẫn bus. Để tích hợp các đoạn mạng DP và PA có thể dùng các bộ chuyển đổi (DP/PA-Link, DP/PA-Coupler) có sẵn trên thị trường.
+năng của các thiết bị được qui định khác nhằm phù hợp với môi trường làm việc dễ cháy nổ. Kỹ thuật truyền dẫn MBP (Manchester coded, Bus Powered) theo IEC 1158-2 cũ được áp dụng ở đây đảm bảo vấn đề an toàn và cung cấp nguồn cho các thiết bị qua cùng dây dẫn bus. Để tích hợp các đoạn mạng DP và PA có thể dùng các bộ chuyển đổi (DP/PA-Link, DP/PA-Coupler) có sẵn trên thị trường.
 
 Lớp ứng dụng của FMS bao gồm hai lớp con là FMS (Fieldbus Message Specification) và LLI (Lower Layer Interface), trong đó FMS chính là một tập con của chuẩn MMS (xem chi tiết trong chương 5). Lớp FMS đảm nhiệm việc xử lý giao thức sử dụng và cung cấp các dịch vụ truyền thông, trong khi LLI có vai trò trung gian cho FMS kết nối với lớp 2 mà không phụ thuộc vào các thiết bị riêng biệt. Lớp LLI còn có nhiệm vụ thực hiện các chức năng bình thường thuộc các lớp 3-6, ví dụ tạo và ngắt nối, kiểm soát lưu thông. PROFIBUS-FMS và PROFIBUS-DP sử dụng cùng một kỹ thuật truyền dẫn và phương pháp truy nhập bus, vì vậy có thể cùng hoạt động trên một đường truyền vật lý duy nhất.
 
@@ -4017,12 +3818,10 @@ Hai phương pháp truy nhập bus có thể được áp dụng độc lập ho
 <!-- TIER3B2_FIG_START: 154 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
 
-1. Định danh & Vị trí: Hình 4.2: Cấu hình Multi-Master trong PROFIBUS, Trang 154 (trang sách 139).
+1. Định danh & Vị trí: Hình 4.2: Cấu hình Multi-Master trong PROFIBUS, Trang PDF 154 (trang sách 139).
 
-2. Thành phần & Cấu trúc trường/khối:
+2. Thành phần & Cấu trúc trường/khối: Ba trạm chủ ở hàng trên theo thứ tự PLC, PC, PLC, bảy trạm tớ ở bên dưới; vòng token logic giữa các trạm chủ và các đường nối chủ/tớ trên bus PROFIBUS.
 
-- Các trạm tích cực, Master (PLC và PC)
-- Các trạm thụ động, Slave
 
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
 
@@ -4090,7 +3889,7 @@ Dịch vụ trao đổi dữ liệu tuần hoàn duy nhất (CSRD) được qui 
 
 <!-- TIER3B2_FIG_START: 156 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.3: Các dịch vụ truyền dữ liệu PROFIBUS, Chương 4, Trang 156 (trang sách 141).
+1. Định danh & Vị trí: Hình 4.3: Các dịch vụ truyền dữ liệu PROFIBUS, Chương 4, Trang PDF 156 (trang sách 141).
 2. Thành phần & Cấu trúc trường/khối: Chia làm 2 nhóm lớn gồm 4 biểu đồ tuần tự trao đổi khung giữa trạm chủ và các trạm tớ:
    - Dịch vụ không tuần hoàn (Truyền thông báo):
      - Gửi dữ liệu không xác nhận (SDN — broadcast/multicast): Trạm gửi truyền 1 chiều khung `Dữ liệu` tới tất cả các trạm (địa chỉ 127), không có khung phản hồi.
@@ -4122,7 +3921,7 @@ SD3 DA SA FC DU FCS ED
 
 - Khung với chiều dài thông tin khác nhau, với 1-246 byte dữ liệu:
 ```
-SD2 LE LER SD2 DA SA FC DU FCS ED
+SD2 LE LEr SD2 DA SA FC DU FCS ED
 ```
 
 - Token:
@@ -4138,7 +3937,7 @@ Bảng 4.2: Ngữ nghĩa khung bức điện FDL
 | --- | --- | --- |
 | SD1... SD4 | Start Delimiter | Byte khởi đầu, phân biệt giữa các loại khung SD1 = 10H, SD2=68H, SD3 = A2H, SD4=DCH |
 | LE | Length | Chiều dài thông tin (4-249 byte) |
-| LER | Length repeated | Chiều dài thông tin nhắc lại vì lý do an toàn |
+| LEr | Length repeated | Chiều dài thông tin nhắc lại vì lý do an toàn |
 | DA | Destination Address | Địa chỉ đích (trạm nhận), từ 0-127 |
 | SA | Source Address | Địa chỉ nguồn (trạm gửi), từ 0-126 |
 | DU | Data Unit | Khối dữ liệu sử dụng |
@@ -4152,36 +3951,28 @@ Byte điều khiển khung (FC) dùng để phân biệt các kiểu bức đi�
 
 PROFIBUS-FMS và -DP sử dụng phương thức truyền không đồng bộ, vì vậy việc đồng bộ giữa bên gửi và bên nhận phải thực hiện với từng ký tự. Cụ thể, mỗi byte trong bức điện từ lớp 2 khi chuyển xuống lớp vật lý được xây dựng thành một ký tự UART dài 11 bit, trong đó một bit khởi đầu (Start bit), một bit chẵn lẻ (parity chẵn) và một bit kết thúc (Stop bit).
 
-Dãy bit truyền đi 1 2 3 4 5 6 7 8 9 10 11
+Việc thực hiện truyền tuân thủ theo các nguyên tắc sau đây:
 
-Việc thực hiện truyền tuần thủ theo các nguyên tắc sau đây:
+- Trạng thái bus rỗi tương ứng với mức tín hiệu của bit 1, tức mức tín hiệu thấp theo phương pháp mã hóa bit NRZ (0 ứng với mức cao).
 
-- Trạng thái bus rối tương ứng với mức tín hiệu của bit 1, tức mức tín hiệu thấp theo phương pháp mã hóa bit NRZ (0 ứng với mức cao).
+- Trước một khung yêu cầu (request frame) cần một thời gian rỗi tối thiểu là 33 bit phục vụ mục đích đồng bộ giữa hai bên gửi và nhận.
 
-- Trước một khung yêu cầu (request frame) cần một thời gian rối tối thiểu là 33 bit phục vụ mục đích đồng bộ giữa hai bên gửi và nhận.
+- Không cho phép thời gian rỗi giữa các ký tự UART của một khung.
 
-- Không cho phép thời gian rối giữa các ký tự UART của một khung.
-
-- Với mỗi ký tự UART, bên nhận kiểm tra các bit khởi đầu, bit cuối và bit chẵn lẻ (parity chẵn). Với mỗi khung, bên nhận kiểm tra các byte SD, DA, SA, FCS, ED, LE/LEr (nếu có) cũng như thời gian rối trước mỗi khung yêu cầu. Nếu có lỗi, toàn bộ khung phải hủy bỏ.
+- Với mỗi ký tự UART, bên nhận kiểm tra các bit khởi đầu, bit cuối và bit chẵn lẻ (parity chẵn). Với mỗi khung, bên nhận kiểm tra các byte SD, DA, SA, FCS, ED, LE/LEr (nếu có) cũng như thời gian rỗi trước mỗi khung yêu cầu. Nếu có lỗi, toàn bộ khung phải hủy bỏ.
 
 Trong trường hợp gửi dữ liệu với xác nhận (SDA), bên nhận có thể dùng một ký tự duy nhất SC=E5H để xác nhận. Ký tự duy nhất SC này cũng được sử dụng để trả lời yêu cầu dữ liệu (SRD) trong trường hợp bên được yêu cầu không có dữ liệu đáp ứng.
 
 <!-- TIER3B2_FIG_START: 158 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.4: Ký tự khung UART sử dụng trong PROFIBUS, Trang 143.
-2. Thành phần & Cấu trúc trường/khối: 
-   - Start bit (ST): b0
-   - b1, b2, b3, b4, b5, b6, b7, b8: Các bit dữ liệu
-   - P: Bit chẵn lẻ (parity)
-   - Stop bit (SP): b9, b10, b11
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
-   - Hình minh họa cấu trúc của một ký tự UART trong PROFIBUS, bao gồm bit start, dữ liệu, bit chẵn lẻ và bit stop.
-4. Thông số & Chú thích nguyên văn: 
-   - 2^0 LSB
-   - 2^7 MSB
-   - Start bit (ST)
-   - Stop bit (SP)
-   - Parity bit (chẵn)
+1. Định danh & Vị trí: Hình 4.4: Ký tự khung UART sử dụng trong PROFIBUS, Chương 4, Trang PDF 158 (trang sách 143).
+2. Thành phần & Cấu trúc trường/khối: Dãy 11 bit truyền nối tiếp đánh số thứ tự từ `1` đến `11` (trái sang phải):
+   - Bit 1: `0` — `Start bit (ST)`
+   - Bit 2 đến Bit 9: `b1` (`2^0 LSB`), `b2`, `b3`, `b4`, `b5`, `b6`, `b7`, `b8` (`2^7 MSB`) — 8 bit dữ liệu truyền từ LSB tới MSB
+   - Bit 10: `P` — `Parity bit (chẵn)`
+   - Bit 11: `1` — `Stop bit (SP)`.
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Mỗi byte từ lớp 2 (FDL) của PROFIBUS-FMS và PROFIBUS-DP được chuyển xuống lớp vật lý RS-485 thành một ký tự khung UART không đồng bộ dài đúng 11 bit (1 Start = 0, 8 Data, 1 Parity chẵn, 1 Stop = 1).
+4. Thông số & Chú thích nguyên văn: "Dãy bit truyền đi: 1..11", "0", "b1 (2^0 LSB)", "b2..b7", "b8 (2^7 MSB)", "P", "1", "Start bit (ST)", "Parity bit (chẵn)", "Stop bit (SP)"; "Hình 4.4: Ký tự khung UART sử dụng trong PROFIBUS".
 <!-- TIER3B2_FIG_END: 158 -->
 
 <!-- PAGE: 159 -->
@@ -4196,10 +3987,9 @@ FMS (Fieldbus Message Specification) thực chất là một tập con của MMS
 
 <!-- TIER3B2_FIG_START: 159 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.5: Kiến trúc FMS trong mô hình OSI, Trang 144.
-2. Thành phần & Cấu trúc trường/khối: 
-   - Lớp 7: Thích ứng dịch vụ với FMS, ALI, Thích ứng các dịch vụ với ứng dụng, Tạo các khối DL giao thức (PDU), Diễn giải các PDU, Chuyển dịch sang các dịch vụ FDL, Chuyển dịch sang các dịch vụ FMS.
-   - Lớp 1/2: Lớp vật lý và lớp liên kết dữ liệu.
+1. Định danh & Vị trí: Hình 4.5: Kiến trúc FMS trong mô hình OSI, Trang PDF 159 (trang sách 144).
+2. Thành phần & Cấu trúc trường/khối: Quá trình ứng dụng ở trên, tiếp theo ALI, FMS, LLI; khối Quản trị mạng (FMA) nằm phía phải. Lớp liên kết dữ liệu và lớp vật lý ở dưới. Các mũi tên nối giữa quá trình ứng dụng và các khối giao thức theo hai chiều.
+
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
    Hình ảnh minh họa cho kiến trúc FMS trong mô hình OSI, bao gồm các thành phần từ lớp 7 đến lớp 1/2. Lớp 7 tương tác với ALI để thích ứng dịch vụ với FMS và ứng dụng. ALI cũng tương tác với các quá trình ứng dụng. Lớp 7 tạo ra các khối DL giao thức (PDU) và diễn giải các PDU. Lớp 1/2 xử lý các vấn đề liên quan đến vật lý và liên kết dữ liệu.
 4. Thông số & Chú thích nguyên văn: 
@@ -4252,7 +4042,7 @@ Các biến, sự kiện và miền nhớ được xếp vào nhóm kiểu đố
 
 ## Bảng 4.3: Các kiểu dữ liệu chuẩn trong FMS
 
-| Chi số | Kiểu dữ liệu | Chiều dài (byte) | Mô tả |
+| Chỉ số | Kiểu dữ liệu | Chiều dài (byte) | Mô tả |
 |--------|--------------|------------------|--------|
 | 1      | Boolean       | 1                | Kiểu bool, giá trị 0 hoặc 1 |
 | 2      | Integer8      | 1                | Kiểu nguyên có dấu 8 bit    |
@@ -4261,7 +4051,7 @@ Các biến, sự kiện và miền nhớ được xếp vào nhóm kiểu đố
 | 5      | Unsigned8     | 1                | Kiểu nguyên dương 8 bit     |
 | 6      | Unsigned16    | 2                | Kiểu nguyên dương 16 bit    |
 | 7      | Unsigned32    | 4                | Kiểu nguyên dương 32 bit    |
-| 8      | Floating Point | 4                | Số thực dấu phảy động theo chuẩn IEEE |
+| 8      | Floating Point | 4                | Số thực dấu phẩy động theo chuẩn IEEE |
 | 9      | Visible String | N                | Chuỗi các ký tự in được     |
 | 10     | Octet String  | N                | Chuỗi các byte               |
 | 11     | Date          | 7                | Ngày tháng                    |
@@ -4271,13 +4061,11 @@ Các biến, sự kiện và miền nhớ được xếp vào nhóm kiểu đố
 
 ## Quan hệ giao tiếp
 
-Ngoại trừ các hình thức gửi đồng loạt (broadcast và multicast), việc trao đổi thông tin trong FMS luôn được thực hiện giữa hai đối tác truyền thông dưới hình thức có nói theo cơ chế Client/Server. Một client được hiểu là một chương trình ứng dụng (nói chính xác hơn là một quá trình ứng dụng) gửi yêu cầu để truy nhập các đối tượng. Còn một server chính là một chương trình cung cấp các dịch vụ truyền thông thông qua các đối tượng. Mỗi quan hệ giao tiếp giữa một client và một server được gọi là một kênh logic. Về nguyên tắc, một chương trình ứng dụng có thể đóng cả hai vai trò là client và server.
+Ngoại trừ các hình thức gửi đồng loạt (broadcast và multicast), việc trao đổi thông tin trong FMS luôn được thực hiện giữa hai đối tác truyền thông dưới hình thức có nối theo cơ chế Client/Server. Một client được hiểu là một chương trình ứng dụng (nói chính xác hơn là một quá trình ứng dụng) gửi yêu cầu để truy nhập các đối tượng. Còn một server chính là một chương trình cung cấp các dịch vụ truyền thông thông qua các đối tượng. Mỗi quan hệ giao tiếp giữa một client và một server được gọi là một kênh logic. Về nguyên tắc, một chương trình ứng dụng có thể đóng cả hai vai trò là client và server.
 
 Mỗi thành viên trong mạng có thể đồng thời có nhiều quan hệ giao tiếp với cùng một thành viên khác, hoặc với các thành viên khác nhau. Mỗi quan hệ giao tiếp được mô tả bởi một số các thông số trong một communication reference (CR), bao gồm địa chỉ trạm đối tác (remote addressss), điểm truy nhập dịch vụ (service access point, SAP), các loại dịch vụ được hỗ trợ và chiều dài các bộ nhớ đệm.
 
 <!-- PAGE: 163 -->
-
-## Hình 4.6: Các kiểu quan hệ giao tiếp PROFIBUS
 
 Mỗi CR phải được người sử dụng định nghĩa trong quá trình thực hiện dự án, trước khi mạng đưa vào hoạt động. Tất cả các CR của một thành viên cần được đưa vào một danh sách quan hệ giao tiếp (communication relationship list, CRL). Trước khi hai đối tác thực hiện truyền thông, chúng phải tạo một kênh tương ứng. Khi đó các thông số định nghĩa trong CR sẽ được hai bên kiểm tra để khẳng định tính tương thích.
 
@@ -4294,10 +4082,17 @@ Với mục đích hỗ trợ nhiều thể loại ứng dụng mạng khác nha
 
 <!-- TIER3B2_FIG_START: 163 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.6: Các kiểu quan hệ giao tiếp PROFIBUS, Trang 148.
-2. Thành phần & Cấu trúc trường/khối: Quan hệ giao tiếp -> Có nối -> Master/Master -> Không tuần hoàn; Có nối -> Master/Sla ve -> Slave chủ động -> Không tuần hoàn; Không nối -> Broadcast; Không nối -> Multicast; Không nối -> Slave không chủ động -> Tuần hoàn.
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Hình ảnh mô tả các loại quan hệ giao tiếp giữa các thiết bị trong mạng PROFIBUS, bao gồm cả các trường hợp không có kết nối và các trường hợp có kết nối với các vai trò khác nhau như master/master, master/slave, broadcast, multicast, slave chủ động, và slave không chủ động.
-4. Thông số & Chú thích nguyên văn: Quan hệ giao tiếp; Có nối; Không nối; Master/Master; Master/Sla ve; Broadcast; Multicast; Slave chủ động; Slave không chủ động; Không tuần hoàn; Tuần hoàn.
+1. Định danh & Vị trí: Hình 4.6: Các kiểu quan hệ giao tiếp PROFIBUS, Chương 4, Trang PDF 163 (trang sách 148).
+2. Thành phần & Cấu trúc trường/khối: Sơ đồ cây phân cấp từ trên xuống dưới:
+   - Gốc: `Quan hệ giao tiếp` chia thành 2 nhánh chính:
+     - Nhánh 1: `Có nối` chia thành 2 nhánh:
+       - `Master/Master` → `Không tuần hoàn`
+       - `Master/Slave` chia làm 2 đường: `Slave chủ động` → `Không tuần hoàn`; `Slave không chủ động` → `Tuần hoàn`.
+     - Nhánh 2: `Không nối` chia thành 2 nhánh:
+       - `Broadcast`
+       - `Multicast`.
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Phân loại đầy đủ các kiểu quan hệ giao tiếp (CR) trong PROFIBUS: quan hệ có nối phục vụ trao đổi Master/Master (không tuần hoàn) và Master/Slave (Slave chủ động không tuần hoàn, Slave không chủ động tuần hoàn); quan hệ không nối dùng cho gửi đồng loạt Broadcast và Multicast.
+4. Thông số & Chú thích nguyên văn: "Quan hệ giao tiếp", "Có nối", "Không nối", "Master/Master", "Master/Slave", "Broadcast", "Multicast", "Slave chủ động", "Slave không chủ động", "Không tuần hoàn", "Tuần hoàn"; "Hình 4.6: Các kiểu quan hệ giao tiếp PROFIBUS".
 <!-- TIER3B2_FIG_END: 163 -->
 
 <!-- PAGE: 164 -->
@@ -4446,21 +4241,21 @@ Trong các giải pháp điều khiển sử dụng bus trường, một trong n
 
 <!-- TIER3B2_FIG_START: 169 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.7: Nguyên tắc trao đổi dữ liệu tuần hoàn Master/Slave, Trang 154.
+1. Định danh & Vị trí: Hình 4.7: Nguyên tắc trao đổi dữ liệu tuần hoàn Master/Slave, Trang PDF 169 (trang sách 154).
 2. Thành phần & Cấu trúc trường/khối: 
    - Slave 1: Dữ liệu đầu ra, Dữ liệu đầu vào
    - Slave 2: Dữ liệu đầu ra, Dữ liệu đầu vào
    - Slave n: Dữ liệu đầu ra, Dữ liệu đầu vào
-   - Danh sách hồi tự: Yêu cầu, Đáp ứng
+   - Danh sách hỏi tuần tự: Yêu cầu, Đáp ứng
    - DP-Master: Yêu cầu, Đáp ứng
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
-   Hình ảnh mô tả quá trình trao đổi dữ liệu giữa master và các slave trong mạng bus. Master yêu cầu dữ liệu từ các slave và nhận được đáp ứng từ chúng. Các slave cũng gửi dữ liệu đầu ra và đầu vào cho master.
+   Hình ảnh mô tả quá trình trao đổi dữ liệu giữa master và các slave trong mạng bus. Master yêu cầu dữ liệu từ các slave và nhận được đáp ứng từ chúng. Dữ liệu đầu ra đi từ DP-Master đến Slave theo yêu cầu; dữ liệu đầu vào đi từ Slave về DP-Master theo đáp ứng.
 4. Thông số & Chú thích nguyên văn: 
    - Dữ liệu đầu ra
    - Dữ liệu đầu vào
    - Yêu cầu
    - Đáp ứng
-   - Danh sách hồi tự
+   - Danh sách hỏi tuần tự
    - DP-Master
 <!-- TIER3B2_FIG_END: 169 -->
 
@@ -4500,11 +4295,9 @@ Như trên Hình 4.8 minh họa, một trạm tớ (ví dụ một cảm biến)
 
 <!-- TIER3B2_FIG_START: 171 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.8: Giao tiếp trực tiếp giữa các trạm tớ, Trang 156.
-2. Thành phần & Cấu trúc trường/khối: 
-   - DP Master (Cấp 1): Không liệt kê chi tiết.
-   - DP Slave (chào hàng): Không liệt kê chi tiết.
-   - DP Slave (đặt hàng): Không liệt kê chi tiết.
+1. Định danh & Vị trí: Hình 4.8: Giao tiếp trực tiếp giữa các trạm tớ, Trang PDF 171 (trang sách 156).
+2. Thành phần & Cấu trúc trường/khối: Một Master cấp 1, một Slave chào hàng, hai Slave đặt hàng. Các mũi tên nét đứt thể hiện dữ liệu từ trạm chào hàng tới các trạm đặt hàng; các trạm nối với bus chung và liên hệ với Master.
+
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
    - Hình minh họa cho giao tiếp trực tiếp giữa các trạm tớ.
    - Một trạm tớ có thể đóng vai trò là nhà xuất bản hoặc nhà cung cấp dữ liệu.
@@ -4547,7 +4340,7 @@ Các yêu cầu cụ thể đặt ra cho một giao diện bus PROFIBUS-PA an to
 
 <!-- TIER3B2_FIG_START: 173 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.9: Cấu hình ghép nối PROFIBUS-DP/PA, Chương 4, Trang 173 (trang sách 158).
+1. Định danh & Vị trí: Hình 4.9: Cấu hình ghép nối PROFIBUS-DP/PA, Chương 4, Trang PDF 173 (trang sách 158).
 2. Thành phần & Cấu trúc trường/khối:
    - Phía trên đường bus ngang `PROFIBUS-DP` (có 2 đầu chặn trở đầu cuối): gồm hai trạm chủ `PLC (DP-Master)` (bên trái) và `PC (DP-Master)` (bên phải).
    - Phía dưới đường bus `PROFIBUS-DP` (từ trái sang phải): một thiết bị chấp hành/đo, một khối `I/O phân tán (DP-Slave)` và bộ chuyển đổi `DP/PA-Link (DP-Slave)`.
@@ -4633,16 +4426,18 @@ Layer) 9. Trong các hệ thống bus tiêu biểu xây dựng trên cơ sở CA
 Hầu hết các hệ thống mạng công nghiệp dựa trên cơ sở của CAN thực hiện lớp vật lý theo chuẩn ISO 11898.
 
 ### 4.2.2 Cấu trúc mạng và kỹ thuật truyền dẫn
-CAN thực chất chỉ là chuẩn giao thức từ phần trên của lớp vật lý cho tới hết lớp liên kết dữ liệu, vì vậy không quy định cụ thể về, chuẩn truyền dẫn cũng như môi trường truyền thông. Thực tế, cáp đôi dây xoắn kết hợp với chuẩn RS-485 cũng như cáp quang được sử dụng rộng rãi. Đối với cáp đôi dây xoắn, cấu trúc mạng thích hợp nhất là cấu trúc đường thẳng, mắc theo kiểu đường trục/dường nhánh (trunkline/dropline), trong đó chiều dài đường nhánh hạn chế dưới 0.3m. Tốc độ truyền có thể lựa chọn ở nhiều
+CAN thực chất chỉ là chuẩn giao thức từ phần trên của lớp vật lý cho tới hết lớp liên kết dữ liệu, vì vậy không quy định cụ thể về, chuẩn truyền dẫn cũng như môi trường truyền thông. Thực tế, cáp đôi dây xoắn kết hợp với chuẩn RS-485 cũng như cáp quang được sử dụng rộng rãi. Đối với cáp đôi dây xoắn, cấu trúc mạng thích hợp nhất là cấu trúc đường thẳng, mắc theo kiểu đường trục/đường nhánh (trunkline/dropline), trong đó chiều dài đường nhánh hạn chế dưới 0.3m. Tốc độ truyền có thể lựa chọn ở nhiều
 
 9 Tuy nhiên vì lý do tương thích, phiên bản 1.2 vẫn được giữ lại trong Part A (CAN2.0A)
 
 <!-- TIER3B2_FIG_START: 177 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.10: Phạm vi định nghĩa của CAN trong mô hình OSI, Trang 162.
-2. Thành phần & Cấu trúc trường/khối: CAL, DeviceNet, SDS - Lớp ứng dụng; LLC - Điều khiển liên kết logic; MAC - Điều khiển truy nhập môi trường; Mã hóa bit, Tạo nhịp/dòng bộ nhịp - Lớp vật lý; Lớp 3-6 (Không thể hiện) - Lớp liên kết dữ liệu; Môi trường truyền dẫn.
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Hình minh họa mô hình OSI cho hệ thống bus CAN, bao gồm các lớp vật lý, liên kết dữ liệu, ứng dụng và môi trường truyền dẫn.
-4. Thông số & Chú thích nguyên văn: CAL, DeviceNet, SDS; LLC; MAC; Mã hóa bit, Tạo nhịp/dòng bộ nhịp; Lớp 3-6 (Không thể hiện); Lớp liên kết dữ liệu; Môi trường truyền dẫn.
+1. Định danh & Vị trí: Hình 4.10: Phạm vi định nghĩa của CAN trong mô hình OSI, Trang PDF 177 (trang sách 162).
+2. Thành phần & Cấu trúc trường/khối: Từ trên xuống: CAL, DeviceNet, SDS (lớp ứng dụng); Lớp 3-6 (Không thể hiện); LLC - Điều khiển liên kết logic và MAC - Điều khiển truy nhập môi trường (lớp liên kết dữ liệu); Mã hóa bit, Tạo nhịp/đồng bộ nhịp và (Bộ thu phát) (lớp vật lý); Môi trường truyền dẫn. Ngoặc CAN bao LLC, MAC và phần Mã hóa bit, Tạo nhịp/đồng bộ nhịp, không bao Bộ thu phát.
+
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Hình xác định phạm vi CAN gồm toàn bộ lớp liên kết dữ liệu và phần trên của lớp vật lý; lớp ứng dụng ở ngoài phạm vi CAN, lớp 3-6 không thể hiện và bộ thu phát không thuộc phạm vi ngoặc CAN.
+
+4. Thông số & Chú thích nguyên văn: CAL, DeviceNet, SDS; LLC; MAC; Mã hóa bit, Tạo nhịp/đồng bộ nhịp; (Bộ thu phát); Lớp 3-6 (Không thể hiện); Lớp liên kết dữ liệu; Lớp vật lý; Lớp ứng dụng; CAN; Môi trường truyền dẫn.
 <!-- TIER3B2_FIG_END: 177 -->
 
 <!-- PAGE: 178 -->
@@ -4688,48 +4483,30 @@ INTERFRAME SPACE. Trong trường hợp quá tải, khoảng cách này sẽ l�
 
 Mỗi khung dữ liệu có thể mang từ 0 tới 8 Byte dữ liệu sử dụng. Chuẩn CAN không quy định giao thức và các dịch vụ trên lớp 2, do đó việc diễn giải vùng dữ liệu này như thế nào thuộc toàn quyền người sử dụng. Các bức điện nhỏ có thể không thích hợp với một số lĩnh vực ứng dụng nhất định, nhưng tạo lợi thế về tính năng thời gian thực. Cụ thể, tình trạng một thành viên chiếm giữ bus trong một thời gian dài nhờ vậy sẽ không xảy ra.
 
-  - Khởi đầu khung (Start of Frame)
-  - Phân xử (Arbitration Field)
-  - Điều khiển (Control Field)
-  - Dữ liệu (Data Field)
-  - Kết thúc khung (End of Frame)
-  - Xác nhận ACK (1 bit ACK slot, 1 bit ACK delimiter)
-  - Kiểm soát lỗi CRC (15 bit CRC sequence, 1 bit CRC delimiter)
-
-## Cấu trúc khung dữ liệu ở CAN
-
 Cấu trúc khung dữ liệu ở CAN được mô tả trên Hình 4.11. Khung yêu cầu dữ liệu cũng có cấu trúc tương tự như khung dữ liệu, nhưng không mang dữ liệu và khác với khung dữ liệu ở bit cuối của ô phân xử.
 
-- Khởi đầu khung là một bit trống và đánh dấu khởi đầu của một khung dữ liệu hoặc khung yêu cầu dữ liệu. Tất cả các trạm sẽ phải đồng bộ hóa dựa vào bit khởi đầu này.
+- Khởi đầu khung là một bit trội và đánh dấu khởi đầu của một khung dữ liệu hoặc khung yêu cầu dữ liệu. Tất cả các trạm sẽ phải đồng bộ hóa dựa vào bit khởi đầu này.
 - Ô phân xử được sử dụng là mức ưu tiên của bức điện, quyết định quyền truy nhập bus khi có nhiều thông báo được gửi đi đồng thời. Ô phân xử có chiều dài 12 bit đối với dạng khung chuẩn và 32 bit đối với dạng khung mở rộng, trong đó mã căn cước dài 11 hoặc 29 bit. Bit cuối cùng của ô phân xử được gọi là bit RTR (Remote
 
 <!-- TIER3B2_FIG_START: 180 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.11: Cấu trúc khung dữ liệu ở CAN, Trang 165.
-2. Thành phần & Cấu trúc trường/khối: 
-   - Khởi đầu khung (Start of Frame): 1 bit
-   - Phân xử (Arbitration Field): 12 hoặc 32 bit
-   - Điều khiển (Control Field): 6 bit
-   - Dữ liệu (Data Field): 0...64 bit
-   - Kết thúc khung (End of Frame): 7 bit
-   - Xác nhận ACK (1 bit ACK slot, 1 bit ACK delimiter)
-   - Kiểm soát lỗi CRC (15 bit CRC sequence, 1 bit CRC delimiter)
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
-   Hình ảnh mô tả cấu trúc khung dữ liệu trong mạng CAN. Khung dữ liệu bao gồm các phần khác nhau như khởi đầu khung, phân xử, điều khiển, dữ liệu, kết thúc khung, xác nhận ACK và kiểm soát lỗi CRC. Các phần này được sắp xếp theo thứ tự từ trái sang phải và từ trên xuống dưới.
-4. Thông số & Chú thích nguyên văn: 
-   - Số bit: 1, 12 hoặc 32, 6, 0...64, 15, 1, 1, 1, 7
-   - Khởi đầu khung (Start of Frame)
-   - Phân xử (Arbitration Field)
-   - Điều khiển (Control Field)
-   - Dữ liệu (Data Field)
-   - Kết thúc khung (End of Frame)
-   - Xác nhận ACK (1 bit ACK slot, 1 bit ACK delimiter)
-   - Kiểm soát lỗi CRC (15 bit CRC sequence, 1 bit CRC delimiter)
+1. Định danh & Vị trí: Hình 4.11: Cấu trúc khung dữ liệu ở CAN, Chương 4, Trang PDF 180 (trang sách 165).
+2. Thành phần & Cấu trúc trường/khối: Thứ tự các ô từ trái sang phải kèm số bit tương ứng:
+   - `Khởi đầu khung (Start of Frame)`: `1` bit (bit trội)
+   - `Phân xử (Arbitration Field)`: `12` bit (khung chuẩn CAN 2.0A: 11 bit mã căn cước + 1 bit RTR) hoặc `32` bit (khung mở rộng CAN 2.0B: 29 bit mã căn cước + 3 bit điều khiển/RTR)
+   - `Điều khiển (Control Field)`: `6` bit
+   - `Dữ liệu (Data Field)`: `0...64` bit (0..8 byte)
+   - `Kiểm soát lỗi CRC`: `15` bit CRC sequence + `1` bit CRC delimiter (bit lặn)
+   - `Xác nhận ACK`: `1` bit ACK slot + `1` bit ACK delimiter (bit lặn)
+   - `Kết thúc khung (End of Frame)`: `7` bit (bit lặn)
+   - Tiếp theo là `Khoảng cách giữa 2 khung hoặc khung quá tải (Interframe Space / Overload Frame)`.
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Quy định khuôn dạng chuẩn của khung dữ liệu DATA FRAME trong CAN (khung yêu cầu REMOTE FRAME có cấu trúc tương tự nhưng không có ô dữ liệu và bit RTR là bit lặn).
+4. Thông số & Chú thích nguyên văn: "Số bit: 1 | 12 hoặc 32 | 6 | 0...64 | 15 | 1 | 1 | 1 | 7", "Khởi đầu khung (Start of Frame)", "Phân xử (Arbitration Field)", "Điều khiển (Control Field)", "Dữ liệu (Data Field)", "Kiểm soát lỗi CRC (15 bit CRC sequence, 1 bit CRC delimiter)", "Xác nhận ACK (1 bit ACK slot, 1 bit ACK delimiter)", "Kết thúc khung (End of Frame)", "Khoảng cách giữa 2 khung hoặc khung quá tải (Interframe Space / Overload Frame)"; "Hình 4.11: Cấu trúc khung dữ liệu ở CAN".
 <!-- TIER3B2_FIG_END: 180 -->
 
 <!-- PAGE: 181 -->
 
-Transmisstion Request), dùng để phân biệt giữa khung dữ liệu (bit trội) và khung yêu cầu dữ liệu (bit lặn).
+Transmission Request), dùng để phân biệt giữa khung dữ liệu (bit trội) và khung yêu cầu dữ liệu (bit lặn).
 
 - Ô điều khiển dài 6 bit, trong đó 4 bit cuối mã hóa chiều dài dữ liệu (bit trội = 0, bit lặn = 1). Tùy theo dạng khung là chuẩn hay mở rộng mà ý nghĩa của hai bit còn lại khác nhau một chút.
 
@@ -4751,7 +4528,7 @@ Một khung lỗi được gửi từ bất kỳ trạm nào phát hiện lỗi 
 
 - Dạng cờ lỗi bị động bao gồm sáu bit lặn liền nhau, trừ trường hợp nó bị ghi đè lên bởi các bit trội từ các trạm khác.
 
-Một trạm "lỗi chủ động" khi phát hiện lỗi sẽ báo hiệu bằng cách gửi một cờ lỗi chủ động. Cờ lỗi chủ động vi phạm luật nhịp bit (xem phần mã hóa bit) hoặc phá bỏ dạng cố định của ô ACK hay ô kết thúc khung. Chính vì vậy, tất cả các trạm khác cũng phát hiện ra lỗi và bắt đầu gửi cờ lỗi. Cuối cùng, dãy bit trội quan sát được trên bus thực tế là kết quả của sự xếp chồng nhiều cờ lỗi khác nhau phát riêng từ các trạm. Tổng chiều dài của dãy này xê dịch trong khoảng từ 6 tới 12 bit.
+Một trạm "lỗi chủ động" khi phát hiện lỗi sẽ báo hiệu bằng cách gửi một cờ lỗi chủ động. Cờ lỗi chủ động vi phạm luật nhồi bit (xem phần mã hóa bit) hoặc phá bỏ dạng cố định của ô ACK hay ô kết thúc khung. Chính vì vậy, tất cả các trạm khác cũng phát hiện ra lỗi và bắt đầu gửi cờ lỗi. Cuối cùng, dãy bit trội quan sát được trên bus thực tế là kết quả của sự xếp chồng nhiều cờ lỗi khác nhau phát riêng từ các trạm. Tổng chiều dài của dãy này xê dịch trong khoảng từ 6 tới 12 bit.
 
 <!-- PAGE: 182 -->
 
@@ -4763,40 +4540,31 @@ Phân cách lỗi được đánh dấu bằng 8 bit lặn liên tục. Sau khi 
 
 Một khung quá tải có cấu trúc tương tự như khung lỗi (Hình 4.12), bao gồm cờ quá tải (Overload Flag) và phân cách quá tải (Overload Delimiter).
 
-Cờ quá tải bao gồm sáu bit trội, tương tự như cờ lỗi chủ động. Cờ quá tải phá bỏ dạng cố định của ô INTERMISSION ở khoảng trống giữa hai khung. Chính vì vậy, tất cả các trạm khác cũng phát hiện tình trạng quá tải và bắt đầu gửi cờ quá tải. Cuối cùng, dây bit trội quan sát được trên bus thực tế là kết quả của sự xếp chồng nhiều cờ lỗi khác nhau phát riêng từ các trạm.
+Cờ quá tải bao gồm sáu bit trội, tương tự như cờ lỗi chủ động. Cờ quá tải phá bỏ dạng cố định của ô INTERMISSION ở khoảng trống giữa hai khung. Chính vì vậy, tất cả các trạm khác cũng phát hiện tình trạng quá tải và bắt đầu gửi cờ quá tải. Cuối cùng, dãy bit trội quan sát được trên bus thực tế là kết quả của sự xếp chồng nhiều cờ lỗi khác nhau phát riêng từ các trạm.
 
 Cũng giống như khung lỗi, phân cách quá tải được đánh dấu bằng tám bit lặn liên tục. Sau khi gửi xong một cờ, mỗi trạm phải quan sát bus cho đến khi phát hiện ra một bit lặn. Tại thời điểm đó tất cả các trạm khác đã gửi xong cờ quá tải, chúng sẽ phát tiếp 7 bit lặn. Tối đa là hai khung quá tải có thể sử dụng nhằm tạo thời gian trễ giữa hai khung dữ liệu hoặc khung yêu cầu dữ liệu.
 
 <!-- TIER3B2_FIG_START: 182 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.12: Cấu trúc khung lỗi ở CAN, Trang 167.
-2. Thành phần & Cấu trúc trường/khối: Số bit (6), Xếp chồng cờ lỗi (0...6), Phân cách lỗi (Error delimiter - 8), Khoảng trống giữa 2 khung hoặc khung quá tải (Interframe Space / Overload Frame).
+1. Định danh & Vị trí: Hình 4.12: Cấu trúc khung lỗi ở CAN, Trang PDF 182 (trang sách 167).
+2. Thành phần & Cấu trúc trường/khối: Cờ lỗi (Error Flag) 6 bit; vùng xếp chồng thêm 0...6 bit; phân cách lỗi (Error delimiter) 8 bit; sau đó là khoảng trống giữa 2 khung hoặc khung quá tải (Interframe Space / Overload Frame). Giản đồ trạng thái logic trên bus (trường hợp lỗi chủ động): ban đầu mức lặn, xuống mức trội trong vùng xếp chồng cờ lỗi, trở về mức lặn tại phân cách lỗi.
+
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Hình minh họa cấu trúc khung lỗi trong mạng CAN, bao gồm cờ lỗi (Error Flag), phân cách lỗi (Error delimiter), và khoảng trống giữa hai khung hoặc khung quá tải để đảm bảo tính ổn định và tránh xung đột dữ liệu.
-4. Thông số & Chú thích nguyên văn: Số bit: 6, 0...6, 8; Xếp chồng cờ lỗi; Phân cách lỗi; Khoảng trống giữa 2 khung hoặc khung quá tải.
+4. Thông số & Chú thích nguyên văn: Số bit: 6, 0...6, 8; Cờ lỗi (Error Flag); Xếp chồng cờ lỗi; Phân cách lỗi (Error delimiter); Khoảng trống giữa 2 khung hoặc khung quá tải; mức lặn; mức trội.
 <!-- TIER3B2_FIG_END: 182 -->
 
 <!-- PAGE: 183 -->
 
 ## 4.2.5 Truy nhập bus
 
-CAN sử dụng phương pháp truy nhập môi trường CSMA/CA, tức điều khiển phân kênh theo từng bit. Phương pháp phân mức ưu tiên truy nhập bus dựa theo tính cấp thiết của nội dung thông báo. Mức ưu tiên này phải được đặt cố định, trước khi hệ thống đi vào vận hành. Thực tế, mã cân cước không những mang ý nghĩa của dữ liệu trong thông báo, mà còn đồng thời được sử dụng là mức ưu tiên.
+CAN sử dụng phương pháp truy nhập môi trường CSMA/CA, tức điều khiển phân kênh theo từng bit. Phương pháp phân mức ưu tiên truy nhập bus dựa theo tính cấp thiết của nội dung thông báo. Mức ưu tiên này phải được đặt cố định, trước khi hệ thống đi vào vận hành. Thực tế, mã căn cước không những mang ý nghĩa của dữ liệu trong thông báo, mà còn đồng thời được sử dụng là mức ưu tiên.
 
-Bất cứ một trạm nào trong mạng cũng có thể bắt đầu gửi thông báo, mỗi khi đường truyền rối. Mỗi bức điện đều bắt đầu bằng một bit khởi điểm và mã cân cước, vì thế nếu hai hoặc nhiều trạm cùng đồng thời bắt đầu gửi thông báo, việc xung đột trên đường truyền sẽ được phân xử dựa theo từng bit của mã cân cước. Mỗi bộ thu phát đều phải so sánh mức tín hiệu của mỗi bit gửi đi với mức tín hiệu quan sát được trên bus. Nếu hai mức tín hiệu có trạng thái logic giống nhau thì trạm có quyền phát bit tiếp theo, trường hợp ngược lại sẽ phải dừng ngay lập tức.
+Bất cứ một trạm nào trong mạng cũng có thể bắt đầu gửi thông báo, mỗi khi đường truyền rỗi. Mỗi bức điện đều bắt đầu bằng một bit khởi điểm và mã căn cước, vì thế nếu hai hoặc nhiều trạm cùng đồng thời bắt đầu gửi thông báo, việc xung đột trên đường truyền sẽ được phân xử dựa theo từng bit của mã căn cước. Mỗi bộ thu phát đều phải so sánh mức tín hiệu của mỗi bit gửi đi với mức tín hiệu quan sát được trên bus. Nếu hai mức tín hiệu có trạng thái logic giống nhau thì trạm có quyền phát bit tiếp theo, trường hợp ngược lại sẽ phải dừng ngay lập tức.
 
-Trong trường hợp thực hiện bit giá trị 0 ứng với mức trội và bit giá trị 1 ứng với mức lặn, bit 0 sẽ lấn át. Vì vậy, một thông báo có mã cân cước nhỏ nhất sẽ được tiếp tục phát. Hay nói một cách khác, thông báo nào có mã cân cước càng bé thì mức ưu tiên càng cao. Trong trường hợp xảy ra va chạm giữa một thông báo mang dữ liệu (DATA FRAME) và một thông báo yêu cầu gửi dữ liệu (REMOTE FRAME) với cùng mã cân cước, thông báo mang dữ liệu sẽ được ưu tiên. Phương thức phân xử này không những đảm
-
-  - Số bit
-  - Cờ quá tải (Overload Flag)
-  - Xếp chồng cờ quá tải
-  - Phân cách quá tải (Overload delimiter)
-  - Khoảng trống giữa 2 khung hoặc khung quá tải (Interframe Space/Overload Frame)
-- Kết nối/ý nghĩa:
-  - Mức trội
-  - Mức lặn
-
+Trong trường hợp thực hiện bit giá trị 0 ứng với mức trội và bit giá trị 1 ứng với mức lặn, bit 0 sẽ lấn át. Vì vậy, một thông báo có mã căn cước nhỏ nhất sẽ được tiếp tục phát. Hay nói một cách khác, thông báo nào có mã căn cước càng bé thì mức ưu tiên càng cao. Trong trường hợp xảy ra va chạm giữa một thông báo mang dữ liệu (DATA FRAME) và một thông báo yêu cầu gửi dữ liệu (REMOTE FRAME) với cùng mã căn cước, thông báo mang dữ liệu sẽ được ưu tiên. Phương thức phân xử này không những đảm
 <!-- TIER3B2_FIG_START: 183 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.13: Cấu trúc khung quá tải ở CAN, Chương 4, Trang 183 (trang sách 168).
+1. Định danh & Vị trí: Hình 4.13: Cấu trúc khung quá tải ở CAN, Chương 4, Trang PDF 183 (trang sách 168).
 2. Thành phần & Cấu trúc trường/khối: Khung quá tải (Overload Frame) xếp lần lượt từ trái sang phải (tương tự khung lỗi):
    - `Cờ quá tải (Overload Flag)`: 6 bit trội (`0`).
    - `Xếp chồng cờ quá tải`: 0..6 bit (khi có các trạm khác cùng phát cờ quá tải).
@@ -4814,7 +4582,7 @@ bảo thông tin không bị mất mát, mà còn nâng cao hiệu quả sử d�
 
 Nhằm đảm bảo mức an toàn tối đa trong truyền dẫn dữ liệu, mỗi trạm CAN đều sử dụng kết hợp nhiều biện pháp để tự kiểm tra, phát hiện và báo hiệu lỗi. Các biện pháp kiểm soát lỗi sau đây được áp dụng:
 
-- Theo dõi mức tín hiệu của mỗi bit truyền đi và so sánh với với tín hiệu nhận được trên bus
+- Theo dõi mức tín hiệu của mỗi bit truyền đi và so sánh với tín hiệu nhận được trên bus
 - Kiểm soát qua mã CRC
 - Thực hiện nhồi bit (nhồi một bit nghịch đảo sau năm bit giống nhau)
 - Kiểm soát khung thông báo.
@@ -4836,7 +4604,7 @@ Các trạm CAN có khả năng phân biệt giữa nhiều nhất thời với 
 
 ## 4.2.7 Mã hóa bit
 
-Trước khi được chuyển đổi thành tín hiệu trên đường truyền, CAN sử dụng phương pháp nhồi bit (bit stuffing). Dây bit đầu vào cần nhồi bao gồm bit khởi đầu khung, ô phân xử, ô điều khiển, dữ liệu và dây CRC. Khi năm bit liên tục giống nhau, bộ phát sẽ tự động bổ sung một bit nghịch đảo vào cuối. Bên nhận sẽ phát hiện ra bit được nhồi và tái tạo thông tin ban đầu. Việc nhồi bit không được thực hiện với các phần còn lại của khung dữ liệu và khung yêu cầu dữ liệu, cũng như với các khung lỗi và khung quá tải. Cuối cùng, dây bit được mã hóa theo phương pháp Non-Return-to-Zero (NRZ), có nghĩa là trong suốt một chu kỳ bit, mức tín hiệu hoặc là trội hoặc là lặn.
+Trước khi được chuyển đổi thành tín hiệu trên đường truyền, CAN sử dụng phương pháp nhồi bit (bit stuffing). Dãy bit đầu vào cần nhồi bao gồm bit khởi đầu khung, ô phân xử, ô điều khiển, dữ liệu và dây CRC. Khi năm bit liên tục giống nhau, bộ phát sẽ tự động bổ sung một bit nghịch đảo vào cuối. Bên nhận sẽ phát hiện ra bit được nhồi và tái tạo thông tin ban đầu. Việc nhồi bit không được thực hiện với các phần còn lại của khung dữ liệu và khung yêu cầu dữ liệu, cũng như với các khung lỗi và khung quá tải. Cuối cùng, dãy bit được mã hóa theo phương pháp Non-Return-to-Zero (NRZ), có nghĩa là trong suốt một chu kỳ bit, mức tín hiệu hoặc là trội hoặc là lặn.
 
 ## 4.2.8 Các hệ thống tiêu biểu dựa trên CAN
 
@@ -4953,16 +4721,9 @@ Mỗi đối tượng chứa một số thuộc tính có thể và thực hiệ
 
 <!-- TIER3B2_FIG_START: 191 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.14: Mô hình đối tượng một trạm thiết bị DeviceNet, Trang 176.
-2. Thành phần & Cấu trúc trường/khối: 
-   - Application Classes: I/O Object
-   - Parameter Class: Config
-   - Assembly Class: Config Assembly, I/O Assembly
-   - Message Router: #1
-   - Identity Class: #1
-   - DeviceNet Class: #1
-   - Assembly Class: Bit Strobed I/O, Polled I/O, COS I/O, Explicit Msg
-   - DeviceNet Network Interface
+1. Định danh & Vị trí: Hình 4.14: Mô hình đối tượng một trạm thiết bị DeviceNet, Trang PDF 191 (trang sách 176).
+2. Thành phần & Cấu trúc trường/khối: Các khối: Application Classes (I/O Object), Parameter Class (Config), Identity Class (#1), Assembly Class phía trên (Config Assembly, I/O Assembly), Message Router (#1), Assembly Class phía dưới (Bit Strobed I/O, Polled I/O, COS I/O, Explicit Msg), DeviceNet Class (#1), DeviceNet Network Interface. Các đường nối không có mũi tên: Application Classes–Parameter Class, Application Classes–Assembly Class phía trên, Parameter Class–Assembly Class phía trên, Parameter Class–Message Router, Identity Class–Message Router, Assembly Class phía trên–Message Router, Assembly Class phía trên–Assembly Class phía dưới, Message Router–Assembly Class phía dưới, Message Router–DeviceNet Class, Assembly Class phía dưới–DeviceNet Network Interface.
+
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
    - Hình minh họa mô hình đối tượng của một trạm thiết bị DeviceNet với các lớp và thành phần liên quan đến cấu trúc và chức năng của trạm.
 4. Thông số & Chú thích nguyên văn: 
@@ -4985,58 +4746,20 @@ Mỗi đối tượng chứa một số thuộc tính có thể và thực hiệ
 - **Số thứ tự thể nghiệm (Instance Number):** 0..65535
 - **Số thứ tự thuộc tính (Attribute Number):** 1..255
 
-- **MAC ID #1**
-- **MAC ID #2**
-- **MAC ID #3**
-- **MAC ID #4**
-
-[Object Class #2]
-- **Instance #1**
-- **Instance #2**
-
-[Object Class #3]
-- **Instance #1**
-
-[Object Class #6]
-- **Service #1**
-- **Instance #1**
-
-[Attribute #1]
-- **Attribute #2**
-
-**Cấu trúc địa chỉ truy nhập thuộc tính:**  
-MAC ID#4:Object Class#3:Instance#2:Attribute#1
-
-**Cấu trúc địa chỉ gọi dịch vụ:**  
-MAC ID#4:Object Class#6:Instance#1:Service#1
-
 ### 4.3.4 Cấu trúc bức điện
 
 DeviceNet chỉ sử dụng dạng khung chuẩn (Standard Frames) của CAN. Mã căn cước dài 11 bit, được chia thành bốn lớp có cấu trúc khác nhau để phân biệt bốn nhóm thông báo, như được minh họa trong bảng 4.5.
 
 <!-- TIER3B2_FIG_START: 192 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.15: Nguyên tắc định địa chỉ thuộc tính và dịch vụ DeviceNet, Trang 177.
+1. Định danh & Vị trí: Hình 4.15: Nguyên tắc định địa chỉ thuộc tính và dịch vụ DeviceNet, Trang PDF 192 (trang sách 177).
 2. Thành phần & Cấu trúc trường/khối: 
-   - Địa chỉ MAC (MAC-ID): 0..63
-   - Căn cước lớp đối tượng (Object Class Identifier): 1..65535
-   - Số thứ tự thử nghiệm (Instance Number): 0..65535
-   - Số thứ tự thuộc tính (Attribute Number): 1..255
-   - MAC ID #1
-   - MAC ID #2
-   - MAC ID #3
-     - Object Class #2
-       - Instance #1
-       - Instance #2
-   - MAC ID #4
-     - Object Class #3
-       - Instance #1
-     - Object Class #6
-       - Service #1
-         - Instance #1
-     - Attribute #1
-     - Attribute #2
-     - Instance #2
+   - Bốn thiết bị trên bus mang MAC ID #1, #2, #3, #4.
+   - MAC ID #3 → Object Class #2 → Instance #1 và Instance #2.
+   - MAC ID #4 → Object Class #3 → Instance #1 và Instance #2; Attribute #1 và Attribute #2 nằm trong Instance #2.
+   - MAC ID #4 → Object Class #6 → Instance #1 → Service #1.
+   - Các phạm vi địa chỉ nêu trong văn bản: MAC-ID 0..63, Object Class Identifier 1..65535, Instance Number 0..65535, Attribute Number 1..255.
+
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
    - Hình minh họa cách định địa chỉ cho các thành phần thuộc tính và dịch vụ trong mạng DeviceNet.
    - Hiển thị cấu trúc địa chỉ truy nhập thuộc tính và địa chỉ gọi dịch vụ.
@@ -5045,6 +4768,8 @@ DeviceNet chỉ sử dụng dạng khung chuẩn (Standard Frames) của CAN. M�
    - Object Class Identifier: 1..65535
    - Instance Number: 0..65535
    - Attribute Number: 1..255
+   - Cấu trúc địa chỉ truy nhập thuộc tính: `MAC ID#4:Object Class#3:Instance#2:Attribute#1`
+   - Cấu trúc địa chỉ gọi dịch vụ: `MAC ID#4:Object Class#6:Instance#1:Service#1`
 <!-- TIER3B2_FIG_END: 192 -->
 
 <!-- PAGE: 193 -->
@@ -5109,7 +4834,7 @@ Bên cạnh các dịch vụ thông báo vào/ra cấp thấp, lớp ứng dụn
 | Set_Attributes_Single | Thay đổi giá trị một thuộc tính nhất định |
 | Reset | Chuyển một đối tượng/một lớp sang trạng thái mặc định |
 | Start | Chuyển một đối tượng/một lớp sang chế độ chạy |
-| Stop | Chuyển một đối tượng/một lớp sang trạng thái dừng hoặc rối |
+| Stop | Chuyển một đối tượng/một lớp sang trạng thái dừng hoặc rỗi |
 | Create | Tạo một đối tượng mới từ một lớp |
 | Delete | Hủy một đối tượng |
 | Apply_Attributes | Ra lệnh áp dụng các thuộc tính đã được thay đổi |
@@ -5174,8 +4899,6 @@ Một thông báo yêu cầu bao gồm các phần sau:
 
 <!-- PAGE: 199 -->
 
-## Hình 4.16: Chu trình yêu cầu-dáp ứng Modbus
-
 Thông báo đáp ứng cũng bao gồm các thành phần giống như thông báo yêu cầu. Địa chỉ ở đây là của chính trạm tớ đã thực hiện yêu cầu và gửi lại đáp ứng. Trong trường hợp bình thường, mã hàm được giữ nguyên như trong thông báo yêu cầu và dữ liệu chứa kết quả thực hiện hành động, ví dụ nội dung hoặc trạng thái các thanh ghi. Nếu xảy ra lỗi, mã hàm quay lại được sửa để chỉ thị đáp ứng là một thông báo lỗi, còn dữ liệu mô tả chi tiết lỗi đã xảy ra. Phần kiểm lỗi giúp trạm chủ xác định độ chính xác của nội dung thông báo nhận được.
 
 ### 4.4.2 Chế độ truyền
@@ -5186,8 +4909,9 @@ Khi thực hiện Modbus trên các mạng khác như Modbus Plus hoặc MAP, c�
 
 <!-- TIER3B2_FIG_START: 199 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.16: Chu trình yêu cầu-đáp ứng Modbus, Trang 184.
-2. Thành phần & Cấu trúc trường/khối: Địa chỉ thiết bị, Mã hàm, Dữ liệu, Kiểm soát lỗi.
+1. Định danh & Vị trí: Hình 4.16: Chu trình yêu cầu-đáp ứng Modbus, Trang PDF 199 (trang sách 184).
+2. Thành phần & Cấu trúc trường/khối: Khung yêu cầu từ Master đến Slave, khung đáp ứng từ Slave về Master. Mỗi khung đều gồm bốn trường theo thứ tự: địa chỉ, mã hàm, dữ liệu, kiểm soát lỗi.
+
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Hình minh họa chu trình yêu cầu-đáp ứng giữa master và slave trong giao thức Modbus. Master gửi yêu cầu đến slave, slave trả lời bằng cách gửi thông tin đáp ứng bao gồm địa chỉ thiết bị, mã hàm, dữ liệu và kiểm soát lỗi.
 4. Thông số & Chú thích nguyên văn: Địa chỉ thiết bị, Mã hàm, Dữ liệu, Kiểm soát lỗi.
 <!-- TIER3B2_FIG_END: 199 -->
@@ -5236,9 +4960,9 @@ Trong một mạng khác như MAP hay Modbus Plus, giao thức mạng có quy đ
 
 ### Khung ASCII
 
-Trong chế độ ASCII, một thông báo bắt đầu với dấu hai chấm (:), tức ký tự ASCII 3A, và kết thúc bằng hai dấu quay lại-xuống dòng (CRLF), tức hai ký tự ASCII OD và OA (Hình 4.17). Mỗi byte trong thông báo được truyền đi bằng hai ký tự ASCII, vì vậy các ký tự được phép xuất hiện trong các phần còn lại của khung là 0-9 và A-F.
+Trong chế độ ASCII, một thông báo bắt đầu với dấu hai chấm (:), tức ký tự ASCII 3A, và kết thúc bằng hai dấu quay lại-xuống dòng (CRLF), tức hai ký tự ASCII 0D và 0A (Hình 4.17). Mỗi byte trong thông báo được truyền đi bằng hai ký tự ASCII, vì vậy các ký tự được phép xuất hiện trong các phần còn lại của khung là 0-9 và A-F.
 
-| Khởi đầu | Địa chỉ | Mã hàm | Dữ liệu | Mã LCR | Kết thúc |
+| Khởi đầu | Địa chỉ | Mã hàm | Dữ liệu | Mã LCR (LRC) | Kết thúc |
 |----------|---------|---------|---------|---------|---------|
 | 1 Ký tự  | 2 Ký tự | 2 Ký tự | n Ký tự | 2 Ký tự | 2 Ký tự |
 | :       |         |         |         |         | CR + LF |
@@ -5249,16 +4973,16 @@ Mỗi thiết bị tham gia mạng có trách nhiệm liên tục theo dõi đư
 
 <!-- TIER3B2_FIG_START: 201 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.17: Khung thông báo Modbus chế độ ASCII, Trang 186.
+1. Định danh & Vị trí: Hình 4.17: Khung thông báo Modbus chế độ ASCII, Trang PDF 201 (trang sách 186).
 2. Thành phần & Cấu trúc trường/khối: 
    - Khởi đầu: 1 Ký tự
    - Địa chỉ: 2 Ký tự
    - Mã hàm: 2 Ký tự
    - Dữ liệu: n Ký tự
-   - Mã LCR: 2 Ký tự
+   - Mã LCR (LRC): 2 Ký tự
    - Kết thúc: 2 Ký tự CR + LF
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
-   - Trong chế độ ASCII, một thông báo bắt đầu với dấu hai chấm (:), tức ký tự ASCII 3A, và kết thúc bằng hai dấu quay lại-xuống dòng (CRLF), tức hai ký tự ASCII OD và OA.
+   - Trong chế độ ASCII, một thông báo bắt đầu với dấu hai chấm (:), tức ký tự ASCII 3A, và kết thúc bằng hai dấu quay lại-xuống dòng (CRLF), tức hai ký tự ASCII 0D và 0A.
    - Mỗi byte trong thông báo được truyền đi bằng hai ký tự ASCII, vì vậy các ký tự được phép xuất hiện trong các phần còn lại của khung là 0-9 và A-F.
 4. Thông số & Chú thích nguyên văn: 
    - 1 Ký tự
@@ -5278,7 +5002,7 @@ Khung ASCII sử dụng phương pháp LRC (Longitudinal Redundancy Check) để
 
 ## Khung RTU
 
-Trong chế độ RTU, một thông báo bắt đầu với một khoảng trống yên lặng tối thiểu là 3.5 thời gian ký tự. Thực tế, người ta chọn thời gian đó bằng một số nguyên lần thời gian ký tự, như được biểu thị bằng dãy (- - - -) trên Hình 4.18. Ở đầu tiên được truyền sẽ là 8 bit địa chỉ, sau đó đến 8 bit mã hàm, một số byte tùy ý dữ liệu và cuối cùng là thông tin kiểm lỗi CRC. Sau khi truyền ký tự cuối của mã CRC, khung thông báo cũng phải được kết thúc bằng một khoảng trống yên lặng tối thiểu là 3.5 thời gian ký tự, trước khi bắt đầu một thông báo mới. Thực chất, khoảng trống kết thúc của một thông báo cũng có thể chính là phần khởi đầu bắt buộc của thông báo tiếp theo.
+Trong chế độ RTU, một thông báo bắt đầu với một khoảng trống yên lặng tối thiểu là 3.5 thời gian ký tự. Thực tế, người ta chọn thời gian đó bằng một số nguyên lần thời gian ký tự, như được biểu thị bằng dãy (- - - -) trên Hình 4.18. Ô đầu tiên được truyền sẽ là 8 bit địa chỉ, sau đó đến 8 bit mã hàm, một số byte tùy ý dữ liệu và cuối cùng là thông tin kiểm lỗi CRC. Sau khi truyền ký tự cuối của mã CRC, khung thông báo cũng phải được kết thúc bằng một khoảng trống yên lặng tối thiểu là 3.5 thời gian ký tự, trước khi bắt đầu một thông báo mới. Thực chất, khoảng trống kết thúc của một thông báo cũng có thể chính là phần khởi đầu bắt buộc của thông báo tiếp theo.
 
 | Khởi đầu | Địa chỉ | Mã hàm | Dữ liệu | Mã CRC | Kết thúc |
 |----------|---------|---------|---------|--------|---------|
@@ -5294,7 +5018,7 @@ Phần địa chỉ trong một khung thông báo bao gồm hai ký tự (ASCII)
 
 <!-- TIER3B2_FIG_START: 202 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.18: Khung thông báo Modbus chế độ RTU, Trang 187.
+1. Định danh & Vị trí: Hình 4.18: Khung thông báo Modbus chế độ RTU, Trang PDF 202 (trang sách 187).
 2. Thành phần & Cấu trúc trường/khối: 
    - Khởi đầu: (- - - -)
    - Địa chỉ: 8 bit
@@ -5303,7 +5027,7 @@ Phần địa chỉ trong một khung thông báo bao gồm hai ký tự (ASCII)
    - Mã CRC: 16 bit
    - Kết thúc: (- - - -)
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
-   Hình ảnh mô tả cấu trúc của một gói tin Modbus trong chế độ RTU. Gói tin bắt đầu với một khoảng trắng yên lặng tối thiểu là 3.5 thời gian ký tự, sau đó là địa chỉ (8 bit), mã hàm (8 bit), dữ liệu (n x 8 bit), mã kiểm lỗi CRC (16 bit), và kết thúc bằng một khoảng trắng yên lặng tối thiểu khác. Sau khi truyền hết dữ liệu, gói tin kết thúc bằng một khoảng trắng yên lặng tối thiểu nữa.
+   Hình ảnh mô tả cấu trúc một khung thông báo Modbus trong chế độ RTU: bắt đầu và kết thúc bằng khoảng trống yên lặng (lấy từ văn bản là tối thiểu 3,5 thời gian ký tự), ở giữa gồm Địa chỉ (8 bit), Mã hàm (8 bit), Dữ liệu (n x 8 bit) và Mã CRC (16 bit).
 4. Thông số & Chú thích nguyên văn: 
    - (- - - -)
    - 8 bit
@@ -5315,17 +5039,17 @@ Phần địa chỉ trong một khung thông báo bao gồm hai ký tự (ASCII)
 
 <!-- PAGE: 203 -->
 
-Một thiết bị chủ sử dụng ô địa chỉ để chỉ định thiết bị từ nhận thông báo yêu cầu. Sau khi thực hiện yêu cầu, thiết bị từ đưa địa chỉ của mình vào khung thông báo đáp ứng, nhờ vậy thiết bị chủ có thể xác định thiết bị từ nào đã trả lời. Trong một mạng Modbus chuẩn chỉ có một trạm chủ duy nhất, vì thế ô địa chỉ không cần thiết phải chứa cả địa chỉ trạm gửi và trạm nhận.
+Một thiết bị chủ sử dụng ô địa chỉ để chỉ định thiết bị tớ nhận thông báo yêu cầu. Sau khi thực hiện yêu cầu, thiết bị tớ đưa địa chỉ của mình vào khung thông báo đáp ứng, nhờ vậy thiết bị chủ có thể xác định thiết bị tớ nào đã trả lời. Trong một mạng Modbus chuẩn chỉ có một trạm chủ duy nhất, vì thế ô địa chỉ không cần thiết phải chứa cả địa chỉ trạm gửi và trạm nhận.
 
 ## Mã hàm
 
-Giống như địa chỉ, phần mã hàm trong một khung thông báo bao gồm hai ký tự (ASCII) hoặc tám bit (RTU). Các giá trị hợp lệ nằm trong khoảng từ 1-255, trong đó các mã hàm trong thông báo yêu cầu chỉ được phép từ 1-127. Tuy nhiên, hầu hết các thiết bị chỉ hỗ trợ một phần nhỏ số hàm trên và một số mã hàm được dữ trữ cho sau này. Một số hàm tiêu biểu được liệt kê trong bảng 4.8.
+Giống như địa chỉ, phần mã hàm trong một khung thông báo bao gồm hai ký tự (ASCII) hoặc tám bit (RTU). Các giá trị hợp lệ nằm trong khoảng từ 1-255, trong đó các mã hàm trong thông báo yêu cầu chỉ được phép từ 1-127. Tuy nhiên, hầu hết các thiết bị chỉ hỗ trợ một phần nhỏ số hàm trên và một số mã hàm được dự trữ cho sau này. Một số hàm tiêu biểu được liệt kê trong bảng 4.8.
 
-Khi một thông báo gửi từ thiết bị chủ tới một thiết bị từ, mã hàm chỉ định hành động mà thiết bị từ cần thực hiện. Khi thiết bị từ trả lời, nó cũng dùng chính mã hàm đó trong thông báo đáp ứng bình thường. Trong trường hợp xảy ra lỗi, mã hàm trả lại sẽ là mã hàm trong yêu cầu với bit cao nhất được đặt bằng 1 và phần dữ liệu sẽ chứa thông tin chi tiết về lỗi đã xảy ra.
+Khi một thông báo gửi từ thiết bị chủ tới một thiết bị tớ, mã hàm chỉ định hành động mà thiết bị tớ cần thực hiện. Khi thiết bị tớ trả lời, nó cũng dùng chính mã hàm đó trong thông báo đáp ứng bình thường. Trong trường hợp xảy ra lỗi, mã hàm trả lại sẽ là mã hàm trong yêu cầu với bit cao nhất được đặt bằng 1 và phần dữ liệu sẽ chứa thông tin chi tiết về lỗi đã xảy ra.
 
 ## Dữ liệu
 
-Trong một thông báo yêu cầu, nội dung phần dữ liệu nói lên chỉ tiết hành động mà bên nhận cần thực hiện.Ví dụ trong một yêu cầu đọc các thanh ghi thì phần dữ liệu chứa thông tin về địa chỉ thanh ghi đầu tiên, số lượng các thanh ghi cần đọc và chiều dài thực tế của chính phần dữ liệu.
+Trong một thông báo yêu cầu, nội dung phần dữ liệu nói lên chi tiết hành động mà bên nhận cần thực hiện.Ví dụ trong một yêu cầu đọc các thanh ghi thì phần dữ liệu chứa thông tin về địa chỉ thanh ghi đầu tiên, số lượng các thanh ghi cần đọc và chiều dài thực tế của chính phần dữ liệu.
 
 Trong trường hợp bình thường, phần dữ liệu trong thông báo đáp ứng sẽ chứa kết quả của hành động đã thực hiện, ví dụ nội dung các thanh ghi đã đọc. Nếu xảy ra lỗi, phần dữ liệu chứa mã ngoại lệ, nhờ đó mà thiết bị chủ xác định hành động tiếp theo cần thực hiện. Lưu ý rằng, một số hàm không đòi hỏi tham số, vì vậy phần dữ liệu có thể trống.
 
@@ -5343,18 +5067,18 @@ Trong trường hợp bình thường, phần dữ liệu trong thông báo đá
 | 06      | Preset Single Register | X    | X    | X    | X    | X    | X    |
 | 07      | Read Exception Status | X    | X    | X    | X    | X    | X    |
 | 08      | Diagnostics       | X    | X    | X    | X    | X    | X    |
-| 09      | Program 484       |      |      |      | X    |      |      |
-| 10      | Poll 484          |      |      |      | X    |      |      |
-| 11      | Fetch Comm. Event Ctr. | X    |      |      |      |      | X    |
-| 12      | Fetch Comm. Event Log | X    |      |      |      |      | X    |
-| 13      | Program Controller | X    |      |      | X    |      | X    |
-| 14      | Poll Controller   | X    |      |      | X    |      | X    |
+| 09      | Program 484       |      | X    |      |      |      |      |
+| 10      | Poll 484          |      | X    |      |      |      |      |
+| 11      | Fetch Comm. Event Ctr. | X    |      | X    |      |      | X    |
+| 12      | Fetch Comm. Event Log | X    |      | X    |      |      | X    |
+| 13      | Program Controller | X    |      | X    |      |      | X    |
+| 14      | Poll Controller   | X    |      | X    |      |      | X    |
 | 15      | Force Multiple Coils | X    | X    | X    | X    | X    | X    |
 | 16      | Preset Multiple Registers | X    | X    | X    | X    | X    | X    |
 | 17      | Report Slave ID   | X    | X    | X    | X    | X    | X    |
 | 18      | Program 884/M84   |      |      |      | X    | X    |      |
 | 19      | Reset Comm. Link  |      |      |      | X    | X    |      |
-| 20      | Read General Reference |      |      |      | X    |      | X    |
+| 20      | Read General Reference |      |      | X    |      |      | X    |
 | 21      | Write General Reference |      |      | X    |      |      | X    |
 | 22      | Mask Write 4X Register |      |      |      |      |      | (1)  |
 | 23      | Read/Write 4X Registers |      |      |      |      |      | (1)  |
@@ -5367,6 +5091,18 @@ Trong trường hợp bình thường, phần dữ liệu trong thông báo đá
 Mạng Modbus chuẩn sử dụng hai biện pháp bảo toàn dữ liệu ở hai mức: kiểm soát khung thông báo và kiểm soát ký tự khung. Đối với hai chế độ truyền ASCII hay RTU, có thể lựa chọn kiểm tra bit chẵn/lẻ cho từng ký tự khung. Hơn thế nữa, cả khung thông báo lại được kiểm soát một lần nữa bằng mã LRC (chế độ ASCII) hoặc mã CRC (chế độ RTU).
 
 <!-- PAGE: 205 -->
+
+Khi đặt cấu hình cho một thiết bị chủ, có thể chọn một khoảng thời gian timeout mà nó có thể chờ đợi đáp ứng từ trạm tớ. Khoảng thời gian này cần phải đủ lớn để bất cứ thiết bị tớ nào cũng có thể trả lời trong điều kiện bình thường. Trường hợp thiết bị tớ phát hiện lỗi ở thông báo yêu cầu, nó sẽ không trả lời. Vì thế thiết bị chủ cũng tự động nhận biết lỗi và chương trình chủ sẽ có trách nhiệm thực hiện các hành động cần thiết. Lưu ý rằng, một thông báo gửi tới địa chỉ một trạm không tồn tại cũng sẽ gây ra timeout.
+
+Các mạng khác như MAP hoặc Modbus Plus sử dụng biện pháp kiểm lỗi riêng cho cả khung (bao gồm cả nội dung thông báo Modbus), vì vậy các ô CRC hoặc LRC không được đưa vào trong khung thông báo Modbus nguyên bản. Trong trường hợp xảy ra lỗi truyền, giao thức mạng cụ thể sẽ báo với thiết bị gửi và cho phép thực hiện gửi lại. Nếu thông báo được gửi tới đích nhưng trạm tớ không thể trả lời, lỗi timeout cũng sẽ được chương trình chủ phát hiện.
+
+### Kiểm soát LRC
+
+Trong chế độ ASCII, phần thông tin kiểm lỗi của khung thông báo dựa trên phương pháp LRC (Longitudinal Redundancy Check). Dãy bit nguồn được áp dụng để tính mã LRC bao gồm phần địa chỉ, mã hàm và phần dữ liệu. Các ô khởi đầu cũng như kết thúc khung không tham gia vào tính toán. Mã LRC ở đây dài 8 bit (truyền hai ký tự ASCII), được tính bằng cách cộng đại số toàn bộ các byte của dãy bit nguồn (không để ý tới tràn), sau đó lấy phần bù hai của kết quả.
+
+### Kiểm soát CRC
+
+Mã CRC được áp dụng trong chế độ RTU dài 16 bit. Đa thức phát được sử dụng G = 1010 0000 0000 0001. Khi đưa vào khung thông báo, byte thấp của mã CRC được gửi đi trước, tiếp sau là byte cao.
 
 ## 4.4.5 Modbus Plus
 
@@ -5411,9 +5147,9 @@ Các ô trên Hình 4.19 có ý nghĩa cụ thể như sau:
 
 <!-- TIER3B2_FIG_START: 206 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.19: Khung thông báo Modbus trên Modbus Plus, Trang 206.
+1. Định danh & Vị trí: Hình 4.19: Khung thông báo Modbus trên Modbus Plus, Trang PDF 206 (trang sách 191).
 2. Thành phần & Cấu trúc trường/khối:
-   - SLAVE ADDRESS (1 Byte): Địa chỉ nô lệ.
+   - SLAVE ADDRESS (1 Byte): Địa chỉ trạm tớ.
    - FUNCTION CODE (1 Byte): Mã chức năng.
    - DATA (N Byte): Dữ liệu.
    - OUTPUT PATH (1 Byte): Đường dẫn đầu ra.
@@ -5423,11 +5159,11 @@ Các ô trên Hình 4.19 có ý nghĩa cụ thể như sau:
    - DEST ADDRESS (1 Byte): Địa chỉ đích.
    - SOURCE ADDRESS (1 Byte): Địa chỉ nguồn.
    - MAC FUNCTION (1 Byte): Hàm MAC.
-   - BYTE COUNT (1 Byte): Số lượng byte.
+   - BYTE COUNT (2 Byte): Số lượng byte.
    - LLC FIELD: Khu vực LLC.
    - PREAMBLE: Tiền mã.
    - OPENING FLAG: Biểu tượng mở.
-   - BROADCAST ADDRESS: Địa chỉ phát tán.
+   - BROADCAST ADDRESS: Địa chỉ gửi đồng loạt.
    - MAC/LLC FIELD: Khu vực MAC/LLC.
    - CRC: Kiểm tra lỗi.
    - CLOSING FLAG: Biểu tượng đóng.
@@ -5440,7 +5176,7 @@ Các ô trên Hình 4.19 có ý nghĩa cụ thể như sau:
    - Dest Address (1 Byte)
    - Source Address (1 Byte)
    - Mac Function (1 Byte)
-   - Byte Count (1 Byte)
+   - Byte Count (2 Byte)
    - LLC Field
    - Preamble
    - Opening Flag
@@ -5456,7 +5192,7 @@ Các ô trên Hình 4.19 có ý nghĩa cụ thể như sau:
 - **Source Address (1 Byte):** Địa chỉ nguồn (trạm Modbus Plus)
 - **MAC Function (1 Byte):** Mã hàm điều khiển truy nhập môi trường
 - **Byte Count (2 Byte):** Số lượng byte trong phần LLC được truyền
-- **Preamble (1 Byte):** Dây bit báo hiệu đầu khung
+- **Preamble (1 Byte):** Dãy bit báo hiệu đầu khung
 - **Opening Flag(1 Byte):** Cờ mở đầu khung
 - **Broadcast Address (1 Byte):** Địa chỉ gửi đồng loạt
 - **CRC (2 Byte):** Mã CRC kiểm lỗi
@@ -5510,15 +5246,15 @@ Giao thức cơ sở cho cả hai kiểu trao đổi dữ liệu nói trên đư
 
 **4.5.2 Cấu trúc mạng và kỹ thuật truyền dẫn**
 
-Một hệ thống INTERBUS có cấu trúc mạch vòng, trong đó mỗi thành viên đều đóng vai trò tích cực trên một đường truyền kép kín. Thực chất, phương pháp truy nhập bus được sử dụng là kết hợp giữa Master/Slave và TDMA, sẽ được giới thiệu chi tiết trong một chương mục sau. Một trạm chủ duy nhất đóng vai trò kiểm soát toàn bộ hoạt động giao tiếp của cả hệ thống, còn các trạm khác được phân chia một khoảng thời gian thích hợp để trao đổi dữ liệu với trạm chủ và các trạm khác.
+Một hệ thống INTERBUS có cấu trúc mạch vòng, trong đó mỗi thành viên đều đóng vai trò tích cực trên một đường truyền khép kín. Thực chất, phương pháp truy nhập bus được sử dụng là kết hợp giữa Master/Slave và TDMA, sẽ được giới thiệu chi tiết trong một chương mục sau. Một trạm chủ duy nhất đóng vai trò kiểm soát toàn bộ hoạt động giao tiếp của cả hệ thống, còn các trạm khác được phân chia một khoảng thời gian thích hợp để trao đổi dữ liệu với trạm chủ và các trạm khác.
 
 INTERBUS cho phép sử dụng cấu trúc mạch vòng phân cấp. Mạch vòng chứa trạm chủ được gọi là mạch vòng chính. Từ mạch vòng chính có thể mở rộng thêm các hệ thống mạch vòng phụ qua các bộ nối đặc biệt (bus terminal module). Trong thực tế phổ biến là cấu trúc hai cấp mạch vòng, như được minh họa trên **Hình 4.21**. Một mạch vòng phụ có thể mang tính
 
 <!-- TIER3B2_FIG_START: 209 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.20: Kiến trúc giao thức INTERBUS, Trang 209.
-2. Thành phần & Cấu trúc trường/khối: User -> API -> PDC -> ALI -> PMS -> LLI -> PDL -> BLL -> PHY.
-   - DTI: Data interface
+1. Định danh & Vị trí: Hình 4.20: Kiến trúc giao thức INTERBUS, Trang PDF 209 (trang sách 194).
+2. Thành phần & Cấu trúc trường/khối: Chương trình ứng dụng trao đổi hai chiều qua DTI, SGI, MXI ở vùng User và API. Dưới API có hai nhánh song song: nhánh trái PDC (đường đi và về), nhánh phải ALI, PMS, LLI, PDL theo thứ tự từ trên xuống. BLL ở lớp 2 là khối chung dưới hai nhánh; PHY ở lớp 1 nằm dưới BLL.
+   - DTI: Data Interface
    - SGI: Signal Interface
    - MXI: Mailbox Interface
    - API: Application Programming Interface
@@ -5529,7 +5265,9 @@ INTERBUS cho phép sử dụng cấu trúc mạch vòng phân cấp. Mạch vòn
    - PDL: Peripherals Data Link
    - BLL: Basic Link Layer
    - PHY: Physical Layer
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Hình minh họa kiến trúc giao thức INTERBUS với các thành phần từ User đến PHY. Nó cho thấy luồng dữ liệu từ User đi qua API, PDC, ALI, PMS, LLI, PDL, BLL, và cuối cùng là PHY.
+
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Hình thể hiện hai nhánh trao đổi song song từ API đến BLL, gồm nhánh PDC và nhánh qua ALI/PMS/LLI/PDL. PDC không nối tuần tự qua ALI.
+
 4. Thông số & Chú thích nguyên văn: User, API, PDC, ALI, PMS, LLI, PDL, BLL, PHY, DTI, SGI, MXI, API, PDC, ALI, PMS, LLI, PDL, BLL, PHY, 7, 2, 1.
 <!-- TIER3B2_FIG_END: 209 -->
 
@@ -5543,17 +5281,18 @@ Cách ghép nối điểm-điểm cũng như cấu trúc mạch vòng ở INTERB
 
 <!-- TIER3B2_FIG_START: 210 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.21: Cấu trúc mạng INTERBUS tiêu biểu, Trang 195.
+1. Định danh & Vị trí: Hình 4.21: Cấu trúc mạng INTERBUS tiêu biểu, Trang PDF 210 (trang sách 195).
 2. Thành phần & Cấu trúc trường/khối: 
    - Bus master
-   - bus ngoại vi (bus cục bộ): max. 10m
+   - bus ngoại vi (bus cục bộ): max. 10m; khoảng cách giữa các thiết bị: max. 1.5m
    - Bộ nối bus
    - bus xa: max. 400m
    - bus lắp đặt: max. 50m
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
-   - Cấu trúc mạng INTERBUS tiêu biểu cho phép sử dụng nhiều loại đường truyền khác nhau như cáp đôi dây xoắn, cáp quang, hồng ngoại, v.v... Tuy nhiên, đối với cáp đôi dây xoắn kết hợp với chuẩn truyền dẫn RS-485 vẫn là kỹ thuật được sử dụng rộng rãi nhất. Trên mỗi cáp truyền giữa hai thiết bị sẽ có tổng cộng năm dây dẫn, kể cả một dây trung hòa điện áp đất. Các độ dài tối đa đưa trên hình vẽ tiêu đề.
+   - Cấu trúc mạng INTERBUS tiêu biểu cho phép sử dụng nhiều loại đường truyền khác nhau như cáp đôi dây xoắn, cáp quang, hồng ngoại, v.v... Tuy nhiên, đối với cáp đôi dây xoắn kết hợp với chuẩn truyền dẫn RS-485 vẫn là kỹ thuật được sử dụng rộng rãi nhất. Trên mỗi cáp truyền giữa hai thiết bị sẽ có tổng cộng năm dây dẫn, kể cả một dây trung hòa điện áp đất.
 4. Thông số & Chú thích nguyên văn: 
    - max. 10m
+   - max. 1.5m
    - max. 400m
    - max. 50m
 <!-- TIER3B2_FIG_END: 210 -->
@@ -5579,8 +5318,9 @@ Khi khung tổng hợp đi hết một vòng và quay trở lại, trạm chủ 
 
 <!-- TIER3B2_FIG_START: 212 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.22: Nguyên tắc làm việc của INTERBUS, Trang 197.
-2. Thành phần & Cấu trúc trường/khối: Master - Thanh ghi, Bộ nhớ quá trình, Thanh ghi; Slave 1, Slave 2, Slave 3, Slave 4 - Mỗi thiết bị đều có một thanh ghi và một khoang riêng để trao đổi dữ liệu.
+1. Định danh & Vị trí: Hình 4.22: Nguyên tắc làm việc của INTERBUS, Trang PDF 212 (trang sách 197).
+2. Thành phần & Cấu trúc trường/khối: Master có hai thanh ghi và bộ nhớ ảnh quá trình; bốn trạm Slave 1–4. Đường vòng có hướng Master → Slave 1 → Slave 2 → Slave 3 → Slave 4 → Master (hàng trên sang phải, xuống, hàng dưới sang trái).
+
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Trạm chủ sẽ đọc dữ liệu đầu vào từ bộ nhớ đệm và gửi chúng trong một khung tổng hợp đến tất cả các trạm. Sau đó, mỗi trạm sẽ lần lượt thực hiện chức năng trao đổi dữ liệu với thời gian tương ứng với chiều dài của khung tổng hợp. Cuối cùng, trạm chủ nhận được ảnh của toàn bộ dữ liệu đầu vào và gửi một bức điện ngắn để báo hiệu kết thúc chu kỳ bus.
 4. Thông số & Chú thích nguyên văn: Master, Thanh ghi, Bộ nhớ quá trình, Thanh ghi, Slave 1, Slave 2, Slave 3, Slave 4, Khoảng thời gian cho phép trạm đọc dữ liệu đầu vào hoặc ghi dữ liệu đầu ra trong khoang riêng, Thời gian tổng cộng mà tất cả các trạm cần tương đương với chiều dài của khung tổng hợp.
 <!-- TIER3B2_FIG_END: 212 -->
@@ -5595,7 +5335,7 @@ Có thể nói, tính năng thời gian thực của một hệ thống INTERBUS
 
 <!-- TIER3B2_FIG_START: 213 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.23: Giao thức truyền INTERBUS, Chương 4, Trang 213 (trang sách 198).
+1. Định danh & Vị trí: Hình 4.23: Giao thức truyền INTERBUS, Chương 4, Trang PDF 213 (trang sách 198).
 2. Thành phần & Cấu trúc trường/khối:
    - Khung tổng hợp cơ sở ở hàng dưới cùng (`Chu kỳ 1`), lần lượt từ trái sang phải:
      - `Loop-back` (đầu khung)
@@ -5621,7 +5361,7 @@ Có thể nói, tính năng thời gian thực của một hệ thống INTERBUS
 
 Phần trên đã trình bày, INTERBUS thực hiện truyền khung tổng hợp sử dụng thanh ghi dịch chuyển. Dữ liệu đầu ra quá trình cho các thiết bị ngoại vi được trạm chủ đưa vào bộ nhớ đệm đầu ra tương ứng với thứ tự vật lý của các trạm trên mạch vòng.
 
-Như minh họa trên Hình 4.24, một khung truyền tuần hoàn bắt đầu với một dây 16 bit, gọi là từ loopback. Từ loopback sẽ phải đi qua tất cả các trạm và là thông tin được đọc trở lại trạm chủ sau cùng. Như vậy, sự vẹn toàn của từ loopback cũng cơ bản nói lên độ tin cậy của đường truyền và tính sẵn sàng của các trạm.
+Như minh họa trên Hình 4.24, một khung truyền tuần hoàn bắt đầu với một dãy 16 bit, gọi là từ loopback. Từ loopback sẽ phải đi qua tất cả các trạm và là thông tin được đọc trở lại trạm chủ sau cùng. Như vậy, sự vẹn toàn của từ loopback cũng cơ bản nói lên độ tin cậy của đường truyền và tính sẵn sàng của các trạm.
 
 | Loopback | Dữ liệu sử dụng | CRC | CNTR |
 | --- | --- | --- | --- |
@@ -5637,7 +5377,7 @@ Trong việc truyền dẫn ở lớp 1, INTERBUS sử dụng chế độ không
 
 <!-- TIER3B2_FIG_START: 214 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.24: Cấu trúc khung giao thức INTERBUS (lớp 2), Trang 214.
+1. Định danh & Vị trí: Hình 4.24: Cấu trúc khung giao thức INTERBUS (lớp 2), Trang PDF 214 (trang sách 199).
 2. Thành phần & Cấu trúc trường/khối: Loopback | Dữ liệu sử dụng | CRC | CNTR
    - Loopback: 2 Byte
    - Dữ liệu sử dụng: 0-512 Byte
@@ -5651,7 +5391,7 @@ Trong việc truyền dẫn ở lớp 1, INTERBUS sử dụng chế độ không
 
 ## Hình 4.25: Cấu trúc bức điện INTERBUS (lớp 1)
 
-Trong thời gian không thực hiện truyền dữ liệu sử dụng, trạm chủ lắp khoảng trống bằng các thông báo trạng thái. Mỗi thông báo trạng thái này dài 5 bit, không mang dữ liệu lớp 2 mà chỉ có vai trò đảm bảo hoạt động tích cực của đường truyền. Nếu thời gian rối của đường truyền lớn hơn 20ms, tất cả các trạm sẽ coi như hệ thống bị lỗi. Trong trường hợp đó, các thiết bị sẽ tự chuyển về một trạng thái an toàn qui định sẵn.
+Trong thời gian không thực hiện truyền dữ liệu sử dụng, trạm chủ lấp khoảng trống bằng các thông báo trạng thái. Mỗi thông báo trạng thái này dài 5 bit, không mang dữ liệu lớp 2 mà chỉ có vai trò đảm bảo hoạt động tích cực của đường truyền. Nếu thời gian rỗi của đường truyền lớn hơn 20ms, tất cả các trạm sẽ coi như hệ thống bị lỗi. Trong trường hợp đó, các thiết bị sẽ tự chuyển về một trạng thái an toàn qui định sẵn.
 
 ### 4.5.5 Dịch vụ giao tiếp
 
@@ -5663,27 +5403,12 @@ Các đặc tính giao thức cũng như cấu trúc mạng INTERBUS cho phép k
 
 <!-- TIER3B2_FIG_START: 215 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.25: Cấu trúc bức điện INTERBUS (lớp 1), Trang 200.
-2. Thành phần & Cấu trúc trường/khối: 
-   - Thông báo trạng thái: 11010110101110 Loop...
-   - Bức điện dữ liệu 1: 01110 back
-   - Bức điện dữ liệu 2: 01110 Byte dữ liệu 0
-   - Stop bit
-   - Kiểu bức điện
-   - Thứ tự chu trình
-   - Kiểu chu trình
-   - Start bit
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
-   Hình ảnh mô tả cấu trúc của một gói tin dữ liệu trong hệ thống bus INTERBUS lớp 1. Nó bao gồm thông báo trạng thái, hai bức điện dữ liệu, và các bit bắt đầu và kết thúc gói tin.
-4. Thông số & Chú thích nguyên văn: 
-   - 11010110101110 Loop...
-   - 01110 back
-   - 01110 Byte dữ liệu 0
-   - Stop bit
-   - Kiểu bức điện
-   - Thứ tự chu trình
-   - Kiểu chu trình
-   - Start bit
+1. Định danh & Vị trí: Hình 4.25: Cấu trúc bức điện INTERBUS (lớp 1), Trang PDF 215 (trang sách 200).
+2. Thành phần & Cấu trúc trường/khối: Gồm các thông báo trạng thái nối tiếp với các bức điện dữ liệu:
+   - Thông báo trạng thái (mỗi thông báo dài 5 bit: `1 1 0 1 0`, lặp lại liên tiếp khi đường truyền không gửi dữ liệu sử dụng): từ trái sang phải gồm `Start bit` (`1`), `Kiểu chu trình` (`1`), `Thứ tự chu trình` (`0`), `Kiểu bức điện` (`1`), `Stop bit` (`0`).
+   - Ba bức điện dữ liệu kế tiếp (mỗi bức điện dài 13 bit = 4 bit đầu + 8 bit dữ liệu + 1 bit cuối): đầu khung gồm `Start bit` (`1`), `Kiểu chu trình` (`1`), `Thứ tự chu trình` (`1`), `Kiểu bức điện` (`0`), tiếp theo là 8 bit dữ liệu (`Loop...`, `...back`, `Byte dữ liệu`), kết thúc bằng `Stop bit` (`0`).
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Ở lớp 1, INTERBUS truyền không đồng bộ theo từng ký tự 8 bit của lớp 2 được bổ sung 5 bit điều khiển/đồng bộ thành bức điện 13 bit; khi rỗi, trạm chủ lấp khoảng trống bằng các thông báo trạng thái 5 bit để duy trì đường truyền tích cực (nếu thời gian rỗi > 20ms, các trạm coi là lỗi hệ thống và chuyển về trạng thái an toàn).
+4. Thông số & Chú thích nguyên văn: "Thông báo trạng thái" (`1 1 0 1 0`), "Bức điện dữ liệu" (`1 1 1 0`, `Loop...`, `...back`, `Byte dữ liệu`, `0`), "Start bit", "Kiểu chu trình", "Thứ tự chu trình", "Kiểu bức điện", "Stop bit"; "Hình 4.25: Cấu trúc bức điện INTERBUS (lớp 1)".
 <!-- TIER3B2_FIG_END: 215 -->
 
 <!-- PAGE: 216 -->
@@ -5757,25 +5482,10 @@ Trong phạm vi lớp vật lý, AS-i đưa ra một phương pháp mã hóa bit
 <!-- TIER3B2_FIG_START: 219 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
 
-1. Định danh & Vị trí: Hình 4.26: Ghép nối cảm biến và cơ cấu chấp hành số với AS-i, Trang 219 (trang sách 204).
+1. Định danh & Vị trí: Hình 4.26: Ghép nối cảm biến và cơ cấu chấp hành số với AS-i, Trang PDF 219 (trang sách 204).
 
-2. Thành phần & Cấu trúc trường/khối:
+2. Thành phần & Cấu trúc trường/khối: Ba sơ đồ ghép nối: a) bốn thiết bị nối bằng bốn dây riêng; b) hai module I/O phân tán, mỗi module nối ba thiết bị; c) bus AS-i có bốn nhánh tới bốn thiết bị. Các khối PS/CPU nằm ở phía bộ điều khiển.
 
-- a) Nối điểm-điểm cổ điển:
-    - PLC
-      - PS CPU
-    - Các cảm biến/cơ cấu chấp hành
-
-- b) Bus trường với vào/ra phân tán:
-    - PLC với giao diện bus trường
-      - PS CPU
-    - Vào/ra phân tán
-    - Các cảm biến/cơ cấu chấp hành
-
-- c) AS-Interface:
-    - PLC với giao diện AS-I
-      - PS CPU
-    - Các cảm biến/cơ cấu chấp hành
 
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
 
@@ -5796,35 +5506,13 @@ Cấu trúc của một mạng AS-i có thể lựa chọn tùy ý theo yêu c�
 
 Trong một mạng AS-i có một trạm chủ duy nhất đóng vai trò kiểm soát toàn bộ hoạt động giao tiếp trong mạng, như được minh họa trên Hình 4.27. Trạm chủ này có thể là một máy tính điều khiển như PLC, PC hay CNC, hoặc có thể là một bộ nối bus trường (fieldbus coupler). Trong trường hợp trạm chủ là một bộ nối bus trường, nó có nhiệm vụ chuyển đổi giao thức giữa một đoạn bus trường (ví dụ PROFIBUS-DP) với mạng AS-i. Các trạm tớ còn lại có thể là một module tích cực ghép nối với tối đa 4 bộ cảm biến hoặc cơ cấu chấp hành thông thường, hoặc chính là một cảm biến/cơ cấu chấp hành có tích hợp giao diện AS-i (trạm tớ) được nối trực tiếp hay qua một bộ chia với đường truyền.
 
-  - Nguồn DC
-  - AS-i Master (PC, PLC, CNC, ...)
-  - AS-i Slave
-    - Bộ nối tích cực
-  - Bộ chia
-  - S/A (S/A, S/A, S/A, S/A)
-  - S/A (S/A, S/A, S/A, S/A)
-
-- Kết nối/ý nghĩa:
-  - Nguồn DC kết nối với AS-i Master.
-  - AS-i Master kết nối với AS-i Slave qua bộ nối tích cực.
-  - AS-i Master kết nối với Bộ chia.
-  - Các AS-i Slave kết nối với Bộ chia.
-  - Các AS-i Slave kết nối với các S/A.
-
-**Hình 4.27:** Nguyên tắc ghép nối thiết bị trong một hệ AS-i
-
 <!-- TIER3B2_FIG_START: 220 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
 
-1. Định danh & Vị trí: Hình 4.27: Nguyên tắc ghép nối thiết bị trong một hệ AS-i, Trang 220 (trang sách 205).
+1. Định danh & Vị trí: Hình 4.27: Nguyên tắc ghép nối thiết bị trong một hệ AS-i, Trang PDF 220 (trang sách 205).
 
-2. Thành phần & Cấu trúc trường/khối:
+2. Thành phần & Cấu trúc trường/khối: Đường AS-i hai dây, Nguồn DC và AS-i Master nối phía trên. Bộ nối tích cực nối bốn S/A thông thường; bộ chia nối bốn S/A tích hợp; hai S/A phía phải nối trực tiếp. Hình phân biệt S/A thông thường và AS-i Slave.
 
-- Nguồn DC
-- AS-i Master (PC, PLC, CNC,...)
-- Bộ chia
-- AS-i Slave (Bộ nối tích cực)
-- S/A (Sensoren/Actuators)
 
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
 
@@ -5840,57 +5528,34 @@ Trong một mạng AS-i có một trạm chủ duy nhất đóng vai trò kiểm
 
 <!-- PAGE: 221 -->
 
-Chiều dài tống cộng của cáp truyền cho phép tối đa là 100 mét. Với các khoảng cách lớn hơn, cần sử dụng các bộ lặp (repeater) hoặc bộ mở rộng (extender). Số trạm tớ tối đa trong một mạng là 31, tương ứng với tối đa 124 thiết bị (mỗi trạm tớ ghép nối được tối đa 4 thiết bị). Có nghĩa là, thực hiện truyền hai chiều sẽ cho phép một trạm chủ quản lý tối đa 124 kênh vào số và 124 kênh ra số. Tốc độ truyền được qui định là 167 kbit/s, tương đương với thời gian bit là 6 μs.
+Chiều dài tổng cộng của cáp truyền cho phép tối đa là 100 mét. Với các khoảng cách lớn hơn, cần sử dụng các bộ lặp (repeater) hoặc bộ mở rộng (extender). Số trạm tớ tối đa trong một mạng là 31, tương ứng với tối đa 124 thiết bị (mỗi trạm tớ ghép nối được tối đa 4 thiết bị). Có nghĩa là, thực hiện truyền hai chiều sẽ cho phép một trạm chủ quản lý tối đa 124 kênh vào số và 124 kênh ra số. Tốc độ truyền được qui định là 167 kbit/s, tương đương với thời gian bit là 6 μs.
 
-Trên Hình 4.28 là sơ đồ một cấu hình mạng AS-i tiêu biểu, sử dụng các sản phẩm của hãng Siemens. Một bộ điều khiển khá trình S7-300 với module CP 342-2 đóng vai trò là trạm chủ. Mỗi module tích cực chứa các vi mạch Slave-ASIC có thể ghép nối với 4 cảm biến/cơ cấu chấp hành thông thường. Ngược lại, một module thụ động chỉ có vai trò là một bộ chia kênh cho các thiết bị có tích hợp vi mạch giao diện mạng.
+Trên Hình 4.28 là sơ đồ một cấu hình mạng AS-i tiêu biểu, sử dụng các sản phẩm của hãng Siemens. Một bộ điều khiển khả trình S7-300 với module CP 342-2 đóng vai trò là trạm chủ. Mỗi module tích cực chứa các vi mạch Slave-ASIC có thể ghép nối với 4 cảm biến/cơ cấu chấp hành thông thường. Ngược lại, một module thụ động chỉ có vai trò là một bộ chia kênh cho các thiết bị có tích hợp vi mạch giao diện mạng.
 
-  - S7-300
-  - Module thu động (không có Slave-ASIC)
-  - Nguồn AS-i
-  - Trạm tớ AS-i
-  - Module tích cực (với Slave-ASIC)
-  - Chấp hành/cảm biến không có Slave-ASIC
-  - Đường trực
-  - Đường nhánh
-  - Chấp hành hoặc cảm biến ghép trực tiếp
-
-Hình 4.28: Ví dụ cấu hình mạng AS-i
-
-Về cáp truyền, AS-i qui định hai loại là cáp dẫn điện thông thường (cáp tròn) và cáp AS-i đặc biệt (cáp dẹt). Trong khi cáp tròn thông thường dễ kiểm và giá thành thấp, thì loại cáp dẹt có ưu điểm là dễ lắp đặt. Đường
+Về cáp truyền, AS-i qui định hai loại là cáp dẫn điện thông thường (cáp tròn) và cáp AS-i đặc biệt (cáp dẹt). Trong khi cáp tròn thông thường dễ kiếm và giá thành thấp, thì loại cáp dẹt có ưu điểm là dễ lắp đặt. Đường
 
 <!-- TIER3B2_FIG_START: 221 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
 
-1. Định danh & Vị trí: Hình 4.28: Ví dụ cấu hình mạng AS-i, Trang 221 (trang sách 206).
+1. Định danh & Vị trí: Hình 4.28: Ví dụ cấu hình mạng AS-i, Trang PDF 221 (trang sách 206).
 
-2. Thành phần & Cấu trúc trường/khối:
-
-- Nguồn AS-i
-- Module thụ động (không có Slave-ASIC)
-- Chấp hành cảm biến với Slave-ASIC
-- Trạm tơ AS-i
-- Đường trục
-- Module tích cực (với Slave-ASIC)
-- Chấp hành cảm biến không có Slave-ASIC
-- Module tích cực hoặc thu đông
-- Chấp hành hoặc cảm biến ghép trực tiếp
+2. Thành phần & Cấu trúc trường/khối: S7-300 với AS-i Master CP 342-2; nguồn AS-i, đường trục và các nhánh tới các nhóm cảm biến/chấp hành. Có `Module tích cực (với Slave-ASIC)`, `Module thụ động (không có Slave-ASIC)`, `Module tích cực hoặc thụ động` và `Chấp hành hoặc cảm biến ghép trực tiếp`; phân biệt `Chấp hành/cảm biến với Slave-ASIC` và `Chấp hành/cảm biến không có Slave-ASIC`.
 
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
-
-- Hệ thống mạng AS-i sử dụng các module và thiết bị để truyền thông giữa các thiết bị.
-- Các module được kết nối qua đường trục và đường nhánh.
-- Module thụ động nhận dữ liệu từ nguồn AS-i và chuyển đến các module khác.
-- Các module tích cực xử lý và truyền dữ liệu cho các thiết bị khác.
+- S7-300 gắn module `AS-i Master CP 342-2` giao tiếp qua đường trục và đường nhánh với các `Trạm tớ AS-i`.
+- `Module tích cực (với Slave-ASIC)` ghép nối tối đa 4 cảm biến/cơ cấu chấp hành thông thường (`không có Slave-ASIC`), còn `Module thụ động` đóng vai trò bộ chia kênh cho các thiết bị đã tích hợp `Slave-ASIC` (hoặc thiết bị tích hợp có thể ghép trực tiếp).
 
 4. Thông số & Chú thích nguyên văn:
-
 - S7-300
-- CP 342-2
-- AS-I Master
-- Module thụ động
-- Module tích cực
-- Chấp hành cảm biến
-- Trạm tơ AS-i
+- AS-i Master CP 342-2
+- Nguồn AS-i
+- Module thụ động (không có Slave-ASIC)
+- Module tích cực (với Slave-ASIC)
+- Module tích cực hoặc thụ động
+- Chấp hành/cảm biến với Slave-ASIC
+- Chấp hành/cảm biến không có Slave-ASIC
+- Chấp hành hoặc cảm biến ghép trực tiếp
+- Trạm tớ AS-i
 - Đường trục
 - Đường nhánh
 <!-- TIER3B2_FIG_END: 221 -->
@@ -5913,23 +5578,7 @@ Các bức điện của AS-i được xây dựng trên nguyên tắc đơn gi�
 
 <!-- PAGE: 223 -->
 
-## Hình 4.29: Cấu trúc bức điện AS-i
-
-Giữa lời gọi của trạm chủ và trả lời của trạm tớ cần một khoảng thời gian nghi dài từ 3-8 thời gian bit. Bit điều khiển trong phần đầu lời gọi của trạm chủ ký hiệu loại thông báo dữ liệu, tham số, địa chỉ hoặc lệnh gọi. AS-i phân biệt 9 loại lệnh gọi, như được minh họa trên Hình 4.30.
-
-| Trao đổi dữ liệu | Đặt tham số | Đặt địa chỉ | Reset trạm tớ | Xóa địa chỉ mặc định | Đọc cấu hình vào/ra | Đọc mã căn cước | Đọc trạng thái | Đọc và xóa trạng thái |
-|------------------|-------------|-------------|----------------|-----------------------|----------------------|------------------|------------------|----------------------|
-| 0                | 0           | A4          | A3             | A2                    | A1                   | A0               | 0                | P                   |
-| 0                | 0           | A4          | A3             | A2                    | A1                   | A0               | 0                | P                   |
-| 0                | 0           | 0           | 0              | 0                     | 0                    | 0                | A4               | A3                  |
-| 0                | 1           | A4          | A3             | A2                    | A1                   | A0               | 1                | 1                   |
-| 0                | 1           | A4          | A3             | A2                    | A1                   | A0               | 0                | 0                   |
-| 0                | 1           | A4          | A3             | A2                    | A1                   | A0               | 0                | 0                   |
-| 0                | 1           | A4          | A3             | A2                    | A1                   | A0               | 1                | 0                   |
-| 0                | 1           | A4          | A3             | A2                    | A1                   | A0               | 1                | 1                   |
-| 0                | 1           | A4          | A3             | A2                    | A1                   | A0               | 1                | 1                   |
-
-## Hình 4.30: Cấu trúc các lệnh gọi từ trạm chủ AS-i
+Giữa lời gọi của trạm chủ và trả lời của trạm tớ cần một khoảng thời gian nghỉ dài từ 3-8 thời gian bit. Bit điều khiển trong phần đầu lời gọi của trạm chủ ký hiệu loại thông báo dữ liệu, tham số, địa chỉ hoặc lệnh gọi. AS-i phân biệt 9 loại lệnh gọi, như được minh họa trên Hình 4.30.
 
 ### 4.6.5 Mã hóa bit
 
@@ -5937,44 +5586,34 @@ Như trong phần 2.7 đã đề cập, trong việc lựa chọn một phương
 
 <!-- TIER3B2_FIG_START: 223 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.29: Cấu trúc bức điện AS-i, Trang 208.
-2. Thành phần & Cấu trúc trường/khối: Lời gọi (trạm chủ), Nghe, Trả lời (trạm tớ). Bit đầu, bit điều khiển, địa chỉ trạm tớ, thông tin cho trạm tớ, bit cuối, bit đầu, thông tin trả lời, bit cuối.
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Giữa lời gọi của trạm chủ và trả lời của trạm tớ cần một khoảng thời gian nghi dài từ 3-8 thời gian bit. Bit điều khiển trong phần đầu lời gọi của trạm chủ ký hiệu loại thông báo dữ liệu, tham số, địa chỉ hoặc lệnh gọi. AS-i phân biệt 9 loại lệnh gọi, như được minh họa trên Hình 4.30.
-4. Thông số & Chú thích nguyên văn: ... 0 CB A4 A3 A2 A1 A0 I4 I3 I2 I1 I0 P 1 ... bit đầu bit điều khiển địa chỉ trạm tớ thông tin cho trạm tớ bit cuối bit đầu thông tin trả lời bit cuối
+1. Định danh & Vị trí: Hình 4.29: Cấu trúc bức điện AS-i, Chương 4, Trang PDF 223 (trang sách 208).
+2. Thành phần & Cấu trúc trường/khối: Gồm 3 phần nối tiếp nhau từ trái sang phải:
+   - `Lời gọi (trạm chủ)` — tổng 14 bit: `0` (bit đầu) | `CB` (bit điều khiển) | `A4 A3 A2 A1 A0` (5 bit địa chỉ trạm tớ) | `I4 I3 I2 I1 I0` (5 bit thông tin cho trạm tớ) | `P` (bit chẵn lẻ) | `1` (bit cuối).
+   - `Nghe`: khoảng thời gian nghỉ dài từ 3–8 thời gian bit giữa lời gọi và trả lời.
+   - `Trả lời (trạm tớ)` — tổng 7 bit: `0` (bit đầu) | `S3 S2 S1 S0` (4 bit thông tin trả lời) | `P` (bit chẵn lẻ) | `1` (bit cuối).
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Quy định khuôn dạng bức điện tối giản cố định của AS-i (lệnh gọi trạm chủ 14 bit, trả lời trạm tớ 7 bit) có bit đầu `0`, bit cuối `1` và 1 bit kiểm tra chẵn lẻ `P`.
+4. Thông số & Chú thích nguyên văn: "Lời gọi (trạm chủ): 0 CB A4 A3 A2 A1 A0 I4 I3 I2 I1 I0 P 1", "Nghe", "Trả lời (trạm tớ): 0 S3 S2 S1 S0 P 1", "bit đầu", "bit điều khiển", "địa chỉ trạm tớ", "thông tin cho trạm tớ", "bit chẵn lẻ", "bit cuối", "thông tin trả lời"; "Hình 4.29: Cấu trúc bức điện AS-i".
 <!-- TIER3B2_FIG_END: 223 -->
 
 <!-- TIER3B2_FIG_START: 223 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
+1. Định danh & Vị trí: Hình 4.30: Cấu trúc các lệnh gọi từ trạm chủ AS-i, Chương 4, Trang PDF 223 (trang sách 208).
+2. Thành phần & Cấu trúc trường/khối: Bảng 9 loại lệnh gọi từ trạm chủ AS-i, mỗi lệnh dài đúng 14 bit (theo thứ tự `bit đầu | CB | A4 A3 A2 A1 A0 | I4 I3 I2 I1 I0 | P | bit cuối`):
 
-1. Định danh & Vị trí: Hình 4.30: Cấu trúc các lệnh gọi từ trạm chủ AS-i, Trang 223 (trang sách 208).
+| Loại lệnh gọi | Khung 14 bit (`0 CB A4..A0 I4..I0 P 1`) |
+| --- | --- |
+| Trao đổi dữ liệu | `0 0 A4 A3 A2 A1 A0 0 D3 D2 D1 D0 P 1` |
+| Đặt tham số | `0 0 A4 A3 A2 A1 A0 0 P3 P2 P1 P0 P 1` |
+| Đặt địa chỉ | `0 0 0 0 0 0 0 A4 A3 A2 A1 A0 P 1` |
+| Reset trạm tớ | `0 1 A4 A3 A2 A1 A0 1 1 1 0 0 P 1` |
+| Xóa địa chỉ mặc định | `0 1 A4 A3 A2 A1 A0 0 0 0 0 0 P 1` |
+| Đọc cấu hình vào/ra | `0 1 A4 A3 A2 A1 A0 1 0 0 0 0 P 1` |
+| Đọc mã căn cước | `0 1 A4 A3 A2 A1 A0 1 0 0 0 1 P 1` |
+| Đọc trạng thái | `0 1 A4 A3 A2 A1 A0 1 1 1 1 0 P 1` |
+| Đọc và xóa trạng thái | `0 1 A4 A3 A2 A1 A0 1 1 1 1 1 P 1` |
 
-2. Thành phần & Cấu trúc trường/khối:
-
-| Số | Mục đích | Giá trị |
-|----|----------|---------|
-| 0  | Trao đổi dữ liệu | 0 0 A4 A3 A2 A1 A0 0 D3 D2 D1 D0 P 1 |
-|    | Đặt tham số   | 0 0 A4 A3 A2 A1 A0 0 P3 P2 P1 P0 P 1 |
-|    | Đặt địa chỉ   | 0 0 0 0 0 0 0 A4 A3 A2 A1 A0 P 1     |
-|    | Reset trạm tớ | 0 1 A4 A3 A2 A1 A0 1 1 1 0 0 0 P 1   |
-|    | Xóa địa chỉ mặc định | 0 1 A4 A3 A2 A1 A0 0 0 0 0 0 P 1      |
-|    | Đọc cấu hình vào/ra | 0 1 A4 A3 A2 A1 A0 1 0 0 0 0 P 1       |
-|    | Đọc mã căn cước | 0 1 A4 A3 A2 A1 A0 1 0 0 0 1 P 1       |
-|    | Đọc trạng thái | 0 1 A4 A3 A2 A1 A0 1 1 1 0 P 1         |
-|    | Đọc và xóa trạng thái | 0 1 A4 A3 A2 A1 A0 1 1 1 1 P 1          |
-
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
-- Hình minh họa cấu trúc của các lệnh gọi từ trạm chủ AS-i.
-
-4. Thông số & Chú thích nguyên văn:
-- "Trao đổi dữ liệu"
-- "Đặt tham số"
-- "Đặt địa chỉ"
-- "Reset trạm tớ"
-- "Xóa địa chỉ mặc định"
-- "Đọc cấu hình vào/ra"
-- "Đọc mã căn cước"
-- "Đọc trạng thái"
-- "Đọc và xóa trạng thái"
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Bit điều khiển `CB` (`0` hoặc `1`) kết hợp với 5 bit thông tin `I4..I0` phân biệt 9 lệnh gọi chuẩn của trạm chủ AS-i (trao đổi dữ liệu, đặt tham số, đặt/xóa địa chỉ, reset và đọc cấu hình/mã căn cước/trạng thái trạm tớ).
+4. Thông số & Chú thích nguyên văn: "Trao đổi dữ liệu", "Đặt tham số", "Đặt địa chỉ", "Reset trạm tớ", "Xóa địa chỉ mặc định", "Đọc cấu hình vào/ra", "Đọc mã căn cước", "Đọc trạng thái", "Đọc và xóa trạng thái"; "Hình 4.30: Cấu trúc các lệnh gọi từ trạm chủ AS-i".
 <!-- TIER3B2_FIG_END: 223 -->
 
 <!-- PAGE: 224 -->
@@ -5983,32 +5622,26 @@ cầu đơn giản và hiệu suất của các bức điện, nên khả năng 
 
 Từ các lý do nêu trên, một phương pháp mã hóa bit mới được đưa ra - phương pháp điều chế xung xoay chiều APM (Alternate Pulse Modulation). APM có thể xem như sự kết hợp giữa hai phương pháp AFP (Alternate Flanks Pulse) và mã Manchester (xem phần 2.7). Hình 4.31 minh họa nguyên lý làm việc của phương pháp này.
 
-Một dây bit cần gửi trước hết được biến đổi sang mã Manchester, với mục đích tạo thông tin đồng bộ nhịp và trung hòa sự xuất hiện của các bit 1 và 0. Dòng điện tương ứng từ bộ phát nhờ tác dụng của các cuộn cảm trong mạch cách ly dữ liệu sẽ tạo ra mức tín hiệu điện áp như mong muốn trên đường truyền. Mỗi sườn lên của dòng tạo một xung điện áp âm và ngược lại, mỗi sườn xuống của dòng tạo một xung điện áp dương trên đường truyền. Về phía bên nhận, các xung âm và dương của tín hiệu điện áp sẽ được phát hiện. Dựa vào khoảng cách xuất hiện các xung, bộ thu có thể phân biệt các bit 1 hoặc 0 và tái tạo dây bit nguồn.
+Một dãy bit cần gửi trước hết được biến đổi sang mã Manchester, với mục đích tạo thông tin đồng bộ nhịp và trung hòa sự xuất hiện của các bit 1 và 0. Dòng điện tương ứng từ bộ phát nhờ tác dụng của các cuộn cảm trong mạch cách ly dữ liệu sẽ tạo ra mức tín hiệu điện áp như mong muốn trên đường truyền. Mỗi sườn lên của dòng tạo một xung điện áp âm và ngược lại, mỗi sườn xuống của dòng tạo một xung điện áp dương trên đường truyền. Về phía bên nhận, các xung âm và dương của tín hiệu điện áp sẽ được phát hiện. Dựa vào khoảng cách xuất hiện các xung, bộ thu có thể phân biệt các bit 1 hoặc 0 và tái tạo dãy bit nguồn.
 
 <!-- TIER3B2_FIG_START: 224 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.31: Mã hóa đường truyền AS-i sử dụng phương pháp APM, Trang 209.
-2. Thành phần & Cấu trúc trường/khối: 
-   - Dây bit gửi đi: 0010
-   - Mã Manchester: [Sơ đồ biểu diễn mã Manchester với các xung âm và dương]
-   - Dòng phát: [Sơ đồ biểu diễn dòng phát với các xung âm và dương]
-   - Tín hiệu điện áp trên đường truyền: [Sơ đồ biểu diễn tín hiệu điện áp với các mức +2V và -2V]
-   - Xung âm được phát hiện: [Sơ đồ biểu diễn xung âm]
-   - Xung dương được phát hiện: [Sơ đồ biểu diễn xung dương]
-   - Dây bit được tái tạo: 0010
+1. Định danh & Vị trí: Hình 4.31: Mã hóa đường truyền AS-i sử dụng phương pháp APM, Trang PDF 224 (trang sách 209).
+2. Thành phần & Cấu trúc trường/khối: Các giản đồ theo chiều thời gian từ trái sang phải. Bên gửi gồm Dãy bit gửi đi 0010, Mã Manchester và Dòng phát (mốc 60 mA). Giản đồ Tín hiệu điện áp trên đường truyền có hai mốc +2V và -2V, ba xung âm xen kẽ ba xung dương. Bên nhận gồm Xung âm được phát hiện (ba xung), Xung dương được phát hiện (ba xung), Dãy bit được tái tạo 0010.
+
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
    - Một dãy bit cần gửi trước hết được biến đổi sang mã Manchester, với mục đích tạo thông tin đồng bộ nhịp và trung hòa sự xuất hiện của các bit 1 và 0.
    - Dòng điện tương ứng từ bộ phát nhờ tác dụng của các cuộn cảm trong mạch cách ly dữ liệu sẽ tạo ra mức tín hiệu điện áp như mong muốn trên đường truyền.
    - Mỗi sườn lên của dòng tạo một xung điện áp âm và ngược lại, mỗi sườn xuống của dòng tạo một xung điện áp dương trên đường truyền.
    - Về phía bên nhận, các xung âm và dương của tín hiệu điện áp sẽ được phát hiện. Dựa vào khoảng cách xuất hiện các xung, bộ thu có thể phân biệt các bit 1 hoặc 0 và tái tạo dãy bit nguồn.
 4. Thông số & Chú thích nguyên văn: 
-   - Dây bit gửi đi: 0010
+   - Dãy bit gửi đi: 0010
    - Mã Manchester: [Sơ đồ biểu diễn mã Manchester với các xung âm và dương]
-   - Dòng phát: [Sơ đồ biểu diễn dòng phát với các xung âm và dương]
+   - Dòng phát: 60 mA
    - Tín hiệu điện áp trên đường truyền: [Sơ đồ biểu diễn tín hiệu điện áp với các mức +2V và -2V]
    - Xung âm được phát hiện: [Sơ đồ biểu diễn xung âm]
    - Xung dương được phát hiện: [Sơ đồ biểu diễn xung dương]
-   - Dây bit được tái tạo: 0010
+   - Dãy bit được tái tạo: 0010
 <!-- TIER3B2_FIG_END: 224 -->
 
 <!-- PAGE: 225 -->
@@ -6065,7 +5698,7 @@ Công nghệ Foundation Fieldbus bao gồm lớp vật lý, "ngăn" truyền th�
 
 | Lớp 7 | FMS |
 | --- | --- |
-|  | FAS |
+| Lớp 7 (lớp con) | FAS |
 | Lớp 3-6 | Không thể hiện |
 | Lớp 2 | Lớp liên kết dữ liệu |
 | Lớp 1 | Lớp vật lý |
@@ -6082,8 +5715,9 @@ Chiều dài tổng cộng tối đa cho phép trong một đoạn mạng phụ 
 
 <!-- TIER3B2_FIG_START: 228 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.32: Kiến trúc giao thức Foundation Fieldbus, Trang 213.
-2. Thành phần & Cấu trúc trường/khối: Lớp vật lý, Lớp liên kết dữ liệu, FAS, Không thể hiện, Lớp 7, Lớp 3-6, Lớp 2, Lớp 1; FMS, Lớp 7, Ngăn truyền thông.
+1. Định danh & Vị trí: Hình 4.32: Kiến trúc giao thức Foundation Fieldbus, Trang PDF 228 (trang sách 213).
+2. Thành phần & Cấu trúc trường/khối: Chương trình ứng dụng ở trên. Ngăn truyền thông gồm FMS và FAS ở lớp 7; Lớp 3-6 (Không thể hiện); Lớp liên kết dữ liệu ở lớp 2; Lớp vật lý ở lớp 1. Ngoặc Ngăn truyền thông ở phía phải.
+
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Hình minh họa kiến trúc giao thức Foundation Fieldbus với các lớp OSI được phân cấp từ Lớp vật lý đến Lớp 7, bao gồm Lớp liên kết dữ liệu, FAS, và FMS. Các chương trình ứng dụng nằm ngoài phạm vi mô hình OSI và được mô tả dưới dạng các khối chức năng (Function Block, FB) và ngôn ngữ mô tả thiết bị (Device Description Language, DDL).
 4. Thông số & Chú thích nguyên văn: Lớp vật lý, Lớp liên kết dữ liệu, FAS, Không thể hiện, Lớp 7, Lớp 3-6, Lớp 2, Lớp 1, FMS, Ngăn truyền thông.
 <!-- TIER3B2_FIG_END: 228 -->
@@ -6097,7 +5731,7 @@ Chiều dài tổng cộng tối đa cho phép trong một đoạn mạng phụ 
 | A        | Đôi dây xoắn STP | #18 AWG (0,8 mm²) | 1900 m |
 | B        | Đôi dây xoắn nhiều lõi có bọc lót | #22 AWG (0,32 mm²) | 1200 m |
 | C        | Đôi dây xoắn nhiều lõi không bọc lót | #26 AWG (0,13 mm²) | 400 m |
-| D        | Cáp tròn nhiều lõi, một lớp bọc lót | #16 AWG (1,25 mm²) | 200 m |
+| D        | Cáp trơn nhiều lõi, một lớp bọc lót | #16 AWG (1,25 mm²) | 200 m |
 
 Foundation Fieldbus hỗ trợ các cấu trúc mạng khác nhau như đường trục/đường nhánh, daisy-chain và hình sao (Hình 4.33). Trong nhiều trường hợp cũng có thể sử dụng cách ghép nối điểm-điểm, tuy nhiên cách này không mang nhiều lợi ích của một hệ bus trường.
 
@@ -6105,7 +5739,7 @@ Trong cấu trúc đường trục/đường nhánh, đường nhánh (được 
 
 <!-- TIER3B2_FIG_START: 229 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.33: Các cấu trúc mạng Foundation Fieldbus, Trang 214.
+1. Định danh & Vị trí: Hình 4.33: Các cấu trúc mạng Foundation Fieldbus, Trang PDF 229 (trang sách 214).
 2. Thành phần & Cấu trúc trường/khối: 
    - Bus điều khiển/Bus hệ thống
    - Fieldbus I/O hoặc PLC
@@ -6134,31 +5768,11 @@ Số trạm cho phép trong một đoạn mạng phụ thuộc vào các yếu t
 
 Để thích hợp với các ứng dụng trong công nghiệp chế biến, đặc biệt trong môi trường dễ cháy nổ, các tín hiệu truyền được mã hóa theo phương pháp Manchester. Bit 1 ứng với sườn xuống và bit 0 ứng với sườn lên của tín hiệu ở giữa một chu kỳ bit. Bên gửi và bên nhận có thể đồng bộ nhịp cho từng bức điện dựa vào chính tín hiệu mang thông tin, vì thế chế độ truyền ở đây là đồng bộ. Một trạm phát cũng có thể lợi dụng đặc tính triệt tiêu dòng một chiều của phương pháp mã hóa bit này để cung cấp nguồn nuôi cho các thiết bị khác trên cùng đường truyền. Điện áp nguồn nuôi DC có thể từ 9-32 Volt, nhưng công suất bị hạn chế trong các ứng dụng yêu cầu an toàn cháy nổ. Với dòng đầu ra của bộ phát ±10mA, mức tín hiệu mang thông tin dao động trong phạm vi 0,75 - 1,0 V. Hình 4.34 minh họa các mức tín hiệu trong mạng Foundation Fieldbus.
 
-Thiết bị bus trường
-
-| Dòng thiết bị |
-| --- |
-| Thu |
-| Phát |
-
-Tín hiệu bus trường
-
-| Điện áp |
-| --- |
-| Nguồn 9..32 V |
-| Thời gian |
-
-- **Thu**: Dòng thiết bị ổn định ở mức 0mA.
-- **Phát**: Dòng thiết bị tăng lên từ 0mA đến 15-20mA.
-- **Nguồn**: Điện áp nguồn nuôi DC từ 9-32V.
-- **Thời gian**: Biểu diễn thời gian tín hiệu truyền qua mạng bus trường.
-
 <!-- TIER3B2_FIG_START: 230 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.34: Các tín hiệu trong mạng Foundation Fieldbus, Trang 215.
-2. Thành phần & Cấu trúc trường/khối: 
-   - Thiết bị bus trường: Dòng thiết bị, Thu, Phát, 15-20 mA.
-   - Tín hiệu bus trường: Điện áp, Nguồn 9..32 V, Thời gian, 0.75-1.0 V.
+1. Định danh & Vị trí: Hình 4.34: Các tín hiệu trong mạng Foundation Fieldbus, Trang PDF 230 (trang sách 215).
+2. Thành phần & Cấu trúc trường/khối: Hai giản đồ: Dòng thiết bị theo thời gian, có vùng Thu và Phát, mức 15-20 mA; điện áp bus với nguồn 9..32 V, biên độ 0.75-1.0 V. Sơ đồ điện bên dưới có nguồn, đường bus và hai nhánh kết thúc, mỗi nhánh gồm điện trở 100 Ω nối tiếp tụ C.
+
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
    - Hình minh họa các mức tín hiệu trong mạng Foundation Fieldbus với các tín hiệu thu và phát được biểu diễn qua dòng thiết bị và tín hiệu bus trường.
 4. Thông số & Chú thích nguyên văn: 
@@ -6183,7 +5797,7 @@ Xen giữa các hoạt động trao đổi dữ liệu mang tính chất tuần 
 
 <!-- TIER3B2_FIG_START: 232 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.35: Các cơ chế giao tiếp trong Foundation Fieldbus, Chương 4, Trang 232 (trang sách 217).
+1. Định danh & Vị trí: Hình 4.35: Các cơ chế giao tiếp trong Foundation Fieldbus, Chương 4, Trang PDF 232 (trang sách 217).
 2. Thành phần & Cấu trúc trường/khối: Gồm 2 sơ đồ xếp chồng từ trên xuống dưới, mỗi sơ đồ có khối `LAS` bên trái nối qua đường bus ngang chung tới 3 trạm thiết bị phía dưới:
    - `(a) Giao tiếp lập lịch`:
      - Trạm điều phối bên trái: `LAS` chứa danh sách lịch `Schedule` (`a`, `b`, `...`, mũi tên con trỏ chỉ vào `a`).
@@ -6207,54 +5821,29 @@ Foundation Fieldbus sử dụng phương pháp mã hóa bit Manchester lưỡng 
 
 ngăn cách đầu (Start Delimiter) và ngăn cách cuối (End Delimiter) được mã hóa theo một sơ đồ đặc biệt, như minh họa trên Hình 4.37. Lưu ý rằng các tín hiệu N+ và N- không thay đổi giữa một chu kỳ bit.
 
-  - CHƯƠNG TRÌNH ỨNG DỤNG: USER DATA
-  - FMS: FMS PCI (4 byte) | USER ENCODED DATA (0..251 byte)
-  - FAS: FAS PCI (1 byte) | FMS PDU (4..255 byte)
-  - LIÊN KẾT DL: DLL PCI (5 byte) | FAS PDU (5..256 byte) | FCS (2 byte)
-  - LỚP VẬT LÝ: PREAMBLE (1 byte, > 1 khi sử dụng bộ lặp) | START-DELIMITER (1 byte) | FAS PDU (8..273 byte) | END-DELIMITER (1 byte)
-- Kết nối/ý nghĩa: Minh họa quá trình đóng gói dữ liệu qua các lớp FMS, FAS, Liên kết dữ liệu (DLL) và Lớp vật lý trong Foundation Fieldbus. Chú thích: PCI = Protocol Control Information; PDU = Protocol Data Unit; DLL = Data Link Layer; FCS = Frame Check Sequence.
-
-  - CLOCK: 8 chu kỳ nhịp (mức 1 và 0)
-  - PREAMBLE: Dãy 8 bit luân phiên `1, 0, 1, 0, 1, 0, 1, 0` (chuyển cực + / - ở giữa mỗi chu kỳ bit)
-  - START DELIMITER: Dãy 8 ký hiệu `1, N+, N-, 1, 0, N-, N+, 0` (trong đó N+ giữ mức +, N- giữ mức - không đổi cực giữa chu kỳ bit)
-  - END DELIMITER: Dãy 8 ký hiệu `1, N+, N-, N+, N-, 1, 0, 1`
-- Kết nối/ý nghĩa: Dùng các tín hiệu phi dữ liệu N+ và N- (vi phạm mã Manchester chuẩn) để nhận diện chắc chắn ranh giới bắt đầu và kết thúc bức điện.
-
 <!-- TIER3B2_FIG_START: 233 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.36: Cấu trúc bức điện trong Foundation Fieldbus, Chương 4, Trang 233 (trang sách 218).
-2. Thành phần & Cấu trúc trường/khối: Quá trình đóng gói PDU qua 4 lớp từ trên xuống dưới (đơn vị tính bằng byte):
-   - Lớp ứng dụng `FMS`: `FMS PCI` (`4` byte) + `USER ENCODED DATA` (`0..251` byte).
-   - Lớp truy nhập `FAS`: `FAS PCI` (`1` byte) + `FMS PDU` (`4..255` byte).
-   - Lớp liên kết dữ liệu `DLL`: `DLL PCI` + `FAS PDU` + `FCS` (kiểm lỗi khung).
-   - Lớp vật lý: `PREAMBLE` (ô mở đầu đồng bộ nhịp) + `START DELIMITER` (ngăn cách đầu) + khung từ lớp DLL + `END DELIMITER` (ngăn cách cuối).
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Minh họa quá trình xây dựng bức điện Foundation Fieldbus qua từng lớp giao thức: dữ liệu người sử dụng tối đa 251 byte được đóng gói lần lượt qua FMS, FAS, DLL rồi bổ sung ô khởi đầu (Preamble) và các ô ngăn cách (Start/End Delimiter) ở lớp vật lý để đồng bộ nhịp và nhận biết đầu cuối khung.
-4. Thông số & Chú thích nguyên văn: "Lớp vật lý", "PREAMBLE", "START DELIMITER", "END DELIMITER", "Liên kết DL", "DLL PCI", "FAS PDU", "FCS", "FAS", "FAS PCI", "FMS PDU", "1", "4..255", "FMS", "FMS PCI", "4", "USER ENCODED DATA", "0..251", "PCI: Protocol Control Information", "PDU: Protocol Data Unit", "DLL: Data Link Layer", "FCS: Frame Check Sequence"; "Hình 4.36: Cấu trúc bức điện trong Foundation Fieldbus".
+1. Định danh & Vị trí: Hình 4.36: Cấu trúc bức điện trong Foundation Fieldbus, Chương 4, Trang PDF 233 (trang sách 218).
+2. Thành phần & Cấu trúc trường/khối: Quá trình đóng gói PDU qua các tầng từ trên xuống dưới (đơn vị byte ghi theo đúng hình gốc):
+   - `CHƯƠNG TRÌNH ỨNG DỤNG`: `USER DATA`
+   - `FMS`: `FMS PCI` (`4` byte) | `USER ENCODED DATA` (`0..251` byte)
+   - `FAS`: `FAS PCI` (`1` byte) | `FMS PDU` (`4..255` byte)
+   - `LIÊN KẾT DL`: `DLL PCI` (`5` byte) | `FAS PDU` (`5..256` byte) | `FCS` (`2` byte)
+   - `LỚP VẬT LÝ`: `PREAMBLE` (`1` byte, `> 1 khi sử dụng bộ lặp`) | `START-DELIMITER` (`1` byte) | `FAS PDU` (`8..273` byte) | `END-DELIMITER` (`1` byte).
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Minh họa quá trình xây dựng bức điện Foundation Fieldbus: dữ liệu người sử dụng tối đa 251 byte được lần lượt gắn các đầu giao thức PCI ở FMS (4 byte), FAS (1 byte), DLL (5 byte + 2 byte FCS), sau đó lớp vật lý bổ sung ô mở đầu `PREAMBLE` để đồng bộ nhịp và `START-DELIMITER` / `END-DELIMITER` để đánh dấu đầu cuối khung.
+4. Thông số & Chú thích nguyên văn: "CHƯƠNG TRÌNH ỨNG DỤNG: USER DATA", "FMS: FMS PCI (4) | USER ENCODED DATA (0..251)", "FAS: FAS PCI (1) | FMS PDU (4..255)", "LIÊN KẾT DL: DLL PCI (5) | FAS PDU (5..256) | FCS (2)", "LỚP VẬT LÝ: PREAMBLE (1, > 1 khi sử dụng bộ lặp) | START-DELIMITER (1) | FAS PDU (8..273) | END-DELIMITER (1)", "PCI: Protocol Control Information", "PDU: Protocol Data Unit", "DLL: Data Link Layer", "FCS: Frame Check Sequence"; "Hình 4.36: Cấu trúc bức điện trong Foundation Fieldbus".
 <!-- TIER3B2_FIG_END: 233 -->
 
 <!-- TIER3B2_FIG_START: 233 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-
-1. Định danh & Vị trí: Hình 4.37: Mã hóa các ô khởi đầu và ngăn cách trong bức điện Foundation Fieldbus, Trang 233 (trang sách 218).
-
-2. Thành phần & Cấu trúc trường/khối:
-
-- CLOCK
-- PREAMBLE
-- START DELIMITER
-- END DELIMITER
-
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
-
-- Các tín hiệu N+ và N- không thay đổi giữa một chu kỳ bit.
-- Ngăn cách đầu (Start Delimiter) và ngăn cách cuối (End Delimiter) được mã hóa theo một sơ đồ đặc biệt.
-
-4. Thông số & Chú thích nguyên văn:
-
-- PCI: Protocol Control Information
-- PDU: Protocol Data Unit
-- DLL: Data Link Layer
-- FCS: Frame Check Sequence
+1. Định danh & Vị trí: Hình 4.37: Mã hóa các ô khởi đầu và ngăn cách trong bức điện Foundation Fieldbus, Chương 4, Trang PDF 233 (trang sách 218).
+2. Thành phần & Cấu trúc trường/khối: Gồm 4 giản đồ xung xếp chồng theo 8 chu kỳ nhịp từ trên xuống dưới:
+   - `CLOCK`: 8 chu kỳ nhịp chuẩn (mức `1` và `0`).
+   - `PREAMBLE`: Dãy 8 bit luân phiên `1, 0, 1, 0, 1, 0, 1, 0` (có chuyển cực `+` / `-` ở giữa mỗi chu kỳ bit theo mã Manchester).
+   - `START DELIMITER`: Dãy 8 ký hiệu `1, N+, N-, 1, 0, N-, N+, 0`.
+   - `END DELIMITER`: Dãy 8 ký hiệu `1, N+, N-, N+, N-, 1, 0, 1`.
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Ô mở đầu `PREAMBLE` dùng để đồng bộ nhịp; các ô ngăn cách đầu (`START DELIMITER`) và ngăn cách cuối (`END DELIMITER`) sử dụng các tín hiệu đặc biệt `N+` và `N-` không đổi cực ở giữa chu kỳ bit (vi phạm quy tắc mã Manchester dữ liệu) giúp nhận biết chắc chắn ranh giới bắt đầu và kết thúc bức điện.
+4. Thông số & Chú thích nguyên văn: "CLOCK (1, 0)", "PREAMBLE (+, 0, -): 1, 0, 1, 0, 1, 0, 1, 0", "START DELIMITER: 1, N+, N-, 1, 0, N-, N+, 0", "END DELIMITER: 1, N+, N-, N+, N-, 1, 0, 1"; "Hình 4.37: Mã hóa các ô khởi đầu và ngăn cách trong bức điện Foundation Fieldbus".
 <!-- TIER3B2_FIG_END: 233 -->
 
 <!-- PAGE: 234 -->
@@ -6289,16 +5878,9 @@ Hiệp hội Fieldbus Foundation đã xây dựng một mô hình chương trìn
 
 <!-- TIER3B2_FIG_START: 235 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.38: Các thiết bị trường ảo tiêu biểu trong Foundation Fieldbus, Trang 220.
-2. Thành phần & Cấu trúc trường/khối: 
-   - VFD quản trị mạng và hệ thống:
-     * Mô tả đối tượng NMIB
-     * Dữ liệu đối tượng NMIB
-     * Mô tả đối tượng SMIB
-     * Dữ liệu đối tượng SMIB
-   - VFD ứng dụng:
-     * Mô tả đối tượng FBAP
-     * Dữ liệu đối tượng FBAP
+1. Định danh & Vị trí: Hình 4.38: Các thiết bị trường ảo tiêu biểu trong Foundation Fieldbus, Trang PDF 235 (trang sách 220).
+2. Thành phần & Cấu trúc trường/khối: Hai vùng: ứng dụng quản trị mạng và hệ thống phía trên VFD quản trị mạng và hệ thống (mô tả và dữ liệu đối tượng NMIB, SMIB); ứng dụng khối chức năng phía trên VFD ứng dụng (mô tả và dữ liệu đối tượng FBAP). Hai VFD nối với ngăn FMS–FAS–DLL–PHY và đường bus chung.
+
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
    Hình ảnh mô tả cấu trúc của các thiết bị trường ảo tiêu biểu trong Foundation Fieldbus, bao gồm hai loại VFD: VFD quản trị mạng và hệ thống, và VFD ứng dụng. Mỗi VFD chứa các mô tả và dữ liệu đối tượng cụ thể để quản lý và tương tác với hệ thống bus.
 4. Thông số & Chú thích nguyên văn: 
@@ -6337,27 +5919,23 @@ Các khối biến đổi có chức năng tách biệt các khối chức năng
 
 **thông tin chi tiết như ngày tháng hiệu chỉnh, kiểu cảm biến hoặc cơ cấu chấp hành.**
 
+Bên cạnh ba kiểu khối cơ bản, các đối tượng sau đây cũng được định nghĩa:
+
+- Các khối liên kết (Link Objects) định nghĩa liên kết giữa các đầu vào/ra của các khối chức năng nội bộ trong một thiết bị cũng như xuyên mạng bus trường.
+- Các đối tượng ghi đồ thị (Trend Objects) cho phép ghi lại dữ liệu thời gian thực tại chỗ các tham số khối chức năng để có thể truy nhập từ máy chủ hoặc từ các thiết bị khác.
+- Các đối tượng cảnh báo (Alert Objects) cho phép gửi các báo động, sự kiện trên bus.
+- Các đối tượng hiển thị (View Objects) là các nhóm các tập tham số khối được định nghĩa trước để có thể sử dụng trên các giao diện người-máy.
+
 **Chức năng của một thiết bị được xác định bởi sự sắp xếp và liên kết giữa các khối. Các chức năng này được mô tả ra bên ngoài thông qua thiết bị trường ảo VFD, như đã nói trên đây. Đầu của một danh mục đối tượng ứng dụng chỉ tới một mục "Directory", tức mục đầu tiên trong ứng dụng các khối chức năng, như được minh họa trên Hình 4.40.**
 
 <!-- TIER3B2_FIG_START: 237 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.39: Ví dụ các khối chức năng trong một vòng kim điểu khiển, Trang 222.
-2. Thành phần & Cấu trúc trường/khối: 
-   - Al (Alarms)
-   - PID (PID)
-   - AO (Analog Output)
-   - AI (Analog Input)
-   - PID (PID)
-   - AO (Analog Output)
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
-   Hình ảnh mô tả cấu trúc của một hệ thống điều khiển tự động với các khối chức năng như PID, Alarms, Analog Input và Analog Output. Các khối này được kết nối với nhau để tạo thành một chuỗi logic cho phép hệ thống thực hiện các tác vụ kiểm soát và điều khiển.
-4. Thông số & Chú thích nguyên văn: 
-   - Al
-   - PID
-   - AO
-   - AI
-   - PID
-   - AO
+1. Định danh & Vị trí: Hình 4.39: Ví dụ các khối chức năng trong một vòng kín điều khiển, Chương 4, Trang PDF 237 (trang sách 222).
+2. Thành phần & Cấu trúc trường/khối: Hệ thống gồm máy tính giám sát ở trên cùng nối qua mạng tới 2 cụm bộ điều khiển/giao diện bus, phía dưới là 2 vòng kín điều khiển trường:
+   - Vòng kín trái: 2 thiết bị cảm biến chứa khối `AI` (Analog Input) và 1 van điều chỉnh chứa tích hợp khối `PID` cùng khối `AO` (Analog Output).
+   - Vòng kín phải: 2 thiết bị cảm biến chứa khối `AI` (Analog Input) và 1 van điều chỉnh chứa tích hợp khối `PID` cùng khối `AO` (Analog Output).
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Minh họa kiến trúc điều khiển phân tán đặc trưng của Foundation Fieldbus — các khối chức năng `AI`, `PID`, `AO` được tích hợp và liên kết trực tiếp ngay trên các thiết bị trường để khép kín vòng điều khiển mà không phụ thuộc hoàn toàn vào bộ điều khiển trung tâm.
+4. Thông số & Chú thích nguyên văn: "AI", "PID", "AO"; "Hình 4.39: Ví dụ các khối chức năng trong một vòng kín điều khiển".
 <!-- TIER3B2_FIG_END: 237 -->
 
 <!-- PAGE: 238 -->
@@ -6375,21 +5953,6 @@ Các hệ sử dụng Foundation Fieldbus hiện nay chưa có mặt nhiều tro
 [3] Fieldbus Foundation: *Foundation Fieldbus Application Guide – 31,25 kbit/s Wiring and Installation*. Tài liệu AG-140, Rev. 1.0, 1996.
 
 [4] Jonas Berge: *Fieldbuses for Process Control: Engineering, Operation and Maintenance*. ISA, 2002.
-
-- **Function Block Application**
-  - **Resource Block**
-    - **Transducer Block 1**
-      - **Links**
-      - **Alerts**
-    - **Function Block 1**
-      - **View Lists**
-    - **Transducer Block 2**
-      - **Trend Object**
-        - **View Lists**
-  - **User Application Virtual Field Device**
-    - **Stack**
-    - **Physical Layer**
-    - **Fieldbus**
 
 **Object Descriptions**
 
@@ -6410,29 +5973,13 @@ Các hệ sử dụng Foundation Fieldbus hiện nay chưa có mặt nhiều tro
 
 <!-- TIER3B2_FIG_START: 238 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.40: Mô tả các khối chức năng ứng dụng, Trang 223.
-2. Thành phần & Cấu trúc trường/khối: 
-   - Index: 0
-   - OD Header
-   - Directory: 301
-   - Resource Block: 302
-   - Transducer Block: 310
-   - Link Objects: 360
-   - Trend Objects: 400
-   - Function Block: 500, 600
-   - View Object: 1000, 2000
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
-   Hình ảnh mô tả cấu trúc của một ứng dụng sử dụng Foundation Fieldbus với các thành phần như Index, OD Header, Directory, Resource Block, Transducer Block, Link Objects, Trend Objects, Function Block, và View Object. Các thành phần này được sắp xếp theo thứ tự từ trên xuống và từ trái sang phải.
-4. Thông số & Chú thích nguyên văn: 
-   - Index: 0
-   - OD Header
-   - Directory: 301
-   - Resource Block: 302
-   - Transducer Block: 310
-   - Link Objects: 360
-   - Trend Objects: 400
-   - Function Block: 500, 600
-   - View Object: 1000, 2000
+1. Định danh & Vị trí: Hình 4.40: Mô tả các khối chức năng ứng dụng, Chương 4, Trang PDF 238 (trang sách 223).
+2. Thành phần & Cấu trúc trường/khối: Gồm 3 khối chính xếp từ trái sang phải:
+   - Trái (`Function Block Application`): `Resource Block`, `Transducer Block 1` ↔ `Function Block 1`, `Links`, `Alerts`, `View Lists`, `Transducer Block 2` ↔ `Function Block 2`, `Trend Object`, `View Lists`.
+   - Giữa (`Object Descriptions`): bảng ánh xạ chỉ số OD (`0: OD Header`, `301: Directory`, `302: Resource Block`, `310: Transducer Block`, `360: Link Objects`, `400: Trend Objects`, `500: Function Block`, `600: Function Block`, `1000: View Object`, `2000: View Object`).
+   - Phải: `User Application Virtual Field Device` nối xuống `Stack` → `Physical Layer` → `Fieldbus`.
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Các khối chức năng và đối tượng ứng dụng trong thiết bị Foundation Fieldbus được mô tả qua Danh mục đối tượng (OD) bắt đầu từ `Index 0 (OD Header)` trỏ tới `301 (Directory)` và xuất ra ngoài bus thông qua thiết bị trường ảo `User Application Virtual Field Device`.
+4. Thông số & Chú thích nguyên văn: "Function Block Application", "Resource Block", "Transducer Block 1/2", "Function Block 1/2", "Links", "Alerts", "Trend Object", "View Lists", "Object Descriptions (0..2000)", "User Application Virtual Field Device", "Stack", "Physical Layer", "Fieldbus"; "Hình 4.40: Mô tả các khối chức năng ứng dụng".
 <!-- TIER3B2_FIG_END: 238 -->
 
 <!-- PAGE: 239 -->
@@ -6459,28 +6006,11 @@ Hình 4.41 minh họa kiến trúc giao thức của Ethernet/IEEE 802.3 trong t
 
 <!-- TIER3B2_FIG_START: 239 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
+1. Định danh & Vị trí: Hình 4.41: Ethernet/IEEE 802.3 trong tập chuẩn IEEE 802, Chương 4, Trang PDF 239 (trang sách 224).
+2. Thành phần & Cấu trúc trường/khối: Sơ đồ phân tầng IEEE 802 gồm lớp 2b LLC, 2a MAC, lớp 1 Vật lý; 802.2 ở hàng LLC, 802.1 là cột riêng kéo qua MAC/vật lý, nhánh CSMA/CD (802.3), các dấu ba chấm và nhánh 802.14 ở phía dưới. Các ô gộp và ô trống biểu thị phạm vi riêng của từng chuẩn.
 
-1. Định danh & Vị trí: Hình 4.41: Ethernet/IEEE 802.3 trong tập chuẩn IEEE 802, Trang 239 (trang sách 224).
-
-2. Thành phần & Cấu trúc trường/khối:
-   - Lớp vật lý (Vật lý): 802.1
-   - MAC (Medium Access Control): 802.3
-     * CSMA/CD: 802.3
-   - LLC (Logical Link Control): 802.2
-
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật:
-   - Hình minh họa kiến trúc giao thức của Ethernet/IEEE 802.3 trong tập chuẩn IEEE 802.
-   - Lớp liên kết dữ liệu được chia thành hai lớp con là lớp LLC và MAC.
-
-4. Thông số & Chú thích nguyên văn:
-   - 2b LLC
-   - 802.2
-   - 2a MAC
-   - CSMA/
-   - CD
-   - 802.1
-   - 802.3
-   - 802.14
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Trong tập chuẩn IEEE 802, lớp liên kết dữ liệu chia thành `2b LLC (802.2)` và `2a MAC`; phạm vi của Ethernet/IEEE 802.3 chỉ bao gồm lớp vật lý (`1`) và lớp con `2a MAC (CSMA/CD)`.
+4. Thông số & Chú thích nguyên văn: "2b LLC", "802.2", "2a MAC", "1 Vật lý", "802.1", "CSMA/CD", "802.3", "802.14"; "Hình 4.41: Ethernet/IEEE 802.3 trong tập chuẩn IEEE 802".
 <!-- TIER3B2_FIG_END: 239 -->
 
 <!-- PAGE: 240 -->
@@ -6508,61 +6038,26 @@ Bảng 4.10: Một số loại cáp truyền Ethernet thông dụng
 | 10BASE-T | Đôi dây xoắn | 100 m | 1024 |
 | 10BASE-F | Cáp quang | 2000 m | 1024 |
 
-Ba kiểu nối dây với cáp đồng trục và đôi dây xoắn được minh họa trên Hình 4.42. Với 10BASE5, bộ nối được gọi là vòi hút (vampire tap), đóng vai trò một bộ thu phát (transceiver). Bộ thu phát chứa vi mạch điện tử thực hiện chức năng nghe ngóng đường truyền và nhận biết xung đột. Trong trường hợp xung đột được phát hiện, bộ thu phát gửi một tín hiệu không hợp lệ để tắt cả các bộ thu phát khác cũng được biết rằng xung đột
+Ba kiểu nối dây với cáp đồng trục và đôi dây xoắn được minh họa trên Hình 4.42. Với 10BASE5, bộ nối được gọi là vòi hút (vampire tap), đóng vai trò một bộ thu phát (transceiver). Bộ thu phát chứa vi mạch điện tử thực hiện chức năng nghe ngóng đường truyền và nhận biết xung đột. Trong trường hợp xung đột được phát hiện, bộ thu phát gửi một tín hiệu không hợp lệ để tất cả các bộ thu phát khác cũng được biết rằng xung đột
 
 <!-- PAGE: 241 -->
 
-đã xảy ra. Như vậy, chức năng của module giao diện mạng được giảm nhẹ. Cáp nối giữa bộ thu phát và card giao diện mạng được gọi là cáp thu phát, có thể dài tới 50 mét và chứa tới năm đôi dây xoắn bọc lót riêng biệt (STP). Hai đôi dây cần cho trao đổi dữ liệu, hai đôi cho truyền tín hiệu điều khiển, còn đôi dây thứ năm có thể sử dụng để cung cấp nguồn cho bộ thu phát. Một số bộ thu phát cho phép nối tới tam trạm qua các cổng khác nhau, nhờ vậy tiết kiệm được số lượng bộ nối cũng như công lắp đặt.
+đã xảy ra. Như vậy, chức năng của module giao diện mạng được giảm nhẹ. Cáp nối giữa bộ thu phát và card giao diện mạng được gọi là cáp thu phát, có thể dài tới 50 mét và chứa tới năm đôi dây xoắn bọc lót riêng biệt (STP). Hai đôi dây cần cho trao đổi dữ liệu, hai đôi cho truyền tín hiệu điều khiển, còn đôi dây thứ năm có thể sử dụng để cung cấp nguồn cho bộ thu phát. Một số bộ thu phát cho phép nối tới tám trạm qua các cổng khác nhau, nhờ vậy tiết kiệm được số lượng bộ nối cũng như công lắp đặt.
 
 Với 10BASE2, card giao diện mạng được nối với cáp đồng trục thông qua bộ nối thụ động BNC hình chữ T. Bộ thu phát được tích hợp trong bảng mạch điện tử của module giao diện mạng bên trong máy tính. Như vậy, mỗi trạm có một bộ thu phát riêng biệt.
 
-Về bản chất, cả hai kiểu dây với cáp đồng trục như nói trên đều thực hiện cấu trúc bus (vật lý cũng như logic), vì thế có ưu điểm là tiết kiệm dây dẫn. Tuy nhiên, các lỗi phân cứng như đứt cáp, lòng bộ nối rất khó phát hiện trực tuyến. Mặc dù đã có một số biện pháp khắc phục, phương pháp tin cậy hơn là sử dụng cấu trúc hình sao với một bộ chia (hub) hoặc một bộ chuyển mạch (switch, xem 3.5). Cấu trúc này thông thường được áp dụng với đôi dây xoắn, nhưng cũng có thể áp dụng được với cáp đồng trục (ví dụ Industrial Ethernet).
+Về bản chất, cả hai kiểu dây với cáp đồng trục như nói trên đều thực hiện cấu trúc bus (vật lý cũng như logic), vì thế có ưu điểm là tiết kiệm dây dẫn. Tuy nhiên, các lỗi phần cứng như đứt cáp, lỏng bộ nối rất khó phát hiện trực tuyến. Mặc dù đã có một số biện pháp khắc phục, phương pháp tin cậy hơn là sử dụng cấu trúc hình sao với một bộ chia (hub) hoặc một bộ chuyển mạch (switch, xem 3.5). Cấu trúc này thông thường được áp dụng với đôi dây xoắn, nhưng cũng có thể áp dụng được với cáp đồng trục (ví dụ Industrial Ethernet).
 
-Với 10BASE-T, các trạm được nối với nhau qua một bộ chia giống như cách nối các máy điện thoại. Trong cấu trúc này, việc bổ sung hoặc tách một trạm ra khỏi mạng cũng như việc phát hiện lỗi cáp truyền rất đơn giản. Bên cạnh nhược điểm là tổn dây dẫn và công đi dây thì chi phí cho bộ chia chất lượng cao cũng là một vấn đề. Bên cạnh đó, khoảng cách tối
-
-<!-- TIER3B2_FIG_START: 241 -->
-[HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-### Hình vẽ được văn bản hóa:
-
-#### Hình X. Y: Ba kiểu mạng Ethernet với cáp đồng trục và dải dây xoắn, Trang 226.
-
-1. **Định danh & Vị trí:** 
-   - Hình X. Y: Ba kiểu mạng Ethernet với cáp đồng trục và dải dây xoắn, Trang 226.
-
-2. **Thành phần & Cấu trúc trường/khối:**
-   - (a) 10BASE5: 
-     - Tap
-     - Cáp thu phát
-     - Lõi
-     - Bộ thu phát
-   - (b) 10BASE2:
-     - Đôi dây xoắn
-     - Bộ nối
-     - Bộ thu phát
-   - (c) 10BASE-T:
-     - Hub
-
-3. **Nguyên lý hoạt động / Ý nghĩa kỹ thuật:**
-   - Hình ảnh mô tả ba kiểu mạng Ethernet sử dụng cáp đồng trục và dải dây xoắn. 
-     - (a) 10BASE5: Mô hình mạng Ethernet sử dụng cáp đồng trục dài 50 mét, kết nối giữa bộ thu phát và card giao diện mạng.
-     - (b) 10BASE2: Mô hình mạng Ethernet sử dụng dải dây xoắn để truyền dữ liệu và tín hiệu điều khiển.
-     - (c) 10BASE-T: Mô hình mạng Ethernet sử dụng hub để kết nối các trạm mạng với nhau qua cáp đồng trục.
-
-4. **Thông số & Chú thích nguyên văn:**
-   - (a) 10BASE5: 10BASE5
-   - (b) 10BASE2: 10BASE2
-   - (c) 10BASE-T: 10BASE-T
-   - Tap, Cáp thu phát, Lõi, Bộ thu phát, Đôi dây xoắn, Bộ nối, Hub
-<!-- TIER3B2_FIG_END: 241 -->
+Với 10BASE-T, các trạm được nối với nhau qua một bộ chia giống như cách nối các máy điện thoại. Trong cấu trúc này, việc bổ sung hoặc tách một trạm ra khỏi mạng cũng như việc phát hiện lỗi cáp truyền rất đơn giản. Bên cạnh nhược điểm là tốn dây dẫn và công đi dây thì chi phí cho bộ chia chất lượng cao cũng là một vấn đề. Bên cạnh đó, khoảng cách tối
 
 <!-- TIER3B2_FIG_START: 241 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.42: Ba kiểu mạng Ethernet với cáp đồng trục và đôi dây xoắn, Chương 4, Trang 241 (trang sách 226).
+1. Định danh & Vị trí: Hình 4.42: Ba kiểu mạng Ethernet với cáp đồng trục và đôi dây xoắn, Chương 4, Trang PDF 241 (trang sách 226).
 2. Thành phần & Cấu trúc trường/khối: Gồm 3 sơ đồ nối dây tương ứng 3 biến thể Ethernet 10 Mbit/s:
    - `(a) 10BASE5` (cáp đồng trục dày 50Ω): Trạm nối qua `Cáp thu phát` (AUI/drop cable) tới `Bộ thu phát` (transceiver) gắn vào đường trục cáp đồng trục dày bằng đầu kẹp `Tap` (vampire tap), hai đầu cáp có trở đầu cuối.
    - `(b) 10BASE2` (cáp đồng trục mảnh 50Ω): Các trạm nối trực tiếp vào đường trục cáp đồng trục mảnh thông qua các `Bộ nối` chữ T (BNC T-connector), hai đầu cáp có trở đầu cuối.
    - `(c) 10BASE-T` (đôi dây xoắn): Các trạm nối điểm-điểm theo cấu trúc hình sao qua cáp `Đôi dây xoắn` (UTP/STP) về bộ chia trung tâm `Hub`.
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Minh họa sự tiến hóa kết nối vật lý của Ethernet 10 Mbit/s: từ cấu trúc bus cáp đồng trục dày (`10BASE5`, dài tối đa 500 m) sang cáp đồng trục mảnh gọn nhẹ hơn (`10BASE2`, dài tối đa 185 m) và cuối cùng là cấu trúc hình sao dùng đôi dây xoắn với `Hub` (`10BASE-T`, tối đa 100 m mỗi nhánh).
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Minh họa sự tiến hóa kết nối vật lý của Ethernet 10 Mbit/s: từ cấu trúc bus cáp đồng trục dày (`10BASE5`, dài tối đa 500 m) sang cáp đồng trục mảnh gọn nhẹ hơn (`10BASE2`, dài tối đa 200 m) và cuối cùng là cấu trúc hình sao dùng đôi dây xoắn với `Hub` (`10BASE-T`, tối đa 100 m mỗi nhánh).
 4. Thông số & Chú thích nguyên văn: "(a) 10BASE5", "Tap", "Cáp thu phát", "Bộ thu phát", "(b) 10BASE2", "Bộ nối", "(c) 10BASE-T", "Đôi dây xoắn", "Hub"; "Hình 4.42: Ba kiểu mạng Ethernet với cáp đồng trục và đôi dây xoắn".
 <!-- TIER3B2_FIG_END: 241 -->
 
@@ -6592,9 +6087,9 @@ Bên cạnh cơ chế giao tiếp tay đôi, Ethernet còn hỗ trợ phương p
 
 IEEE 802.3/Ethernet chỉ qui định lớp MAC và lớp vật lý, vì vậy một bức điện còn được gọi là khung MAC. Cấu trúc một khung MAC được minh họa trên Hình 4.43.
 
-| 7 byte | 1 byte | 2/6 byte | 2/6 byte | 2 byte | 46-1500 byte (Dữ liệu) | (PAD) | 4 byte |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Mở đầu (555..5H) | SFD (D5H) | Địa chỉ đích | Địa chỉ nguồn | Độ dài/ Kiểu gói | Dữ liệu | PAD | FCS |
+| 7 byte | 1 byte | 2/6 byte | 2/6 byte | 2 byte | 46-1500 byte (tổng Dữ liệu + PAD) | 4 byte |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mở đầu (555..5H) | SFD (D5H) | Địa chỉ đích | Địa chỉ nguồn | Độ dài/ Kiểu gói | Dữ liệu + PAD | FCS |
 
 **Hình 4.43:** Cấu trúc khung MAC theo IEEE 802.3/Ethernet
 
@@ -6606,7 +6101,7 @@ Có hai loại địa chỉ Ethernet là các địa chỉ cục bộ và các �
 
 <!-- TIER3B2_FIG_START: 243 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.43: Cấu trúc khung MAC theo IEEE 802.3/Ethernet, Chương 4, Trang 243 (trang sách 228).
+1. Định danh & Vị trí: Hình 4.43: Cấu trúc khung MAC theo IEEE 802.3/Ethernet, Chương 4, Trang PDF 243 (trang sách 228).
 2. Thành phần & Cấu trúc trường/khối: Gồm các ô kế tiếp từ trái sang phải kèm độ dài tính bằng byte:
    - `Mở đầu (Preamble, 55...55H)`: 7 byte (56 bit 0 và 1 luân phiên)
    - `SFD (D5H)`: 1 byte (dãy bit `10101011` đánh dấu bắt đầu khung MAC)
@@ -6631,7 +6126,7 @@ $l v < 100.000 .000 n$
 
 Ở cuối cùng trong khung MAC chứa mã CRC 32 bit với đa thức phát
 
-$G(x)=x^{32}+x^{26}+x^{23}+x^{22}+x^{16}+x^{12}+x^{11}+x^{10}+x^{8}+x^{7}+x^{5}+x^{4}+x^{3}+x^{2}+x+1$
+$G(x)=x^{32}+x^{26}+x^{23}+x^{22}+x^{16}+x^{12}+x^{11}+x^{10}+x^{8}+x^{7}+x^{5}+x^{4}+x^{2}+x+1$
 
 Phần thông tin được kiểm soát lỗi bao gồm các ô địa chỉ, ô chiều dài và ô dữ liệu.
 
@@ -6653,7 +6148,7 @@ $\text{Hiệu suất tối ưu} = \frac{1}{1+2evl/cn}$
 
 với $e$ là giá trị tối ưu cho số khe thời gian tranh chấp trên một khung, $v$ là tốc độ truyền, $l$ là chiều dài dây dẫn, $c$ là tốc độ lan truyền tín hiệu và $n$ là chiều dài trung bình của một khung tính bằng bit. Hiệu suất tối ưu là một giá trị lý tưởng, chỉ đạt được khi đường truyền được sử dụng liên tục và hầu như không có xung đột trên đường truyền. Khi số lượng trạm tăng lên, nếu không có sự điều khiển ở lớp giao thức phía trên thì hiệu suất sẽ giảm đi đáng kể. Trên Hình 4.44 là đồ thị mô tả quan hệ giữa hiệu suất đường truyền và số lượng trung bình các trạm đồng thời chờ gửi thông tin. Lưu ý, số trạm ghi trên trục hoành không phải là số trạm trong mạng. Hiệu suất thực tế rất khó có thể xác định một cách chính xác cho một cấu hình mạng.
 
-Như vậy, việc tăng tốc độ hoặc khoảng cách truyền đều dẫn tới giảm giá trị hiệu suất tối ưu. Nhưng điều đó không có nghĩa là tăng tốc độ truyền sẽ ảnh hưởng xấu tới tính năng thời gian thực của hệ thống. Lưu ý sự khác nhau giữa hiệu suất sử dụng đường truyền (tối ưu) và tính năng thời gian thực của hệ thống. Mặc dù phương pháp truy nhập bus là ngẫu nhiên, tính năng thời gian thực có thể cải thiện rất nhiều nếu cơ chế giao tiếp của các lớp trên được thiết kế hợp lý. Cụ thể, thông qua cơ chế giao tiếp phía trên các ta có thể bổ sung biện pháp kiểm soát truy nhập và tránh được xung đột. Ví dụ, trong một mạng cấp thấp có thể thực hiện cơ chế giao tiếp chủ/tớ và hồi tuần tự. Nếu chỉ có một trạm chủ thì việc xảy ra xung đột sẽ không xảy ra, trừ trường hợp có các thông báo đột xuất. Nếu số lượng trạm
+Như vậy, việc tăng tốc độ hoặc khoảng cách truyền đều dẫn tới giảm giá trị hiệu suất tối ưu. Nhưng điều đó không có nghĩa là tăng tốc độ truyền sẽ ảnh hưởng xấu tới tính năng thời gian thực của hệ thống. Lưu ý sự khác nhau giữa hiệu suất sử dụng đường truyền (tối ưu) và tính năng thời gian thực của hệ thống. Mặc dù phương pháp truy nhập bus là ngẫu nhiên, tính năng thời gian thực có thể cải thiện rất nhiều nếu cơ chế giao tiếp của các lớp trên được thiết kế hợp lý. Cụ thể, thông qua cơ chế giao tiếp phía trên ta có thể bổ sung biện pháp kiểm soát truy nhập và tránh được xung đột. Ví dụ, trong một mạng cấp thấp có thể thực hiện cơ chế giao tiếp chủ/tớ và hỏi tuần tự. Nếu chỉ có một trạm chủ thì việc xảy ra xung đột sẽ không xảy ra, trừ trường hợp có các thông báo đột xuất. Nếu số lượng trạm
 
 <!-- PAGE: 246 -->
 
@@ -6669,13 +6164,13 @@ Khi số trạm tham gia tăng lên nhiều, hoạt động giao tiếp trong m�
 
 <!-- TIER3B2_FIG_START: 246 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.44: Hiệu suất đường truyền Ethernet 10 Mbit/s, Trang 231.
+1. Định danh & Vị trí: Hình 4.44: Hiệu suất đường truyền Ethernet 10 Mbit/s, Trang PDF 246 (trang sách 231).
 2. Thành phần & Cấu trúc trường/khối: 
    - Trục tọa độ y: Hiệu suất đường truyền
    - Trục tọa độ x: Số trạm đồng thời muốn gửi
    - Các mốc số liệu chính: 0,0; 0,1; 0,2; 0,3; 0,4; 0,5; 0,6; 0,7; 0,8; 0,9; 1,0
    - Các mốc số liệu chính trên trục tọa độ x: 1; 2; 4; 8; 16; 128; 256
-   - Các đường cong: Khung 64 byte, Khung 128 byte, Khung 256 byte, Khung 512 byte, Khung 1024 byte
+   - Các đường cong từ trên xuống: Khung 1024 byte, Khung 512 byte, Khung 256 byte, Khung 128 byte, Khung 64 byte
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
    Hình ảnh cho thấy hiệu suất đường truyền Ethernet 10 Mbit/s giảm dần khi số lượng trạm đồng thời muốn gửi tăng lên. Mỗi đường cong đại diện cho một kích thước khung khác nhau, với hiệu suất cao hơn khi kích thước khung lớn hơn.
 4. Thông số & Chú thích nguyên văn: 
@@ -6690,13 +6185,13 @@ Khi số trạm tham gia tăng lên nhiều, hoạt động giao tiếp trong m�
 
 <!-- PAGE: 247 -->
 
-Để khắc phục ta có thể sử dụng mạng Ethernet tốc độ cao hoặc sử dụng cơ chế chuyển mạch. Mạng LAN 802.3 chuyển mạch được xây dựng trên cơ sở 10BASE-T với tốc độ truyền 10 Mbit/s thông thường. Mục đích của việc sử dụng các bộ chuyển mạch là để phân vùng xung đột và vì thế hạn chế xung đột.
+Để khắc phục ta có thể sử dụng mạng Ethernet tốc độ cao hoặc/và sử dụng cơ chế chuyển mạch. Mạng LAN 802.3 chuyển mạch được xây dựng trên cơ sở 10BASE-T với tốc độ truyền 10 Mbit/s thông thường. Mục đích của việc sử dụng các bộ chuyển mạch là để phân vùng xung đột và vì thế hạn chế xung đột.
 
 **Hình 4.45:** Sử dụng bộ lặp trong mạng LAN 802.3 chuyển mạch
 
 Hình 4.45 minh họa cấu trúc ghép nối mạng LAN 802.3 với một bộ chuyển mạch (switch, xem 3.4). Một bộ chuyển mạch tốc độ cao thường gồm 4 đến 32 module, mỗi module có 1 đến 8 cổng nối. Các trạm có thể nối trực tiếp vào một cổng của bộ chuyển mạch, hoặc qua một bộ chia.
 
-Có hai kiểu phân vùng xung đột (collision domain) là theo từng module hoặc theo từng cổng. Một bộ lặp hỗ trợ phân vùng xung đột theo module cho phép các trạm nối chung một module cùng gửi tín hiệu, nhưng cho phép các module hoạt động song song, độc lập. Nếu trạm đích nằm ở một module khác, bộ chuyển mạch sẽ sao chép bức điện và gửi tới module tương ứng. Một bộ lặp phân vùng xung đột theo từng cổng không những cho phép các module hoạt động song song, mà còn cho phép tất cả các cổng trên một module đồng thời tiếp nhận tín hiệu gửi. Cùng với cơ chế sao chép vào bộ đệm, mỗi bức điện sẽ chỉ được gửi ra cổng tương ứng với trạm đích.
+Có hai kiểu phân vùng xung đột (collision domain) là theo từng module hoặc theo từng cổng. Một bộ lặp hỗ trợ phân vùng xung đột theo module không cho phép các trạm nối chung một module cùng gửi tín hiệu, nhưng cho phép các module hoạt động song song, độc lập. Nếu trạm đích nằm ở một module khác, bộ chuyển mạch sẽ sao chép bức điện và gửi tới module tương ứng. Một bộ lặp phân vùng xung đột theo từng cổng không những cho phép các module hoạt động song song, mà còn cho phép tất cả các cổng trên một module đồng thời tiếp nhận tín hiệu gửi. Cùng với cơ chế sao chép vào bộ đệm, mỗi bức điện sẽ chỉ được gửi ra cổng tương ứng với trạm đích.
 
 Nguyên tắc hoạt động của LAN 802.3 chuyển mạch được ứng dụng rộng rãi trong hệ thống mạng công nghiệp. Với kỹ thuật chuyển mạch hiện đại, không những băng thông tổng thể của hệ thống được nâng cao, mà tính năng thời gian thực cũng được cải thiện đáng kể.
 
@@ -6706,14 +6201,14 @@ Fast Ethernet là sự phát triển tiếp theo của Ethernet, được chuẩ
 
 <!-- TIER3B2_FIG_START: 247 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.45: Sử dụng bộ lặp trong mạng LAN 802.3 chuyển mạch, Trang 232.
+1. Định danh & Vị trí: Hình 4.45: Sử dụng bộ lặp trong mạng LAN 802.3 chuyển mạch, Trang PDF 247 (trang sách 232).
 2. Thành phần & Cấu trúc trường/khối: 
-   - SWITCHE: 10 cổng nối
-   - HUB: 3 cổng nối
+   - SWITCH: 16 đường nối ngoài được minh họa (8 bên trái, 8 bên phải) và 16 nút tròn bên trong
+   - HUB: 10 đường nối được minh họa (3 trên, 3 dưới, 3 bên phải, 1 bên trái nối SWITCH)
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
    - Hình minh họa cấu trúc ghép nối mạng LAN 802.3 với một bộ chuyển mạch (switch), cho thấy cách các trạm nối trực tiếp vào một cổng của bộ chuyển mạch hoặc qua một bộ chia.
 4. Thông số & Chú thích nguyên văn: 
-   - SWITCHE: SWITCHE
+   - SWITCH: SWITCH
    - HUB: HUB
 <!-- TIER3B2_FIG_END: 247 -->
 
@@ -6729,9 +6224,9 @@ Fast Ethernet là sự phát triển tiếp theo của Ethernet, được chuẩ
 | 100BASE-TX | Đôi dây xoắn hạng 5 | 100 m                |
 | 100BASE-FX | Cáp quang    | 2000 m               |
 
-Loại 100BASE-T4 sử dụng bốn đôi dây xoắn UTP hạng 3. Dải tần của hạng cáp này bị giới hạn ở 25MHz, trong khi mã Manchester sử dụng trong Ethernet thông thường tạo tần số tín hiệu cao gấp đôi so với tần số nhịp, tốc độ truyền trên mỗi đôi dây lẻ ra chỉ là 12,5 Mbit/s. Để đạt được tốc độ truyền 100 Mbit/s, một phương pháp mã hóa bit với tín hiệu ba mức thay vì hai mức được sử dụng ở đây. Đồng thời, 100BASE-T4 phải dùng tới bốn đôi dây xoắn (vì thế có ký hiệu T4), trong đó một đôi luôn truyền tín hiệu vào bộ chia, một đôi luôn truyền ra và hai đôi còn lại được sử dụng linh hoạt theo chiều đang truyền. Với ba đôi dây và ba mức tín hiệu, trong một nhịp có thể truyền được 4 bit, nâng tốc độ truyền tổng cộng lên 100 Mbit/s.
+Loại 100BASE-T4 sử dụng bốn đôi dây xoắn UTP hạng 3. Dải tần của hạng cáp này bị giới hạn ở 25MHz, trong khi mã Manchester sử dụng trong Ethernet thông thường tạo tần số tín hiệu cao gấp đôi so với tần số nhịp, tốc độ truyền trên mỗi đôi dây lẽ ra chỉ là 12,5 Mbit/s. Để đạt được tốc độ truyền 100 Mbit/s, một phương pháp mã hóa bit với tín hiệu ba mức thay vì hai mức được sử dụng ở đây. Đồng thời, 100BASE-T4 phải dùng tới bốn đôi dây xoắn (vì thế có ký hiệu T4), trong đó một đôi luôn truyền tín hiệu vào bộ chia, một đôi luôn truyền ra và hai đôi còn lại được sử dụng linh hoạt theo chiều đang truyền. Với ba đôi dây và ba mức tín hiệu, trong một nhịp có thể truyền được 4 bit, nâng tốc độ truyền tổng cộng lên 100 Mbit/s.
 
-Với 100BASE-TX, đôi dây xoắn hạng 5 được sử dụng có khả năng làm việc ở tần số nhịp 125MHz và cao hơn nữa. Việc sử dụng hai đôi dây xoắn tạo khả năng truyền hai chiều đồng thời. Khác với 100BASE-T4, một phương pháp mã hóa bit có tên là 4B5B được sử dụng ở đây. Dây bit từ khung MAC được mã hóa lại thành các tổ hợp 5 bit trên đường truyền. Chỉ có 16 trong 32 tổ hợp biểu diễn dữ liệu, các tổ hợp còn lại được sử dụng cho đánh dấu, điều khiển và tín hiệu phản ứng.
+Với 100BASE-TX, đôi dây xoắn hạng 5 được sử dụng có khả năng làm việc ở tần số nhịp 125MHz và cao hơn nữa. Việc sử dụng hai đôi dây xoắn tạo khả năng truyền hai chiều đồng thời. Khác với 100BASE-T4, một phương pháp mã hóa bit có tên là 4B5B được sử dụng ở đây. Dãy bit từ khung MAC được mã hóa lại thành các tổ hợp 5 bit trên đường truyền. Chỉ có 16 trong 32 tổ hợp biểu diễn dữ liệu, các tổ hợp còn lại được sử dụng cho đánh dấu, điều khiển và tín hiệu phần cứng.
 
 Đối với mỗi loại mạng trên, việc nối dây có thể thông qua một bộ chia hoặc một bộ chuyển mạch. Một bộ chuyển mạch có chi phí cao hơn nhiều so với một bộ chia, nhưng nâng cao hiệu suất của hệ thống một cách đáng kể nhờ chức năng phân vùng xung đột.
 
@@ -6753,32 +6248,6 @@ High Speed Ethernet sử dụng các giao thức chuẩn DHCP (Dynamic Host Cont
 
 <!-- PAGE: 250 -->
 
-## Hình 4.46: Kiến trúc giao thức HSE
-
-**NMA:** Network Management Agent (Điệp viên quản trị mạng)
-
-**VFD:** Virtual Field Device (Thiết bị trường ảo)
-
-**OD:** Object Directory (Thu mục đối tượng)
-
-**SMIB:** System Management Information Base (Cơ sở thông tin quản lý hệ thống)
-
-**NMIB:** Network Management Information Base (Cơ sở thông tin quản trị mạng)
-
-**SMK:** System Management Kernel (Nhân quản trị hệ thống)
-
-**LRE:** LAN Redundancy Entity
-
-**DHCP:** Dynamic Host Control Protocol (Giao thức điều khiển cấp phát địa chỉ động)
-
-**SNTP:** Simple Network Time Protocol (Giao thức thời gian mạng đơn giản)
-
-**SNMP:** Simple Network Management Protocol (Giao thức quản trị mạng đơn giản)
-
-**FBFA:** Function Block Application (Ứng dụng khối chức năng)
-
-**Hình 4.46:** Kiến trúc giao thức HSE
-
 ### Cấu trúc dự phòng
 
 Về cơ bản, giải pháp dự phòng HSE dựa vào các cấu trúc và thành phần Ethernet thông dụng. Cả hai dạng dự phòng - dự phòng mạng và dự phòng thiết bị - đều được hỗ trợ. Một ví dụ cấu hình dự phòng tiêu biểu được minh họa trên Hình 4.47.
@@ -6789,7 +6258,7 @@ Khối chức năng (Function Block, FB) là một khái niệm trọng tâm tro
 
 <!-- TIER3B2_FIG_START: 250 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.46: Kiến trúc giao thức HSE, Chương 4, Trang 250 (trang sách 235).
+1. Định danh & Vị trí: Hình 4.46: Kiến trúc giao thức HSE, Chương 4, Trang PDF 250 (trang sách 235).
 2. Thành phần & Cấu trúc trường/khối: Sơ đồ kiến trúc phân tầng của Foundation Fieldbus HSE (High Speed Ethernet):
    - Cột trái (trên lớp TCP/UDP): khối `NMA VFD` chứa từ trên xuống gồm `OD`, khối nét đứt `SMIB` và khối nét đứt `NMIB`.
    - Hàng trên cùng (từ trái sang phải, bên phải `NMA VFD`): `HSE SMK`, `HSE LRE`, `H1 Interface 1` nối qua `Bridge` tới `H1 Interface N`, `FBAP VFD 1` (chứa `OD`) nối nét đứt tới `FBAP VFD n` (chứa `OD`), và `HSE Management Agent` (góc trên phải).
@@ -6826,10 +6295,11 @@ Tài liệu tham khảo về Ethernet rất phong phú, dưới dạng sách cũ
 
 <!-- TIER3B2_FIG_START: 251 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 4.47: Một cấu hình dự phòng HSE tiêu biểu, Trang 236.
-2. Thành phần & Cấu trúc trường/khối: Thiết bị chủ, Switch A, PLC, Thiết bị liên kết A, Thiết bị liên kết B, Thiết bị dự phòng, Switch B, Phương tiện dự phòng, Các thiết bị H1.
+1. Định danh & Vị trí: Hình 4.47: Một cấu hình dự phòng HSE tiêu biểu, Trang PDF 251 (trang sách 236).
+2. Thành phần & Cấu trúc trường/khối: `Thiết bị chủ` bên trái nối với `Switch A` bằng đường nét liền và nối tới `Switch B` bằng đường nét đứt. `Thiết bị chủ dự phòng` ở phía trên nối xuống `Switch B` bằng đường nét đứt. `PLC` ở giữa nối với `Switch A` và nối qua đường nét đứt tới `Switch B`. `Thiết bị liên kết A` nối `Switch A`; `Thiết bị liên kết B` nối `Switch B` bằng đường nét đứt; hai thiết bị liên kết nối xuống đường bus chung gồm 4 khối `Các thiết bị H1` ở phía dưới. Ba vùng khoanh nét đậm đánh dấu: `Thiết bị chủ dự phòng`, `Thiết bị dự phòng` (`Thiết bị liên kết B`), và `Phương tiện dự phòng` (`Switch B` cùng đường nối dự phòng nét đứt).
+
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Hình minh họa một cấu hình dự phòng HSE tiêu biểu với các thiết bị như thiết bị chủ, PLC, thiết bị liên kết, thiết bị dự phòng, switch và phương tiện dự phòng. Các thiết bị được kết nối qua switch A và B để đảm bảo tính ổn định và an toàn cho mạng lưới.
-4. Thông số & Chú thích nguyên văn: Thiết bị chủ, Switch A, PLC, Thiết bị liên kết A, Thiết bị liên kết B, Thiết bị dự phòng, Switch B, Phương tiện dự phòng, Các thiết bị H1.
+4. Thông số & Chú thích nguyên văn: Thiết bị chủ, Thiết bị chủ dự phòng, Switch A, PLC, Thiết bị liên kết A, Thiết bị liên kết B, Thiết bị dự phòng, Switch B, Phương tiện dự phòng, Các thiết bị H1.
 <!-- TIER3B2_FIG_END: 251 -->
 
 <!-- PAGE: 252 -->
@@ -6905,7 +6375,7 @@ pháp bus hệ thống và bus trường "ăn ý" với nhau, như sẽ trình b
 
 - Lựa chọn thiết bị: Đánh giá hiệu suất làm việc của các thiết bị trên cơ sở thời gian cập nhật dữ liệu vào/ra, độ rung của chu kỳ điều khiển và hiệu suất thực hiện thuật toán điều khiển. Khảo sát các đặc tính truyền thông của các thiết bị như tốc độ truyền, cơ chế giao tiếp, kiểu giao tiếp, chứng chỉ tương thích giao thức.
 
-- Thiết kế cấu trúc mạng: Sử dụng cấu trúc mạng thích hợp như đường trục/dường nhánh, mạch vòng, hình sao hoặc cây, đảm bảo được các yêu cầu về số trạm, tốc độ truyền và khoảng cách truyền.
+- Thiết kế cấu trúc mạng: Sử dụng cấu trúc mạng thích hợp như đường trục/đường nhánh, mạch vòng, hình sao hoặc cây, đảm bảo được các yêu cầu về số trạm, tốc độ truyền và khoảng cách truyền.
 
 - Chọn cấu hình các bộ nguồn cho mạng: Đánh giá và tính toán công suất các bộ nguồn cấp sao cho phù hợp với số trạm, kiểu thiết bị và cáp nối/bộ nối cũng như thỏa mãn các yêu cầu về chống nhiễu, chống cháy nổ.
 
@@ -6937,7 +6407,7 @@ hai cấp là bus hệ thống (bus điều khiển) và bus trường (bus thi�
 
 - Bus hệ thống yêu cầu tốc độ truyền cao hơn nhiều so với bus trường.
 
-- Số lượng trạm ghép nối với bus hệ thống thường ít hơn hơn ở bus trường, chủng loại thiết bị ghép nối với bus hệ thống cũng đồng nhất hơn.
+- Số lượng trạm ghép nối với bus hệ thống thường ít hơn ở bus trường, chủng loại thiết bị ghép nối với bus hệ thống cũng đồng nhất hơn.
 
 - Bus hệ thống đòi hỏi tính năng thời gian thực ít ngắt nghèo hơn bus trường.
 
@@ -7017,9 +6487,9 @@ Kinh nghiệm thực tế cho thấy, người sử dụng thường hay coi nh�
 
 <!-- PAGE: 261 -->
 
-sản có cũng như giá dịch vụ thiết kế, lắp đặt và bảo trì đóng vai trò rất quan trọng trong đầu tư tổng thể và lâu dài.
+sẵn có cũng như giá dịch vụ thiết kế, lắp đặt và bảo trì đóng vai trò rất quan trọng trong đầu tư tổng thể và lâu dài.
 
-Trong hoàn cảnh Việt Nam, việc mua sắm các thiết bị, công cụ phần mềm cũng như các dịch vụ hỗ trợ có nhiều hạn chế, vì vậy yếu tố hiện trạng thị trường, kiến thức và kinh nghiệm sản có ảnh hưởng lớn tới một quyết định. Tuy nhiên, ta cũng cần thận trọng với thói quen và sự ảnh hưởng của nhân mác, cũng như không nên cố giữ những mặc cảm, định kiến về một hệ thống nào. Cũng như bất cứ lĩnh vực nào trong điện tử, tin học, các công nghệ bus trường có những đổi mới, tiến bộ không ngừng. Xu hướng thâm nhập của Ethernet vào cấp điều khiển và cấp chấp hành là một ví dụ tiêu biểu.
+Trong hoàn cảnh Việt Nam, việc mua sắm các thiết bị, công cụ phần mềm cũng như các dịch vụ hỗ trợ có nhiều hạn chế, vì vậy yếu tố hiện trạng thị trường, kiến thức và kinh nghiệm sẵn có ảnh hưởng lớn tới một quyết định. Tuy nhiên, ta cũng cần thận trọng với thói quen và sự ảnh hưởng của nhãn mác, cũng như không nên cố giữ những mặc cảm, định kiến về một hệ thống nào. Cũng như bất cứ lĩnh vực nào trong điện tử, tin học, các công nghệ bus trường có những đổi mới, tiến bộ không ngừng. Xu hướng thâm nhập của Ethernet vào cấp điều khiển và cấp chấp hành là một ví dụ tiêu biểu.
 
 ## 5.3 Một số chuẩn phần mềm tích hợp hệ thống
 
@@ -7045,25 +6515,6 @@ Lưu ý rằng, status cung cấp thông tin về trạng thái của thiết b�
 
 **thông tin cấu hình. Dữ liệu trạng thái cũng không cung cấp thông tin về quá trình được điều khiển cũng như chương trình ứng dụng trên PLC.**
 
-[**Máy tính DKGS**]
-
-Client
-
-[**Hệ thống mạng truyền thông**]
-
-- **Client**
-- **Server**
-
-[**Các thiết bị khác có giao tiếp với PLC**]
-
-[**PLC1**]
-
-[**PLC2**]
-
-- **Máy móc hoặc quá trình kỹ thuật**
-
-**Hình 5.1:** Mô hình giao tiếp mạng theo IEC 61131
-
 Các dịch vụ được liệt kê trong bảng 5.1 dưới đây. Tuy nhiên, một PLC không bắt buộc phải cung cấp tất cả các dịch vụ này. Tên các khối chức năng hoặc hàm tương ứng được liệt kê trong bảng 5.2.
 
 **Bảng 5.1:** Các dịch vụ giao tiếp cho PLC
@@ -7081,10 +6532,16 @@ Các dịch vụ được liệt kê trong bảng 5.1 dưới đây. Tuy nhiên,
 
 <!-- TIER3B2_FIG_START: 262 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 5.1: Mô hình giao tiếp mạng theo IEC 61131, Trang 247.
-2. Thành phần & Cấu trúc trường/khối: Máy tính DKGS (Client), Hệ thống mạng truyền thông (Server), Các thiết bị khác có giao tiếp với PLC (Client), PLC1, PLC2, Máy móc hoặc quá trình kỹ thuật.
-3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Hình minh họa mô hình giao tiếp mạng theo tiêu chuẩn IEC 61131 cho hệ thống PLC. Nó bao gồm máy tính DKGS làm client, hệ thống mạng truyền thông, các thiết bị PLC khác nhau như PLC1 và PLC2 cũng như máy móc hoặc quá trình kỹ thuật là server. Mô hình này cho thấy cấu trúc giao tiếp giữa các thành phần trong hệ thống PLC.
-4. Thông số & Chú thích nguyên văn: Máy tính DKGS, Hệ thống mạng truyền thông, Client, Server, Các thiết bị khác có giao tiếp với PLC, PLC1, PLC2, Máy móc hoặc quá trình kỹ thuật.
+1. Định danh & Vị trí: Hình 5.1: Mô hình giao tiếp mạng theo IEC 61131, Chương 5, Trang PDF 262 (trang sách 247).
+2. Thành phần & Cấu trúc trường/khối: Sơ đồ 3 tầng liên kết theo mô hình Client/Server:
+   - Tầng trên: `Máy tính ĐKGS` nối xuống `Hệ thống mạng truyền thông` với vai trò `Client`.
+   - Tầng giữa: khối nằm ngang `Hệ thống mạng truyền thông`.
+   - Tầng dưới (nối từ `Hệ thống mạng truyền thông` xuống, từ trái sang phải):
+     - `Các thiết bị khác có giao tiếp với PLC` (vai trò `Client`)
+     - `PLC1` (vai trò `Client`, nối xuống `Máy móc hoặc quá trình kỹ thuật`)
+     - `PLC2` (vai trò `Server`, nối xuống `Máy móc hoặc quá trình kỹ thuật`).
+3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: Mô hình giao tiếp mạng theo chuẩn IEC 61131-5 tổ chức trao đổi giữa máy tính ĐKGS, các thiết bị khác và các bộ điều khiển PLC theo quan hệ Client/Server (một PLC có thể đóng vai trò Client như PLC1 hoặc Server như PLC2).
+4. Thông số & Chú thích nguyên văn: "Máy tính ĐKGS (Client)", "Hệ thống mạng truyền thông", "Các thiết bị khác có giao tiếp với PLC (Client)", "PLC1 (Client)", "PLC2 (Server)", "Máy móc hoặc quá trình kỹ thuật"; "Hình 5.1: Mô hình giao tiếp mạng theo IEC 61131".
 <!-- TIER3B2_FIG_END: 262 -->
 
 <!-- PAGE: 263 -->
@@ -7144,7 +6601,7 @@ Dựa trên mô hình đối tượng thành phần (D)COM của hãng Microsoft
 
 <!-- PAGE: 265 -->
 
-$tán mà không bị phụ thuộc vào mạng công nghiệp cụ thể. Trong thời điểm hiện nay, OPC cũng như COM tuy mới được thực hiện trên nền Windows, song đã có nhiều cố gắng để phổ biến sang các hệ điều hành thông dụng khác.
+tán mà không bị phụ thuộc vào mạng công nghiệp cụ thể. Trong thời điểm hiện nay, OPC cũng như COM tuy mới được thực hiện trên nền Windows, song đã có nhiều cố gắng để phổ biến sang các hệ điều hành thông dụng khác.
 
 Chính vì OPC được xây dựng trên cơ sở mô hình thành phần COM, nên có thể sử dụng qua nhiều phương pháp khác nhau, bằng nhiều ngôn ngữ lập trình khác nhau. Để khai thác một cách thật hiệu quả các dịch vụ OPC, người lập trình phải hiểu khá rõ về công nghệ hướng đối tượng và phần mềm thành phần nói chung và COM nói riêng.
 
@@ -7158,7 +6615,7 @@ Với mục đích ban đầu là thay thế cho các dạng phần mềm kết 
 
 - Trao đổi dữ liệu giữa các hệ thống công cụ phần mềm (Data Exchange).
 
-Trong tương lai OPC sẽ hỗ trợ các chức năng khác như an hoàn hệ thống (Security) và điều khiển mẻ (Batch). OPC sử dụng cơ chế COM/COM để cung cấp các dịch vụ truyền thông cho tất cả các ứng dụng hỗ trợ COM. Có thể kể ra hàng loạt các ưu điểm của việc sử dụng OPC như:
+Trong tương lai OPC sẽ hỗ trợ các chức năng khác như an toàn hệ thống (Security) và điều khiển mẻ (Batch). OPC sử dụng cơ chế COM/DCOM để cung cấp các dịch vụ truyền thông cho tất cả các ứng dụng hỗ trợ COM. Có thể kể ra hàng loạt các ưu điểm của việc sử dụng OPC như:
 
 - Cho phép các ứng dụng khai thác, truy nhập dữ liệu theo một cách đơn giản, thống nhất.
 
@@ -7184,15 +6641,9 @@ Như được minh họa trên Hình 5.2, hai kiểu đối tượng thành ph�
 
 <!-- TIER3B2_FIG_START: 266 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 5.2: Kiến trúc sơ lược của OPC, Trang 251.
-2. Thành phần & Cấu trúc trường/khối: 
-   - Visual Basic, VB Scripts,...: Automation Interface
-   - C++, Java, Delphi,...: Custom Interfaces
-   - OPC Server: 
-     * OPC Group
-       + Item
-       + Item
-   - Giao thức riêng: Các thiết bị tự động hóa
+1. Định danh & Vị trí: Hình 5.2: Kiến trúc sơ lược của OPC, Trang PDF 266 (trang sách 251).
+2. Thành phần & Cấu trúc trường/khối: Visual Basic, VB Scripts,... trao đổi hai chiều qua Automation Interface với OPC Server; C++, Java, Delphi,... trao đổi hai chiều qua Custom Interfaces với OPC Server. OPC Server chứa nhiều OPC Group xếp chồng; mỗi nhóm chứa các Item. OPC Server trao đổi hai chiều qua Giao thức riêng với các thiết bị tự động hóa.
+
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
    - Hình minh họa cho kiến trúc OPC với hai thành phần chủ yếu là OPC-Server và OPC-Group. OPC-Server quản lý toàn bộ việc sử dụng và khai thác dữ liệu, trong khi OPC-Group tổ chức các phần tử dữ liệu (Items) thành từng nhóm để tiện cho việc truy nhập. Mỗi item tương ứng với một biến trong quá trình kỹ thuật hay trong thiết bị điều khiển.
 4. Thông số & Chú thích nguyên văn: 
@@ -7209,7 +6660,7 @@ Như được minh họa trên Hình 5.2, hai kiểu đối tượng thành ph�
 
 <!-- PAGE: 267 -->
 
-Chuẩn OPC hiện nay qui định hai kiểu giao diện là Custom Interfaces (OPC Taskforce, 1998b) và Automation Interface (OPC Taskforce, 1998c)¹⁰. Kiểu thứ nhất bao gồm một số giao diện theo mô hình COM thuần túy, còn kiểu thứ hai dựa trên công nghệ mở rộng OLE-Automation. Sự khác nhau giữa hai kiểu giao diện này không nằm ở mô hình đối tượng, ở các ngôn ngữ lập trình hỗ trợ mà cũng còn ở tính năng, hiệu suất sử dụng.
+Chuẩn OPC hiện nay qui định hai kiểu giao diện là Custom Interfaces (OPC Taskforce, 1998b) và Automation Interface (OPC Taskforce, 1998c)¹⁰. Kiểu thứ nhất bao gồm một số giao diện theo mô hình COM thuần túy, còn kiểu thứ hai dựa trên công nghệ mở rộng OLE-Automation. Sự khác nhau giữa hai kiểu giao diện này không những nằm ở mô hình đối tượng, ở các ngôn ngữ lập trình hỗ trợ mà cũng còn ở tính năng, hiệu suất sử dụng.
 
 ## OPC Custom Interfaces
 
@@ -7219,14 +6670,14 @@ Giống như các đối tượng COM khác, hai loại đối tượng thành p
 - **IOPCCommon**: Giao diện chung cho OPC Server.
 - **IOPCServer**: Giao diện cho OPC Server.
 - **IOPCItemProperties**: Giao diện cho các thuộc tính của các mục.
-- **IOPCServerPublicGroups**: Giao diện cho các nhóm công cộng của OPC Server.
-- **IOPCBrowseServerAddressSpace**: Giao diện cho không gian địa chỉ của OPC Server.
-- **IPersistFile**: Giao diện cho lưu trữ dữ liệu.
+- **[IOPCServerPublicGroups]**: Giao diện cho các nhóm công cộng của OPC Server.
+- **[IOPCBrowseServerAddressSpace]**: Giao diện cho không gian địa chỉ của OPC Server.
+- **[IPersistFile]**: Giao diện cho lưu trữ dữ liệu.
 - **IConnectionPointContainer**: Giao diện cho điểm kết nối.
 
 - **IOPCItemMgt**: Giao diện quản lý các mục.
 - **IOPCGroupStateMgt**: Giao diện quản lý trạng thái nhóm.
-- **IOPCPublicGroupStateMgt**: Giao diện quản lý trạng thái nhóm công cộng.
+- **[IOPCPublicGroupStateMgt]**: Giao diện quản lý trạng thái nhóm công cộng.
 - **IOPCSyncIO**: Giao diện cho I/O đồng bộ.
 - **IOPCAsyncIO2**: Giao diện cho I/O không đồng bộ.
 - **IConnectionPointContainer**: Giao diện cho điểm kết nối.
@@ -7239,24 +6690,11 @@ Sử dụng OPC Custom Interfaces cho phép truy nhập dữ liệu với hiệu
 
 <!-- TIER3B2_FIG_START: 267 -->
 [HÌNH VẼ ĐƯỢC VĂN BẢN HÓA]
-1. Định danh & Vị trí: Hình 5.3: OPC Custom Interfaces, Trang 252.
+1. Định danh & Vị trí: Hình 5.3: OPC Custom Interfaces, Trang PDF 267 (trang sách 252).
 2. Thành phần & Cấu trúc trường/khối: 
-   - IUnknown
-   - OPC Server
-     * IOPCCommon
-     * IOPCServer
-     * IOPCItemProperties
-     * [IOPCServerPublicGroups]
-     * [IOPCBrowseServerAddressSpace]
-     * [IPersistFile]
-     * IConnectionPointContainer
-   - OPC Group
-     * IOPCItemMgt
-     * IOPCGroupStateMgt
-     * [IOPCPublicGroupStateMgt]
-     * IOPCSyncIO
-     * IOPCAsyncIO2
-     * IConnectionPointContainer
+   - OPC Server: IUnknown, IOPCCommon, IOPCServer, IOPCItemProperties, [IOPCServerPublicGroups], [IOPCBrowseServerAddressSpace], [IPersistFile], IConnectionPointContainer.
+   - OPC Group: IUnknown, IOPCItemMgt, IOPCGroupStateMgt, [IOPCPublicGroupStateMgt], IOPCSyncIO, IOPCAsyncIO2, IConnectionPointContainer.
+
 3. Nguyên lý hoạt động / Ý nghĩa kỹ thuật: 
    Hình minh họa các giao diện của OPC Custom Interfaces, bao gồm OPC Server và OPC Group, cho thấy cấu trúc và các giao diện tương ứng với chúng.
 4. Thông số & Chú thích nguyên văn: 
@@ -7317,6 +6755,9 @@ khác nhau, dưới dạng sách hoặc thông tin trên Internet, trong tài li
 <!-- PAGE: 270 -->
 
 ## Danh mục thuật ngữ
+
+| Thuật ngữ (Cột 1) | Thuật ngữ (Cột 2) |
+| --- | --- |
 | AFP (Alternate Flanks Pulse), 79, 209 | Dịch vụ truyền thông, 33 |
 | AS-I (Actuator Sensor Interface), 203 | DNS (Domain Name Service), 48 |
 | AWG (American Wire Gauge), 105 | DTE (Data Terminal Equipment), 81 |
@@ -7325,21 +6766,30 @@ khác nhau, dưới dạng sách hoặc thông tin trên Internet, trong tài li
 | Bit Stuffing, 75 | FDDI (Fibre Distributed Data Interface), 30 |
 | Bridge, 128 | FDL (Fieldbus Data Link), 136, 140 |
 | Bus hệ thống, 7 | FMS (Fieldbus Message Specification), 51, 136, 144, 213, 219 |
-| Bus thiết bị, 6 | CAN (Controller Area Network), 161, 173 |
-| Bus trường, 6 | Cáp quang, 107 |
-| Cấu trúc bus, 27 | Cấu trúc cây, 32, 33 |
-| Cấu trúc hình sao, 31, 32 | Cấu trúc mạch vòng, 29 |
-| Cấu trúc mạng, 26 | Communication processor, 115 |
-| CRC (Cyclic Redundancy Check), 187, 190 | CSMA/CA (Carrier Sense Multiple Access with Collision Avoidance), 65 |
-| CSMA/CD (Carrier Sense Multiple Access with Collision Detection), 62 | Chế độ truyền tải, 20 |
-| Chuẩn truyền dẫn, 81 | Daisy-chain, 27 |
-| DCE (Data Communication Equipment), 81 | DeviceNet, 174 |
-| LLC (Logical Link Control), 45 | Mã hóa bit, 76 |
+| Bus thiết bị, 6 | FSK (Frequency Shift Keying), 80 |
+| Bus trường, 6 | FTP (File Transfer Protocol), 36, 48 |
+| CAN (Controller Area Network), 161, 173 | Gateway, 130 |
+| Cáp quang, 107 | Giao thức, 35 |
+| Cấu trúc bus, 27 | HDLC (High Level Data-link Control), 36 |
+| Cấu trúc cây, 32, 33 | Hiệu suất sử dụng đường truyền, 55 |
+| Cấu trúc hình sao, 31, 32 | Hiệu suất truyền dữ liệu, 69, 70 |
+| Cấu trúc mạch vòng, 29 | IEC 1158-2, 98 |
+| Cấu trúc mạng, 26 | IEC 61131-5, 246 |
+| Communication processor, 115 | Interbus-S, 193 |
+| CRC (Cyclic Redundancy Check), 187, 190 | Kiến trúc giao thức, 33, 39, 48, 135, 158, 161, 193, 194, 204, 212, 213, 224, 234, 235 |
+| CSMA/CA (Carrier Sense Multiple Access with Collision Avoidance), 65 | Khoảng cách Hamming, 68 |
+| CSMA/CD (Carrier Sense Multiple Access with Collision Detection), 62 | Liên kết, 26 |
+| Chế độ truyền tải, 20 | Liên kết điểm-điểm (point-to-point), 26 |
+| Chuẩn truyền dẫn, 81 | Liên kết điểm-nhiều điểm (multi-drop), 26 |
+| Daisy-chain, 27 | Liên kết nhiều điểm (multipoint), 27 |
+| DCE (Data Communication Equipment), 81 | LLC (Logical Link Control), 45 |
+| DeviceNet, 174 | Mã hóa bit, 76 |
 
 <!-- PAGE: 271 -->
 
-| MAC (Medium Access Control), 45 | SNMP (Simple Network Management Protocol), 48 |
+| Thuật ngữ (Cột 1) | Thuật ngữ (Cột 2) |
 | --- | --- |
+| MAC (Medium Access Control), 45 | SNMP (Simple Network Management Protocol), 48 |
 | Manchester, 79 | STP (Shielded Twisted Pair), 104, 105 |
 | MAP (Manufacturing Automation Protocol), 50 | TCP/IP (Transmission Control Protocol/Internet Protocol), 48 |
 | MMS (Manufacturing Message Specification), 36, 50, 125, 144 | TDMA (Time Division Multiple Access), 59, 196 |
@@ -7347,7 +6797,7 @@ khác nhau, dưới dạng sách hoặc thông tin trên Internet, trong tài li
 | Modbus Plus, 190 | Tỉ lệ lỗi còn lại, 68 |
 | Module giao diện mạng, 115 | Tính năng thời gian thực, 19 |
 | Mô hình lớp, 38 | Token Bus, 60 |
-| MPS (Manufactoring Periodic/aperiodic Services), 51 | Token Passing, 60 |
+| MPS (Manufacturing Periodic/aperiodic Services), 51 | Token Passing, 60 |
 | MTBF (Mean Time Between Failures), 68 | Token Ring, 60 |
 | Multi-Master, 61, 62, 139, 140, 144, 151 | Topology, 26 |
 | NRZ (Non-Return To Zero), 78 | Thông tin đồng bộ nhịp, 77 |
@@ -7359,7 +6809,7 @@ khác nhau, dưới dạng sách hoặc thông tin trên Internet, trong tài li
 | Process Field Bus (PROFIBUS), 134 | Truyền dẫn chênh lệch đối xứng, 83 |
 | PROFIBUS-DP, 150 | Truyền dẫn không đối xứng, 82 |
 | PROFIBUS-FMS, 144 | Truyền đồng bộ, 22 |
-| PROFIBUS-PA, 157 | Truyền hai chiều bán đoạn (half-duplex), 23 |
+| PROFIBUS-PA, 157 | Truyền hai chiều gián đoạn (half-duplex), 23 |
 | Protocol (giao thức), 35 | Truyền hai chiều toàn phần (duplex), 24 |
 | Phương thức truyền dẫn tín hiệu, 82 | Truyền không đồng bộ, 22 |
 | RAC (Remote Access Control), 51 | Truyền một chiều (simplex), 23 |
@@ -7370,4 +6820,4 @@ khác nhau, dưới dạng sách hoặc thông tin trên Internet, trong tài li
 | RS-485, 91 | UDP (User Data Protocol), 49 |
 | RZ (Return to Zero), 79 | UTP (Unshielded Twisted Pair), 104, 105 |
 | SMTP (Simple Mail Transfer Protocol), 48 | Vô tuyến, 111 |
-| Xử lý giao thức, 35, 38 | — |
+| | Xử lý giao thức, 35, 38 |

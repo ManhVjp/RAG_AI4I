@@ -98,7 +98,7 @@
       "din 19 244",
       "ft2"
     ],
-    "content": "Tỉ lệ bit lỗi xấu nhất là p = 0,5 (KHÔNG phải p = 1, vì nếu p = 1 chỉ cần đảo toàn bộ bit). Thời gian trung bình giữa 2 lần lỗi: T_MTBF = n / (v * R). Khoảng cách Hamming HD = k + 1 (số bit lỗi tối thiểu không chắc chắn phát hiện được; phát hiện chắc chắn k bit lỗi). Parity 1 chiều có HD = 2; Parity 2 chiều có HD = 4; bus trường thông dụng HD = 4, độ tin cậy rất cao HD = 6. Hiệu suất truyền dữ liệu E = m * (1 - p)^n / n. Chuẩn DIN 19 244 lớp FT2 dùng mã (8i+8, 8i), G = 11100101, HD = 4. Nhồi bit (Bit Stuffing, n = 5 ở CAN/HDLC): sau 5 bit 1 liên tiếp chèn 1 bit 0."
+    "content": "Tỉ lệ bit lỗi xấu nhất là p = 0,5 (KHÔNG phải p = 1, vì nếu p = 1 chỉ cần đảo toàn bộ bit). Thời gian trung bình giữa 2 lần lỗi: T_MTBF = n / (v * R). Khoảng cách Hamming HD = k + 1 (số bit lỗi tối thiểu không chắc chắn phát hiện được; phát hiện chắc chắn k bit lỗi). Parity 1 chiều có HD = 2; Parity 2 chiều có HD = 4; bus trường thông dụng HD = 4, độ tin cậy rất cao HD = 6. Hiệu suất truyền dữ liệu E = m * (1 - p)^n / n. Chuẩn DIN 19 244 lớp FT2 dùng mã (8i+8, 8i), G = 11100101, HD = 4. Nhồi bit (Bit Stuffing, Trang 90-91): nguyên tắc chung/HDLC chèn 1 bit 0 sau n=5 bit 1 liên tiếp; riêng ở mạng CAN (Trang 184-185) nhồi 1 bit nghịch đảo sau 5 bit liên tiếp giống nhau (0 hoặc 1)."
   },
   {
     "card_id": "card_bit_coding_comparison",
@@ -172,7 +172,7 @@
       "stp",
       "utp"
     ],
-    "content": "Kênh không nhiễu (Nyquist, Trang 117): C_max = 2 * H * log2(X) (với nhị phân X=2 -> 2H). Kênh có nhiễu (Shannon, Trang 118): C_max = H * log2(1 + S/N). Cáp đôi dây xoắn: trở đặc tính 120Ω; STP tốc độ 1..10 Mbit/s (Siemens PROFIBUS tới 12 Mbit/s); UTP trong MCN hạn chế ở 167 kbit/s và 200m. Cáp đồng trục: dải cơ sở 50Ω (dữ liệu), dải rộng 75Ω (tương tự). Cáp quang chỉ hỗ trợ điểm-điểm (hình sao/vòng tích cực); phản xạ toàn phần alpha >= arctan(n1/n2), sin(phi) = sqrt(n1^2 - n2^2). LƯU Ý BOOK-OVER-WORLD Bảng 3.2 (Trang 125): Sợi đa chế độ (Hệ số bước: lõi 50μm/vỏ 250μm, 100MHz; Hệ số dốc: vỏ 125μm, 1GHz; LED/PIN hoặc APD; ~1 Gbit/s*km) sách ghi Giá thành = Cao; Sợi đơn chế độ (lõi 9μm/vỏ 125μm, 100GHz, Điôt laze/APD, ~100 Gbit/s*km) sách ghi Giá thành = Thấp."
+    "content": "Kênh không nhiễu (Nyquist, Trang 117): C_max = 2 * H * log2(X) (với nhị phân X=2 -> 2H). Kênh có nhiễu (Shannon, Trang 118): C_max = H * log2(1 + S/N). Cáp đôi dây xoắn: trở đặc tính 120Ω; STP tốc độ 1..10 Mbit/s (Siemens PROFIBUS tới 12 Mbit/s); UTP trong MCN hạn chế ở 167 kbit/s và 200m. Cáp đồng trục: dải cơ sở 50Ω (dữ liệu), dải rộng 75Ω (tương tự). Cáp quang chỉ hỗ trợ điểm-điểm (hình sao/vòng tích cực); phản xạ toàn phần alpha >= arctan(n1/n2), sin(phi) = sqrt(n1^2 - n2^2). LƯU Ý BOOK-OVER-WORLD Bảng 3.2 (Trang 125): Sợi đa chế độ (Hệ số bước: lõi 50μm/vỏ 250μm, 100MHz; Hệ số dốc: lõi 50μm/vỏ 125μm, 1GHz; LED/PIN hoặc APD; ~1 Gbit/s*km) sách ghi Giá thành = Cao; Sợi đơn chế độ (lõi 9μm/vỏ 125μm, 100GHz, Điôt laze/APD, ~100 Gbit/s*km) sách ghi Giá thành = Thấp."
   },
   {
     "card_id": "card_network_interconnect_devices",
@@ -277,13 +277,12 @@
       "devicenet",
       "mac-id",
       "64 nút",
-      "cáp 5 dây",
       "explicit messaging",
       "nhóm 1",
       "nhóm 2",
       "odva"
     ],
-    "content": "DeviceNet (Trang 189-196) xây dựng trên lớp 1 & 2 của CAN (chỉ dùng ID 11 bit), dùng cáp 5 dây (2 dây tín hiệu + 2 dây nguồn 24V DC + 1 dây bọc). Hỗ trợ tối đa 64 trạm (MAC-ID 0..63), 3 tốc độ: 125 kbit/s (500m), 250 kbit/s (250m), 500 kbit/s (100m). Lớp ứng dụng theo mô hình hướng đối tượng (Class ID, Instance ID, Attribute ID, Service Code). Định danh CAN 11 bit được chia thành 4 nhóm thông báo (Nhóm 1 ưu tiên cao nhất, Nhóm 2 cho Master/Slave, Nhóm 3 thông báo rõ ràng/Explicit Messaging, Nhóm 4 dự trữ bảo trì)."
+    "content": "DeviceNet (Trang 189-196) do Allen-Bradley phát triển dựa trên lớp 1 & 2 của CAN (chỉ dùng khung chuẩn ID 11 bit), quản lý bởi ODVA (dự thảo IEC 62026-3). Cấu trúc đường trục/đường nhánh (nhánh < 6m), hỗ trợ tối đa 64 trạm (MAC-ID 0..63), 3 tốc độ: 125 kbit/s (500m), 250 kbit/s (250m), 500 kbit/s (100m). Hoạt động theo mô hình nhà sản xuất/người tiêu dùng (Producer/Consumer), hỗ trợ cả chủ/tớ (Master/Slave) và tay đôi (Peer-to-Peer). Lớp ứng dụng theo mô hình hướng đối tượng (Object Class Identifier 1..65535, Instance Number 0..65535, Attribute Number 1..255). Mã căn cước 11 bit chia thành 4 nhóm thông báo (Bảng 4.5: Nhóm 1: 000-3FF, Nhóm 2: 400-5FF, Nhóm 3: 600-7BF, Nhóm 4: 70C-7EF theo bản in gốc, 7F0-7FF không hợp lệ)."
   },
   {
     "card_id": "card_modbus_rtu_ascii_plus",
@@ -304,7 +303,7 @@
       "crc-16",
       "247"
     ],
-    "content": "Modbus (Trang 197-206) hoạt động theo cơ chế Master/Slave (1 Master duy nhất; địa chỉ Slave 1-247, địa chỉ 0 là gửi đồng loạt không cần đáp ứng). Chế độ ASCII (Trang 200-201): bắt đầu bằng dấu ':' (3AH), kết thúc bằng CR LF (0DH 0AH), mỗi byte gửi thành 2 ký tự ASCII (ký tự khung 10 bit: 1 start + 7 data + 1 parity + 1 stop, hoặc 2 stop nếu không parity), khoảng cách giữa 2 ký tự cho phép tới 1 giây, kiểm lỗi LRC (8 bit). Chế độ RTU (Trang 200, 202): mã nhị phân (ký tự khung 11 bit: 1 start + 8 data + 1 parity + 1 stop), mật độ thông tin cao hơn ASCII, bắt đầu và kết thúc khung bằng khoảng lặng tối thiểu 3,5 lần thời gian truyền 1 ký tự (t3.5), khoảng cách giữa 2 ký tự liên tiếp không quá 1,5 lần thời gian truyền 1 ký tự (t1.5), kiểm lỗi CRC-16 (16 bit). Modbus Plus (Trang 205-206): tốc độ 1 Mbit/s, tối đa 64 nút/đoạn, truy nhập Token Passing."
+    "content": "Modbus (Trang 197-206) hoạt động theo cơ chế Master/Slave (1 Master duy nhất; địa chỉ Slave 1-247, địa chỉ 0 là gửi đồng loạt không cần đáp ứng). Chế độ ASCII (Trang 200-201): bắt đầu bằng dấu ':' (3AH), kết thúc bằng CR LF (0DH 0AH), mỗi byte gửi thành 2 ký tự ASCII (ký tự khung 10 bit: 1 start + 7 data + 1 parity + 1 stop, hoặc 2 stop nếu không parity), khoảng cách giữa 2 ký tự cho phép tới 1 giây, kiểm lỗi LRC (8 bit). Chế độ RTU (Trang 200, 202): mã nhị phân (ký tự khung 11 bit: 1 start + 8 data + 1 parity + 1 stop), mật độ thông tin cao hơn ASCII, bắt đầu và kết thúc khung bằng khoảng lặng tối thiểu 3,5 lần thời gian truyền 1 ký tự (t3.5), khoảng cách giữa 2 ký tự liên tiếp không quá 1,5 lần thời gian truyền 1 ký tự (t1.5), kiểm lỗi CRC-16 (16 bit). Modbus Plus (Trang 205-206): dùng đôi dây xoắn và chuẩn RS-485, chiều dài cáp tối đa 500m không bộ lặp, tốc độ lên tới 1 Mbit/s, truy nhập Token-Passing."
   },
   {
     "card_id": "card_interbus_shift_register",
@@ -320,11 +319,11 @@
       "500 kbit/s",
       "512"
     ],
-    "content": "INTERBUS (Trang 208-216) chỉ dùng các lớp 1, 2 và 7 (PMS — tập con MMS). Sử dụng cấu trúc mạch vòng tích cực phân cấp (remote bus nối bằng RS-485 điểm-điểm, chiều dài tối đa giữa 2 trạm 400m, tổng tới 12,8 km; tối đa 512 thiết bị), tự động định địa chỉ theo thứ tự vật lý. Nguyên tắc hoạt động giống một thanh ghi dịch lớn khép kín: trạm chủ phát một khung tổng hợp (summation frame) mang toàn bộ dữ liệu ra đi qua từng trạm và đồng thời đẩy dữ liệu vào của các trạm quay về trạm chủ trong cùng một vòng, đảm bảo hiệu suất và tính thời gian thực rất cao. Tốc độ tiêu chuẩn 500 kbit/s (mở rộng 2 Mbit/s)."
+    "content": "INTERBUS (Trang 208-216) chỉ dùng các lớp 1, 2 và 7 (PMS — tập con MMS). Sử dụng cấu trúc mạch vòng tích cực phân cấp (remote bus nối bằng RS-485 điểm-điểm, chiều dài tối đa giữa 2 trạm 400m, tổng tới 13 km; tối đa 256 trạm), tự động định địa chỉ theo thứ tự vật lý. Nguyên tắc hoạt động giống một thanh ghi dịch lớn khép kín: trạm chủ phát một khung tổng hợp (summation frame) mang toàn bộ dữ liệu ra đi qua từng trạm và đồng thời đẩy dữ liệu vào của các trạm quay về trạm chủ trong cùng một vòng, đảm bảo hiệu suất và tính thời gian thực rất cao. Tốc độ tiêu chuẩn 500 kbit/s."
   },
   {
     "card_id": "card_asi_apm_cycle",
-    "topic": "AS-i: Cáp 2 dây vàng đồng tải nguồn, mã hóa APM và chu kỳ 5ms",
+    "topic": "AS-i: Cáp 2 dây đồng tải nguồn, mã hóa APM và chu kỳ 5ms",
     "chapter": 4,
     "page": 222,
     "triggers": [
@@ -335,7 +334,6 @@
       "167 kbit/s",
       "31 slave",
       "31 trạm",
-      "62 slave",
       "5 ms",
       "5ms",
       "14 bit",
@@ -344,7 +342,7 @@
       "trạm chủ",
       "trạm tớ"
     ],
-    "content": "AS-i (Actuator-Sensor Interface, Trang 218-226) là bus cấp thấp nhất ghép nối cảm biến và cơ cấu chấp hành nhị phân. Dùng cáp dẹt 2 dây không bọc màu vàng đồng tải dữ liệu và nguồn 24-30V DC, cấu trúc tự do (đường thẳng, cây, sao) không cần trở đầu cuối, tổng chiều dài tối đa 100m (tới 300m với bộ lặp/mở rộng). Tốc độ cố định 167 kbit/s, mã hóa APM (Alternating Pulse Modulation) dạng xung sin xoay chiều chống nhiễu và triệt tiêu dòng một chiều. Master/Slave hỏi tuần tự tối đa 31 trạm tớ chuẩn (tối đa 124 cảm biến + 124 cơ cấu chấp hành, mỗi trạm 4 bit vào/4 bit ra; bản mở rộng v2.1 hỗ trợ 62 slave), chu kỳ quét tối đa 5 ms. Lệnh gọi của trạm chủ dài 14 bit, trả lời của trạm tớ dài 7 bit."
+    "content": "AS-i (Actuator-Sensor Interface, Trang 218-226) là bus cấp thấp nhất ghép nối cảm biến và cơ cấu chấp hành số. Qui định 2 loại cáp 2 dây: cáp tròn thông thường và cáp dẹt đặc biệt (đường kính lõi dây 1,5 mm, đồng tải dữ liệu và nguồn 24V DC, dòng tối thiểu 2A; các sản phẩm mới cho phép 6-8A). Cấu trúc tự do (đường thẳng, cây, sao) không cần trở đầu cuối, tổng chiều dài cáp tối đa 100m (khoảng cách lớn hơn cần bộ lặp repeater hoặc bộ mở rộng extender). Tốc độ cố định 167 kbit/s (thời gian bit 6 μs), mã hóa APM (Alternate Pulse Modulation — kết hợp AFP và Manchester) chống nhiễu và triệt tiêu dòng một chiều. Master/Slave hỏi tuần tự tối đa 31 trạm tớ (tối đa 124 kênh vào số và 124 kênh ra số, mỗi trạm tối đa 4 thiết bị), chu kỳ quét tối đa 5 ms (thực tế 33 bức điện x 25 bit x 6 μs = 4,95 ms). Lệnh gọi của trạm chủ dài 14 bit (9 loại lệnh), trả lời của trạm tớ dài 7 bit."
   },
   {
     "card_id": "card_foundation_fieldbus_las",
@@ -363,7 +361,7 @@
       "khối chức năng",
       "vfd"
     ],
-    "content": "Foundation Fieldbus (Trang 227-238, 249-251) gồm H1 (31,25 kbit/s trên IEC 1158-2 MBP, đồng tải nguồn & an toàn cháy nổ) và HSE (High Speed Ethernet 100 Mbit/s trên Fast Ethernet + TCP/UDP/IP, hỗ trợ dự phòng). Kiến trúc H1 gồm Lớp vật lý + Ngăn truyền thông (DLL, FAS, FMS) + Lớp sử dụng (User Layer chuẩn hóa các Khối chức năng như AI, AO, DI, DO, PID cho điều khiển phân tán ngay tại thiết bị trường). Trên H1, trạm LAS (Link Active Scheduler) điều phối 2 cơ chế giao tiếp: (1) Tuần hoàn theo lịch (Publisher/Subscriber) bằng lệnh CD (Compel Data) gửi cho trạm xuất bản để phát đồng loạt tới các trạm đăng ký; (2) Không tuần hoàn (Client/Server, cảnh báo) bằng lệnh PT (Pass Token) cấp quyền tạm thời giữa các khoảng lịch."
+    "content": "Foundation Fieldbus (Trang 227-238, 249-251) gồm H1 (31,25 kbit/s trên IEC 1158-2 MBP, đồng tải nguồn & an toàn cháy nổ) và HSE (High Speed Ethernet 100 Mbit/s trên Fast Ethernet + TCP/UDP/IP, hỗ trợ dự phòng). Kiến trúc H1 gồm Lớp vật lý + Ngăn truyền thông (DLL, FAS, FMS) + Lớp sử dụng (User Layer chuẩn hóa các Khối chức năng như AI, AO, DI, DO, PID cho điều khiển phân tán ngay tại thiết bị trường). Trên H1, trạm LAS (Link Active Scheduler) điều phối 2 cơ chế giao tiếp: (1) Tuần hoàn theo lịch (Publisher/Subscriber) bằng lệnh CD (Compel Data) gửi cho trạm xuất bản để phát đồng loạt tới các trạm đăng ký; (2) Không tuần hoàn (Client/Server, cảnh báo) bằng lệnh PT (Pass Token) cấp quyền tạm thời giữa các khoảng lịch. H1 hỗ trợ tối đa 32 trạm/đoạn, tối đa 4 bộ lặp (tổng 9500m, 240 trạm), nguồn 9-32V DC; ngoài 3 khối cơ bản còn có Link Objects, Trend Objects, Alert Objects và View Objects."
   },
   {
     "card_id": "card_ethernet_iec61131_opc",
@@ -383,6 +381,6 @@
       "opc item",
       "custom interface"
     ],
-    "content": "Ethernet/IEEE 802.3 (Trang 239-248) định nghĩa lớp vật lý và lớp MAC; khung MAC gồm Preamble 7 byte (55H) + SFD 1 byte (D5H) + DA 6 byte + SA 6 byte + Length/Type 2 byte + Data 46-1500 byte + FCS 4 byte (CRC-32). Ethernet chuyển mạch (Switch full-duplex) loại bỏ xung đột CSMA/CD, cải thiện mạnh tính thời gian thực. Chương 5 (Trang 261-267): Chuẩn IEC 61131-5 quy định các khối chức năng giao tiếp chuẩn cho PLC (như READ, WRITE, USEND, URCV, STATUS...). OPC (OLE for Process Control) dựa trên công nghệ Microsoft COM/DCOM gồm 3 đối tượng phân cấp: OPC Server -> OPC Group -> OPC Item, cung cấp hai loại giao diện là Custom Interface (cho C/C++, hiệu suất cao) và Automation Interface (cho Visual Basic/Script)."
+    "content": "Ethernet/IEEE 802.3 (Trang 239-248) định nghĩa lớp vật lý và lớp MAC; khung MAC gồm Preamble 7 byte (55H) + SFD 1 byte (D5H) + DA 2/6 byte + SA 2/6 byte (10BASEX dùng 6 byte) + Length/Type 2 byte + (Data+PAD) 46-1500 byte + FCS 4 byte (CRC-32). Lưu ý 10BASE2 dài tối đa 200m (30 trạm theo Bảng 4.10). Thuật toán BEB chọn chờ 0..2^i-1 khe (sau 10 lần giữ tối đa 1023, sau 16 lần báo lỗi). Ethernet chuyển mạch (Switch full-duplex) loại bỏ xung đột CSMA/CD, cải thiện mạnh tính thời gian thực. Chương 5 (Trang 261-267): Chuẩn IEC 61131-5 quy định các khối chức năng giao tiếp chuẩn cho PLC (như READ, WRITE, USEND, URCV, STATUS...). OPC (OLE for Process Control) dựa trên công nghệ Microsoft COM/DCOM gồm 3 đối tượng phân cấp: OPC Server -> OPC Group -> OPC Item, cung cấp hai loại giao diện là Custom Interface (cho C/C++, hiệu suất cao) và Automation Interface (cho Visual Basic/Script)."
   }
 ]

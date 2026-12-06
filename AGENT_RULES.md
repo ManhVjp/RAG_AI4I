@@ -1,6 +1,6 @@
 # AGENT_RULES.md — QUY TẮC BẮT BUỘC HỆ THỐNG RAG AI4INDUSTRY CHALLENGE 2026
 
-> **[QUAN TRỌNG] Luôn áp dụng đồng thời và ưu tiên ghi đè theo [AGENT_RULES_PATCH.md](file:///D:/RAG_AI4I/AGENT_RULES_PATCH.md) (v2.1).**
+> **[QUAN TRỌNG] Luôn áp dụng đồng thời và ưu tiên ghi đè theo [AGENT_RULES_PATCH.md](AGENT_RULES_PATCH.md) (v2.3).**
 
 Tài liệu này khóa cứng **7 luật bất biến** cho toàn bộ quá trình phát triển, đóng gói và vận hành hệ thống RAG tranh Giải Nhất cuộc thi **AI4Industry Challenge 2026** (Trường CNTT&TT – ĐHCN Hà Nội). Mọi bước triển khai về sau tuyệt đối không được vi phạm.
 
@@ -25,7 +25,7 @@ Tài liệu này khóa cứng **7 luật bất biến** cho toàn bộ quá trì
 - **Bộ mô hình chốt (100% Apache 2.0 / MIT, tổng ~5.20B):**
   - Embedding: `Qwen/Qwen3-Embedding-0.6B` (~0.60B)
   - Reranker: `Qwen/Qwen3-Reranker-0.6B` (~0.60B)
-  - LLM: `Qwen/Qwen3-4B` (~4.00B)
+  - LLM: `Qwen/Qwen3-4B-Instruct-2507` (~4.00B)
   - Lexical + Rules + Python Sandbox: `0B`
 
 ## 4. 100% Offline & Zero CDN

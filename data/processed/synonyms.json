@@ -66,7 +66,6 @@
   ],
   "chặn tin cậy": [
     "fail-safe biasing",
-    "chặn tín cận",
     "thiên áp"
   ],
   "cáp đôi dây xoắn": [
@@ -215,11 +214,13 @@
   "bit trội": [
     "dominant",
     "bit 0",
-    "lấn át"
+    "lấn át",
+    "mức trội"
   ],
   "bit lặn": [
     "recessive",
-    "bit 1"
+    "bit 1",
+    "mức lặn"
   ],
   "phân xử bit": [
     "bit arbitration",
@@ -281,7 +282,9 @@
   "mã định danh": [
     "identifier",
     "id",
-    "mac-id"
+    "mac-id",
+    "mã căn cước",
+    "căn cước"
   ],
   "trạm tích cực": [
     "active station",

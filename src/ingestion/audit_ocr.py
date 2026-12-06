@@ -23,7 +23,7 @@ CONFUSION_PATTERNS = [
         "l_or_I_vs_1",
         re.compile(r"\b[lI]\d+\s*(?:m|km|ms|us|μs|kbps|Mbps|kbit/s|Mbit/s|bit|byte)\b"),
     ),
-    ("broken_unit", re.compile(r"\b\d+\s*(?:ps|Q|W)\b")),
+    ("broken_unit", re.compile(r"\b\d+\s*(?:ps|Q)\b")),
 ]
 OBJECT_PATTERNS = {
     "Bang": re.compile(r"\b(?:Bảng|BẢNG)\s+\d+(?:\.\d+)?"),
@@ -148,6 +148,8 @@ def audit_and_clean(
 
 
 def main() -> int:
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     parser = argparse.ArgumentParser(description="Kiểm toán OCR Tầng 2.")
     parser.add_argument("--input", type=Path, default=None, help="Đường dẫn file đầu vào tùy chọn.")
     parser.add_argument("--from-raw", action="store_true", help="Ép đọc lại từ raw_ocr.md.")

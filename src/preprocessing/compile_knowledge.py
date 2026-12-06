@@ -531,6 +531,9 @@ def _split_prose_into_chunks(
             p_e = max(prev["page_end"], max(x[1] for x in cur_paras))
             extra_txt = "\n\n".join(x[2] for x in cur_paras)
             prev["page_end"] = p_e
+            new_lbl = f"Trang {prev['page_start']}" if prev["page_start"] == p_e else f"Trang {prev['page_start']}-{p_e}"
+            prev["search_text"] = re.sub(r"\|\s*Trang\s+\d+(?:-\d+)?\]", f"| {new_lbl}]", prev["search_text"], count=1)
+            prev["kv_context_text"] = re.sub(r"\|\s*Trang\s+\d+(?:-\d+)?\]", f"| {new_lbl}]", prev["kv_context_text"], count=1)
             prev["search_text"] = normalize_nfc(prev["search_text"] + " " + extra_txt)
             prev["kv_context_text"] = _nfc_multiline(prev["kv_context_text"] + "\n\n" + extra_txt)
         else:
@@ -624,7 +627,7 @@ def _extract_section_chunks(sec: dict[str, Any]) -> list[dict[str, Any]]:
             s = ln.strip()
             if not s:
                 continue
-            if CAPTION_RE.match(s):
+            if CAPTION_RE.match(s) and len(s) <= 120:
                 return _clean_title(s)
         # Ưu tiên 2: dòng chú thích "Hình X.Y" hoặc "Bảng X.Y" ngay sau bảng (trong 4 dòng kế tiếp)
         checked = 0
@@ -633,7 +636,7 @@ def _extract_section_chunks(sec: dict[str, Any]) -> list[dict[str, Any]]:
             if not s or INTERNAL_COMMENT_RE.match(s):
                 continue
             checked += 1
-            if CAPTION_RE.match(s):
+            if CAPTION_RE.match(s) and len(s) <= 120:
                 return _clean_title(s)
             if checked >= 2:
                 break

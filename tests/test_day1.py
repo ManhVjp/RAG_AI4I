@@ -19,10 +19,30 @@ def test_tokenize_tech_vi_preserves_codes_and_nfc() -> None:
         "độ",
         "31.25",
         "kbit/s",
+        "kbit",
+        "s",
         "trên",
         "profibus-dp",
         "can",
         "2.0a",
+    ]
+    # Vietnamese decimal comma normalization and multi-speed slash sub-tokens
+    assert tokenize_tech_vi("Tốc độ 31,25 kbit/s hoặc 3000/6000/12000 trên mạng truyền thông") == [
+        "tốc",
+        "độ",
+        "31.25",
+        "kbit/s",
+        "kbit",
+        "s",
+        "hoặc",
+        "3000/6000/12000",
+        "3000",
+        "6000",
+        "12000",
+        "trên",
+        "mạng",
+        "truyền",
+        "thông",
     ]
     # NFD vs NFC equivalence
     nfd_sample = unicodedata.normalize("NFD", sample)
