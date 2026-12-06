@@ -69,6 +69,7 @@ routing:
   rerank_min_margin: 0.10
   semantic_guard_cosine: 0.985
   fast_path_max_tokens: 1
+  logprobs: 20
   deep_path_max_tokens: 180
   temperature: 0.0
   request_timeout_sec: 80

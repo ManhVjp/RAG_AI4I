@@ -1,4 +1,4 @@
-﻿"""src/indexing/build_index.py — Tạo bộ chỉ mục lai đồng bộ (vectors.pt BF16, faiss.index, bm25.pkl, docstore.jsonl, metadata.json)."""
+"""src/indexing/build_index.py — Tạo bộ chỉ mục lai đồng bộ (vectors.pt BF16, faiss.index, bm25.pkl, docstore.jsonl, metadata.json)."""
 from __future__ import annotations
 
 import hashlib
@@ -19,6 +19,7 @@ from rank_bm25 import BM25Okapi
 import torch
 import torch.nn.functional as F
 from tqdm import tqdm
+import transformers
 from transformers import AutoModel, AutoTokenizer
 
 from src.config_loader import load_config
@@ -121,7 +122,8 @@ def main() -> int:
 
     # 1. Nạp Qwen3-Embedding-0.6B 100% Offline (padding_side="left" bắt buộc cho last_token_pool)
     tokenizer = AutoTokenizer.from_pretrained(str(model_dir), padding_side="left", local_files_only=True)
-    model = AutoModel.from_pretrained(str(model_dir), torch_dtype=dtype, local_files_only=True).to(device)
+    _dt_key = 'dtype' if tuple(int(x) for x in transformers.__version__.split('.')[:2]) >= (4, 56) else 'torch_dtype'
+    model = AutoModel.from_pretrained(str(model_dir), local_files_only=True, **{_dt_key: dtype}).to(device)
     model.eval()
 
     # Asymmetric Retrieval: Document KHÔNG gắn tiền tố Instruct:

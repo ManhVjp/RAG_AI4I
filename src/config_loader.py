@@ -23,7 +23,7 @@ import yaml
 
 DEFAULT_CONFIG_PATH = Path("configs/config.yaml")
 VALID_ENV_MODES = ("local", "kaggle", "prod")
-VALID_LOCAL_LLM_BACKENDS = ("mock", "ollama", "vllm")
+VALID_LOCAL_LLM_BACKENDS = ("mock", "transformers", "ollama", "vllm")
 FORBIDDEN_DTYPE_TOKENS = ("fp8", "float8")
 
 

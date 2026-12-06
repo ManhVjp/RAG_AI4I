@@ -69,7 +69,7 @@ def _extract_json_object(raw: str) -> dict[str, Any] | None:
 
 
 def _parse_first_number_from_output(output: str) -> tuple[float | str | None, str]:
-    """Lấy số thực hoặc chuỗi bit kết quả từ dòng cuối stdout của Sandbox."""
+    """Lấy số thực, phân số SymPy (vd: 5/6) hoặc chuỗi bit kết quả từ dòng cuối stdout của Sandbox."""
     lines = [ln.strip() for ln in (output or "").splitlines() if ln.strip()]
     if not lines:
         return None, ""
@@ -77,9 +77,25 @@ def _parse_first_number_from_output(output: str) -> tuple[float | str | None, st
     # Chuỗi bit thuần (ví dụ dư CRC "100" hoặc "1011")
     if re.fullmatch(r"[01]{3,32}", last):
         return last, "bits_str"
+    last_dot = last.replace(",", ".")
+    unit_pat = (
+        r"(kbit/s|mbit/s|gbit/s|bit/s|kb/s|mb/s|gb/s|kbps|mbps|bps|kbaud|mbaud|baud|"
+        r"µs|μs|us|ms|ns|s|km|m|cm|mm|bytes?|bits?|ghz|mhz|khz|hz|kω|kΩ|ω|Ω|ohm|mA|db|%)"
+    )
+    # Ưu tiên bắt phân số SymPy độc lập (vd: "5/6" hoặc "5/6 ms"), không bắt nhầm "4.2 dB/100m"
+    m_frac = re.search(
+        rf"(?<![a-zA-Z0-9_/])(-?\d+(?:\.\d+)?)\s*/\s*(\d+(?:\.\d+)?)(?![a-zA-Z0-9_/])(?:\s*({unit_pat})(?![a-zA-ZÀ-ỹ0-9_/]))?",
+        last_dot,
+        re.IGNORECASE,
+    )
+    if m_frac:
+        num = float(m_frac.group(1))
+        den = float(m_frac.group(2))
+        if abs(den) > 1e-12:
+            return num / den, (m_frac.group(3) or "").strip()
     m = re.search(
-        r"(-?\d+(?:\.\d+)?(?:e[+-]?\d+)?)\s*(kbit/s|mbit/s|gbit/s|bit/s|kbps|mbps|bps|kbaud|mbaud|baud|µs|μs|us|ms|ns|s|km|m|cm|mm|bytes?|bits?|ghz|mhz|khz|hz|kω|kΩ|ω|Ω|ohm|db|%)?",
-        last.replace(",", "."),
+        rf"(-?\d+(?:\.\d+)?(?:e[+-]?\d+)?)\s*(?:({unit_pat})(?![a-zA-ZÀ-ỹ0-9_/]))?",
+        last_dot,
         re.IGNORECASE,
     )
     if m:
@@ -225,7 +241,7 @@ class VLLMBackend(BaseLLMBackend):
 
         llm_cfg = cfg["models"]["llm"]
         self._SamplingParams = SamplingParams
-        self.logprobs_k = int(cfg.get("inference", {}).get("logprobs", 20))
+        self.logprobs_k = int((cfg.get("routing") or cfg.get("inference") or {}).get("logprobs", 20))
         model_dir = str(llm_cfg["local_dir"])
         self.tokenizer = AutoTokenizer.from_pretrained(model_dir, local_files_only=True)
 
@@ -236,6 +252,7 @@ class VLLMBackend(BaseLLMBackend):
             "max_model_len": int(llm_cfg.get("max_model_len", 8192)),
             "enable_prefix_caching": bool(llm_cfg.get("enable_prefix_caching", True)),
             "enforce_eager": bool(llm_cfg.get("enforce_eager", False)),
+            "tensor_parallel_size": int(llm_cfg.get("tensor_parallel_size", 1)),
             "trust_remote_code": False,
         }
         self.llm = LLM(**llm_kwargs)
@@ -309,9 +326,13 @@ class TransformersBackend(BaseLLMBackend):
             "local_files_only": True,
         }
         if torch.cuda.is_available() and torch.cuda.is_bf16_supported():
-            load_kw["device_map"] = "auto"
-            load_kw["max_memory"] = {0: "2500MiB", "cpu": "14GiB"}
-            load_kw["offload_folder"] = str(offload_dir)
+            free_bytes, _ = torch.cuda.mem_get_info(0)
+            free_mib = int(free_bytes // (1024 * 1024))
+            budget_mib = max(0, min(2400, free_mib - 900))
+            if budget_mib >= 800:
+                load_kw["device_map"] = "auto"
+                load_kw["max_memory"] = {0: f"{budget_mib}MiB", "cpu": "14GiB"}
+                load_kw["offload_folder"] = str(offload_dir)
 
         self.model = AutoModelForCausalLM.from_pretrained(model_dir, **load_kw).eval()
         self.in_dev = self.model.get_input_embeddings().weight.device
@@ -332,7 +353,10 @@ class TransformersBackend(BaseLLMBackend):
         out: list[dict[str, float]] = []
         for p in prompts:
             enc = self.tokenizer([p], return_tensors="pt").to(self.in_dev)
-            logits = self.model(**enc).logits[0, -1, :].float()
+            try:
+                logits = self.model(**enc, use_cache=False, logits_to_keep=1).logits[0, -1, :].float()
+            except TypeError:
+                logits = self.model(**enc, use_cache=False).logits[0, -1, :].float()
             raw = {tok: float(logits[tid].item()) for tok, tid in zip(candidate_tokens, cand_ids)}
             out.append(_softmax_dict(raw))
         return out
@@ -380,7 +404,7 @@ class TwoSpeedEngine:
         self.retriever = retriever
         self.backend = backend or build_llm_backend(cfg)
 
-        inf = cfg.get("inference", {})
+        inf = cfg.get("routing") or cfg.get("inference") or {}
         self.conf_threshold = float(inf.get("fast_path_confidence_threshold", 0.88))
         self.rerank_min_score = float(inf.get("rerank_min_score", 0.65))
         self.rerank_min_score_with_0b = float(inf.get("rerank_min_score_with_0b", 0.55))
@@ -529,12 +553,15 @@ class TwoSpeedEngine:
         if options:
             opts_block = "\nCÁC PHƯƠNG ÁN:\n" + "\n".join(f"{k}. {v}" for k, v in options.items())
 
-        fmt_hint = {
-            "single_choice": "KET_LUAN: X (với X là 1 chữ cái A, B, C hoặc D)",
-            "multi_choice": "KET_LUAN: A, C (liệt kê các chữ cái đúng, cách nhau dấu phẩy)",
-            "true_false": "KET_LUAN: Đúng hoặc KET_LUAN: Sai",
-            "calculation": "KET_LUAN: <giá trị hoặc chữ cái A/B/C/D>",
-        }.get(question_type, "KET_LUAN: <đáp án>")
+        if (not options) and question_type in ("single_choice", "multi_choice"):
+            fmt_hint = "KET_LUAN: <câu trả lời trực tiếp, ngắn gọn và chính xác theo giáo trình>"
+        else:
+            fmt_hint = {
+                "single_choice": "KET_LUAN: X (với X là 1 chữ cái A, B, C hoặc D)",
+                "multi_choice": "KET_LUAN: A, C (liệt kê các chữ cái đúng, cách nhau dấu phẩy)",
+                "true_false": "KET_LUAN: Đúng hoặc KET_LUAN: Sai",
+                "calculation": "KET_LUAN: <giá trị hoặc chữ cái A/B/C/D>",
+            }.get(question_type, "KET_LUAN: <đáp án>")
 
         msgs = [
             {
@@ -798,7 +825,12 @@ class TwoSpeedEngine:
         computed_unit = ""
 
         if formula_id in FORMULAS_CATALOG:
-            exec_res = execute_formula(formula_id, parsed.get("args") or {})
+            call_args = dict(parsed.get("args") or {})
+            if formula_id == "calc_modbus_rtu_t35_t15" and "target" not in call_args:
+                low_s = stem.lower().replace(",", ".")
+                if ("1.5" in low_s or "t15" in low_s) and ("3.5" not in low_s and "t35" not in low_s):
+                    call_args["target"] = "t15"
+            exec_res = execute_formula(formula_id, call_args)
             trace["catalog_exec"] = exec_res
             if exec_res["ok"] and exec_res["result"] is not None:
                 computed_val = exec_res["result"].get("value")
@@ -812,7 +844,10 @@ class TwoSpeedEngine:
                     "status": "NEEDS_HUMAN_REVIEW",
                 }
         elif formula_id == "custom_python" and parsed.get("python_code"):
-            sb_res = safe_exec_python(str(parsed["python_code"]), timeout_sec=self.sandbox_timeout)
+            raw_py = str(parsed["python_code"]).strip()
+            m_f = re.search(r"^```(?:python|py)?[^\n]*\n(.*?)\n?```\s*$", raw_py, re.DOTALL | re.IGNORECASE)
+            clean_py = m_f.group(1) if m_f else raw_py
+            sb_res = safe_exec_python(clean_py, timeout_sec=self.sandbox_timeout)
             trace["sandbox_exec"] = sb_res
             if sb_res["ok"] and sb_res["output"]:
                 computed_val, computed_unit = _parse_first_number_from_output(str(sb_res["output"]))
@@ -847,7 +882,7 @@ class TwoSpeedEngine:
         unit_suffix = f" {computed_unit}" if computed_unit and computed_unit != "bits_str" else ""
 
         if options:
-            match = match_numeric_to_options(computed_val, options, computed_unit=computed_unit, rel_tol=0.01)
+            match = match_numeric_to_options(computed_val, options, computed_unit=computed_unit, rel_tol=0.01, stem_hint=stem)
             trace["option_match"] = match
             if match["matched"] and match["label"]:
                 ans = match["label"]
@@ -951,8 +986,8 @@ class TwoSpeedEngine:
         raw_out = self.backend.generate_text([prompt4], max_tokens=self.deep_max_tokens, temperature=0.0)[0]
 
         # Trích KET_LUAN (StrictValidator ở Ngày 6 sẽ hậu kiểm thêm một vòng nữa)
-        m = re.search(r"KET_LUAN:\s*(.+)$", raw_out, re.IGNORECASE | re.MULTILINE)
-        extracted = m.group(1).strip(" []().") if m else None
+        m = re.search(r"KET_LUAN\s*[\*`]*\s*:\s*[\*`]*\s*(.+)$", raw_out, re.IGNORECASE | re.MULTILINE)
+        extracted = m.group(1).strip(" []().*`\"'") if m else None
         status = "DEEP_CONFIRMED" if extracted else "NEEDS_HUMAN_REVIEW"
 
         return {

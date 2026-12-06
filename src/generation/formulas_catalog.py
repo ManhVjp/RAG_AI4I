@@ -28,6 +28,10 @@ UNIT_GROUPS: dict[str, dict[str, sp.Rational]] = {
     },
     "data_rate": {
         "bps": sp.Rational(1),
+        "b/s": sp.Rational(1),
+        "kb/s": sp.Rational(1000),
+        "mb/s": sp.Rational(10**6),
+        "gb/s": sp.Rational(10**9),
         "bit/s": sp.Rational(1),
         "bits/s": sp.Rational(1),
         "baud": sp.Rational(1),
@@ -91,10 +95,46 @@ def _to_float(val: Any) -> float:
     if isinstance(val, (int, float)):
         return float(val)
     s = str(val).strip().replace(",", ".")
-    # Hỗ trợ chuỗi phân số như "1/4" hoặc "1/8"
-    if "/" in s and re.fullmatch(r"\s*-?\d+(?:\.\d+)?\s*/\s*\d+(?:\.\d+)?\s*", s):
-        return float(sp.Rational(s.replace(" ", "")))
+    # Hỗ trợ phân số ở đầu chuỗi như "1/4", "1/4 UL", "5/6" (không bắt nhầm "4.2 dB/100m")
+    m_frac = re.match(r"^\s*(-?\d+(?:\.\d+)?)\s*/\s*(\d+(?:\.\d+)?)(?:\s|$|[^0-9./])", s)
+    if m_frac:
+        return float(sp.Rational(m_frac.group(1)) / sp.Rational(m_frac.group(2)))
+    m_num = re.match(r"^\s*(-?\d+(?:\.\d+)?(?:e[+-]?\d+)?)", s, re.IGNORECASE)
+    if m_num:
+        return float(m_num.group(1))
     return float(s)
+
+
+def _to_int(val: Any) -> int:
+    if isinstance(val, bool):
+        return int(val)
+    if isinstance(val, int):
+        return val
+    if isinstance(val, float):
+        if not math.isfinite(val) or abs(val - round(val)) > 1e-6:
+            raise ValueError(f"Giá trị không phải số nguyên hợp lệ: {val}")
+        return int(round(val))
+    s = str(val).strip().replace(",", ".")
+    m = re.match(r"^\s*(-?\d+(?:\.\d+)?)", s)
+    if not m:
+        raise ValueError(f"Không thể chuyển sang int: {val!r}")
+    fval = float(m.group(1))
+    if not math.isfinite(fval) or abs(fval - round(fval)) > 1e-6:
+        raise ValueError(f"Giá trị không phải số nguyên hợp lệ: {val!r}")
+    return int(round(fval))
+
+
+def _to_bool(val: Any) -> bool:
+    if isinstance(val, bool):
+        return val
+    if isinstance(val, (int, float)):
+        return bool(val)
+    s = str(val).strip().lower()
+    if s in ("false", "0", "no", "n", "sai", "không", "tắt", "off", "none", "null", ""):
+        return False
+    if s in ("true", "1", "yes", "y", "đúng", "có", "bật", "on"):
+        return True
+    raise ValueError(f"Không thể chuyển sang bool: {val!r}")
 
 
 def _to_base_unit(value: Any, default_unit: str, group: str) -> float:
@@ -187,21 +227,28 @@ def calc_frame_tx_time(frame_bits: Any, bit_rate_bps: Any) -> dict[str, Any]:
     return {"value": t_s * 1e3, "unit": "ms", "s": t_s, "ms": t_s * 1e3, "us": t_s * 1e6}
 
 
-def calc_uart_char_bits(data_bits: int = 8, has_parity: bool = True, stop_bits: Any = 1) -> dict[str, Any]:
-    total = 1 + int(data_bits) + (1 if bool(has_parity) else 0) + _to_float(stop_bits)
+def calc_uart_char_bits(data_bits: Any = 8, has_parity: Any = True, stop_bits: Any = 1) -> dict[str, Any]:
+    total = 1 + _to_int(data_bits) + (1 if _to_bool(has_parity) else 0) + _to_float(stop_bits)
     val = int(total) if total == int(total) else total
     return {"value": val, "unit": "bit"}
 
 
-def calc_modbus_rtu_t35_t15(baud_rate: Any, bits_per_char: int = 11) -> dict[str, Any]:
+def calc_modbus_rtu_t35_t15(
+    baud_rate: Any,
+    bits_per_char: Any = 11,
+    target: str = "t35",
+) -> dict[str, Any]:
     br = sp.Float(_to_base_unit(baud_rate, "bps", "data_rate"))
-    bpc = sp.Integer(int(bits_per_char))
+    bpc = sp.Integer(_to_int(bits_per_char))
     t15_ms = float(sp.Rational(3, 2) * bpc / br * 1000)
     t35_ms = float(sp.Rational(7, 2) * bpc / br * 1000)
-    # Lưu ý chuẩn Modbus RTU: với baud > 19200 bps, chuẩn công nghiệp cho phép cố định t1.5=0.75 ms, t3.5=1.75 ms
+    tgt = str(target or "t35").lower().replace(",", ".").replace("_", "").strip()
+    is_t15 = ("1.5" in tgt) or (tgt in ("t15", "15"))
+    chosen_ms = t15_ms if is_t15 else t35_ms
     return {
-        "value": t35_ms,
+        "value": chosen_ms,
         "unit": "ms",
+        "target": "t15" if is_t15 else "t35",
         "t35_ms": t35_ms,
         "t15_ms": t15_ms,
         "t35_us": t35_ms * 1000.0,
@@ -212,6 +259,8 @@ def calc_modbus_rtu_t35_t15(baud_rate: Any, bits_per_char: int = 11) -> dict[str
 def calc_frame_efficiency(data_bits: Any, overhead_bits: Any) -> dict[str, Any]:
     d = sp.Float(_to_base_unit(data_bits, "bit", "data_size"))
     ov = sp.Float(_to_base_unit(overhead_bits, "bit", "data_size"))
+    if (d + ov) == 0:
+        raise ValueError('Tổng số bit khung bằng 0.')
     ratio = float(d / (d + ov))
     return {"value": ratio * 100.0, "unit": "%", "ratio": ratio}
 
@@ -225,19 +274,24 @@ def calc_effective_throughput(efficiency: Any, bit_rate_bps: Any) -> dict[str, A
     return {"value": reff, "unit": "bit/s", "kbit_s": reff / 1e3, "mbit_s": reff / 1e6}
 
 
-def calc_hamming_error_detect(d_min: int) -> dict[str, Any]:
-    ed = max(0, int(d_min) - 1)
+def calc_hamming_error_detect(d_min: Any) -> dict[str, Any]:
+    ed = max(0, _to_int(d_min) - 1)
     return {"value": ed, "unit": "bit"}
 
 
-def calc_hamming_error_correct(d_min: int) -> dict[str, Any]:
-    ec = max(0, (int(d_min) - 1) // 2)
+def calc_hamming_error_correct(d_min: Any) -> dict[str, Any]:
+    ec = max(0, (_to_int(d_min) - 1) // 2)
     return {"value": ec, "unit": "bit"}
 
 
 def calc_crc_remainder(data_bits_str: str, generator_poly_str: str) -> dict[str, Any]:
     data = re.sub(r"\s+", "", str(data_bits_str))
-    gen = re.sub(r"\s+", "", str(generator_poly_str)).lstrip("0")
+    if data.lower().startswith("0b"):
+        data = data[2:]
+    gen = re.sub(r"\s+", "", str(generator_poly_str))
+    if gen.lower().startswith("0b"):
+        gen = gen[2:]
+    gen = gen.lstrip("0")
     if not set(data).issubset({"0", "1"}) or not set(gen).issubset({"0", "1"}) or len(gen) < 2:
         raise ValueError("Chuỗi bit dữ liệu và đa thức sinh phải chỉ gồm 0/1.")
     rem_len = len(gen) - 1
@@ -252,25 +306,28 @@ def calc_crc_remainder(data_bits_str: str, generator_poly_str: str) -> dict[str,
 
 
 def calc_can_stuff_bits_worst(arbitration_control_data_bits: int) -> dict[str, Any]:
-    n = int(arbitration_control_data_bits)
+    n = _to_int(arbitration_control_data_bits)
     # CAN nhồi 1 bit đảo sau 5 bit giống nhau liên tiếp; tối đa floor((N - 1) / 4)
     stuff = (n - 1) // 4 if n >= 5 else 0
     return {"value": stuff, "unit": "bit"}
 
 
 def calc_can_frame_total_bits(
-    data_bytes: int,
-    is_extended: bool = False,
-    worst_case_stuff: bool = False,
-    include_ifs: bool = True,
+    data_bytes: Any,
+    is_extended: Any = False,
+    worst_case_stuff: Any = False,
+    include_ifs: Any = True,
 ) -> dict[str, Any]:
-    d = int(data_bytes)
+    d = _to_int(data_bytes)
     if not (0 <= d <= 8):
         raise ValueError("Khung CAN chỉ hỗ trợ 0..8 byte dữ liệu.")
-    base_no_ifs = (64 if is_extended else 44) + 8 * d
-    stuffed_zone = (54 if is_extended else 34) + 8 * d
-    stuff_bits = ((stuffed_zone - 1) // 4) if worst_case_stuff else 0
-    ifs = 3 if include_ifs else 0
+    ext_b = _to_bool(is_extended)
+    stuff_b = _to_bool(worst_case_stuff)
+    ifs_b = _to_bool(include_ifs)
+    base_no_ifs = (64 if ext_b else 44) + 8 * d
+    stuffed_zone = (54 if ext_b else 34) + 8 * d
+    stuff_bits = ((stuffed_zone - 1) // 4) if stuff_b else 0
+    ifs = 3 if ifs_b else 0
     total = base_no_ifs + stuff_bits + ifs
     return {
         "value": total,
@@ -281,24 +338,24 @@ def calc_can_frame_total_bits(
     }
 
 
-def calc_can_bus_cycle(total_bits: Any, bit_rate_bps: Any, num_frames: int = 1) -> dict[str, Any]:
+def calc_can_bus_cycle(total_bits: Any, bit_rate_bps: Any, num_frames: Any = 1) -> dict[str, Any]:
     bits = sp.Float(_to_float(total_bits))
     rb = sp.Float(_to_base_unit(bit_rate_bps, "bps", "data_rate"))
-    t_s = float(bits * sp.Integer(int(num_frames)) / rb)
+    t_s = float(bits * sp.Integer(_to_int(num_frames)) / rb)
     return {"value": t_s * 1e3, "unit": "ms", "s": t_s, "ms": t_s * 1e3, "us": t_s * 1e6}
 
 
-def calc_profibus_uart_frame_bits(num_bytes: int) -> dict[str, Any]:
-    return {"value": 11 * int(num_bytes), "unit": "bit"}
+def calc_profibus_uart_frame_bits(num_bytes: Any) -> dict[str, Any]:
+    return {"value": 11 * _to_int(num_bytes), "unit": "bit"}
 
 
 def calc_profibus_dp_cycle_time(
-    num_slaves: int,
+    num_slaves: Any,
     tx_time: Any,
     tsdi: Any = 0.0,
     tid: Any = 0.0,
 ) -> dict[str, Any]:
-    n = sp.Integer(int(num_slaves))
+    n = sp.Integer(_to_int(num_slaves))
     t_tx = sp.Float(_to_base_unit(tx_time, "s", "time"))
     t_sdi = sp.Float(_to_base_unit(tsdi, "s", "time"))
     t_id = sp.Float(_to_base_unit(tid, "s", "time"))
@@ -306,11 +363,12 @@ def calc_profibus_dp_cycle_time(
     return {"value": t_cycle_s * 1e3, "unit": "ms", "s": t_cycle_s, "ms": t_cycle_s * 1e3, "us": t_cycle_s * 1e6}
 
 
-def calc_asi_cycle_time(num_slaves: int = 31, is_extended_v21: bool = False) -> dict[str, Any]:
-    n = int(num_slaves)
+def calc_asi_cycle_time(num_slaves: Any = 31, is_extended_v21: Any = False) -> dict[str, Any]:
+    n = _to_int(num_slaves)
+    ext21 = _to_bool(is_extended_v21)
     # Giáo trình (Mục 4.6): mỗi giao dịch Master-Slave tối đa ~156 µs; 31 slave -> 156*(31+1)=4992 µs (~5 ms)
     # Với AS-i v2.1 mở rộng (A/B tới 62 slave): cần 2 vòng quét (~10 ms ở 62 slave)
-    if is_extended_v21:
+    if ext21:
         t_us = 156.0 * (n + 2)
     else:
         t_us = 156.0 * (n + 1)
@@ -325,17 +383,19 @@ def calc_csma_cd_min_frame(max_distance_m: Any, bit_rate_bps: Any, prop_speed: A
     return {"value": l_min, "unit": "bit", "bytes": l_min / 8.0}
 
 
-def calc_rs485_unit_load(unit_load_fraction: Any = 1.0, standard_limit: int = 32) -> dict[str, Any]:
+def calc_rs485_unit_load(unit_load_fraction: Any = 1.0, standard_limit: Any = 32) -> dict[str, Any]:
     ul = sp.Float(_to_float(unit_load_fraction))
     if ul <= 0:
         raise ValueError("unit_load_fraction phải > 0.")
-    n_max = int(math.floor(float(sp.Integer(int(standard_limit)) / ul) + 1e-9))
+    n_max = int(math.floor(float(sp.Integer(_to_int(standard_limit)) / ul) + 1e-9))
     return {"value": n_max, "unit": "thiết bị"}
 
 
 def calc_rs485_parallel_resistance(r1_ohm: Any, r2_ohm: Any) -> dict[str, Any]:
     r1 = sp.Float(_to_base_unit(r1_ohm, "ohm", "resistance"))
     r2 = sp.Float(_to_base_unit(r2_ohm, "ohm", "resistance"))
+    if (r1 + r2) == 0:
+        raise ValueError('Tổng điện trở mắc song song bằng 0.')
     req = float((r1 * r2) / (r1 + r2))
     return {"value": req, "unit": "Ω"}
 
@@ -353,9 +413,9 @@ def calc_manchester_baud_rate(bit_rate_bps: Any) -> dict[str, Any]:
     return {"value": rs, "unit": "Baud", "kbaud": rs / 1e3, "mbaud": rs / 1e6}
 
 
-def calc_ethernet_slot_time(bit_rate_bps: Any = 10_000_000, slot_bits: int = 512) -> dict[str, Any]:
+def calc_ethernet_slot_time(bit_rate_bps: Any = 10_000_000, slot_bits: Any = 512) -> dict[str, Any]:
     rb = sp.Float(_to_base_unit(bit_rate_bps, "bps", "data_rate"))
-    t_s = float(sp.Integer(int(slot_bits)) / rb)
+    t_s = float(sp.Integer(_to_int(slot_bits)) / rb)
     return {"value": t_s * 1e6, "unit": "µs", "s": t_s, "ms": t_s * 1e3, "us": t_s * 1e6}
 
 
@@ -430,7 +490,7 @@ FORMULAS_CATALOG: dict[str, dict[str, Any]] = {
     },
     "calc_modbus_rtu_t35_t15": {
         "formula_id": "calc_modbus_rtu_t35_t15",
-        "required_vars": ["baud_rate", "bits_per_char(opt=11)"],
+        "required_vars": ["baud_rate", "bits_per_char(opt=11)", "target(opt='t35'|'t15')"],
         "description": "Khoảng lặng t_3.5 và t_1.5 của Modbus RTU (ms, µs)",
         "func": calc_modbus_rtu_t35_t15,
     },
@@ -551,8 +611,20 @@ def execute_formula(formula_id: str, args: dict[str, Any]) -> dict[str, Any]:
     if not entry:
         return {"ok": False, "error": f"Không tìm thấy formula_id='{formula_id}' trong danh mục."}
     try:
+        import inspect
         func: Callable[..., dict[str, Any]] = entry["func"]
-        res = func(**(args or {}))
+        sig = inspect.signature(func)
+        accepts_var_kw = any(p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values())
+        raw_args = args or {}
+        if accepts_var_kw:
+            clean_args = dict(raw_args)
+        else:
+            clean_args = {k: v for k, v in raw_args.items() if k in sig.parameters}
+        res = func(**clean_args)
+        if isinstance(res, dict):
+            v = res.get("value")
+            if isinstance(v, (int, float)) and not math.isfinite(float(v)):
+                return {"ok": False, "formula_id": formula_id, "result": None, "error": f"Giá trị không hữu hạn: {v}"}
         return {"ok": True, "formula_id": formula_id, "result": res, "error": ""}
     except Exception as exc:
         return {"ok": False, "formula_id": formula_id, "result": None, "error": str(exc)}
@@ -570,12 +642,52 @@ def get_formulas_summary(candidate_ids: list[str] | None = None) -> str:
     return "\n".join(lines)
 
 
-def _extract_number_and_unit(text: str) -> tuple[float | None, str]:
+def _unit_group_of(unit: str) -> str | None:
+    uk = _norm_unit(unit)
+    if not uk:
+        return None
+    for gname, tbl in UNIT_GROUPS.items():
+        if uk in tbl:
+            return gname
+    if uk in ("%", "db", "thiết bị", "linear", "ma"):
+        return uk
+    return None
+
+
+UNIT_TOKEN_PATTERN = (
+    r"(?:kbit/s|mbit/s|gbit/s|bit/s|kb/s|mb/s|gb/s|b/s|kbps|mbps|gbps|bps|"
+    r"kbaud|mbaud|baud|bd|µs|μs|us|ms|ns|sec|giây|min|s|"
+    r"km|cm|mm|mét|m|kbytes?|mbytes?|bytes?|kbits?|mbits?|bits?|"
+    r"ghz|mhz|khz|hz|kω|kΩ|ω|Ω|kohm|mohm|ohm|mA|ma|dB|db|%)"
+)
+
+
+def _extract_all_numbers_and_units(text: str) -> list[tuple[float, str]]:
     s = (text or "").replace(",", ".")
-    m = re.search(r"(-?\d+(?:\.\d+)?)\s*(kbit/s|mbit/s|gbit/s|bit/s|kbps|mbps|bps|kbaud|mbaud|baud|bd|µs|μs|us|ms|ns|s|km|m|cm|mm|kbytes?|mbytes?|bytes?|kbits?|mbits?|bits?|ghz|mhz|khz|hz|kω|kΩ|ω|Ω|ohm|db|%)?", s, re.IGNORECASE)
-    if not m:
-        return None, ""
-    return float(m.group(1)), (m.group(2) or "").strip()
+    # (?![a-zA-ZÀ-ỹ0-9_]) chặn cướp chữ đầu của từ khác (vd: "31 slave" KHÔNG được đọc thành "31 s")
+    pat = re.compile(
+        rf"(-?\d+(?:\.\d+)?(?:e[+-]?\d+)?)\s*(?:({UNIT_TOKEN_PATTERN})(?![a-zA-ZÀ-ỹ0-9_/]))?",
+        re.IGNORECASE,
+    )
+    out: list[tuple[float, str]] = []
+    for m in pat.finditer(s):
+        out.append((float(m.group(1)), (m.group(2) or "").strip()))
+    return out
+
+
+def _infer_target_unit_from_stem(stem: str) -> str:
+    """Suy ra đơn vị đích trên thân câu hỏi (vd: 'bằng bao nhiêu µs?', 'tính theo ms', 'đổi sang kbit/s')."""
+    s = (stem or "").strip()
+    if not s:
+        return ""
+    pat = re.compile(
+        rf"(?:bao\s+nhiêu|theo\s+đơn\s+vị|đơn\s+vị\s*(?:là)?|tính\s+(?:theo|ra)|đổi\s+(?:sang|ra)|quy\s+đổi\s+(?:sang|ra))\s*\(?({UNIT_TOKEN_PATTERN})(?![a-zA-ZÀ-ỹ0-9_/])",
+        re.IGNORECASE,
+    )
+    matches = list(pat.finditer(s))
+    if matches:
+        return matches[-1].group(1).strip()
+    return ""
 
 
 def match_numeric_to_options(
@@ -583,12 +695,12 @@ def match_numeric_to_options(
     options: dict[str, str],
     computed_unit: str = "",
     rel_tol: float = 0.01,
+    stem_hint: str = "",
 ) -> dict[str, Any]:
-    """Đối chiếu kết quả số thực/chuỗi bit từ SymPy với phương án A/B/C/D theo sai số tương đối <= 1%."""
+    """Đối chiếu kết quả số thực/chuỗi bit từ SymPy với phương án A/B/C/D (phân tầng đơn vị chặt, hỗ trợ nhiều số & đơn vị ở stem)."""
     if not options:
         return {"matched": False, "label": None, "rel_error": None}
 
-    # Trường hợp chuỗi bit (ví dụ dư CRC "1011")
     if isinstance(computed_value, str):
         target = computed_value.strip()
         for lbl, txt in options.items():
@@ -596,30 +708,60 @@ def match_numeric_to_options(
                 return {"matched": True, "label": lbl, "rel_error": 0.0}
         return {"matched": False, "label": None, "rel_error": None}
 
-    best_lbl: str | None = None
-    best_err = float("inf")
+    best_match_lbl: str | None = None
+    best_match_key: tuple[int, float] = (2, float("inf"))
+    best_match_err = float("inf")
+    min_any_err = float("inf")
+
     comp_val = float(computed_value)
+    comp_group = _unit_group_of(computed_unit)
+    stem_unit = _infer_target_unit_from_stem(stem_hint)
+    stem_group = _unit_group_of(stem_unit) if stem_unit else None
 
     for lbl, txt in options.items():
-        opt_num, opt_unit = _extract_number_and_unit(txt)
-        if opt_num is None:
+        pairs = _extract_all_numbers_and_units(txt)
+        if not pairs:
             continue
 
-        # Tự động quy đổi nếu cả 2 có đơn vị cùng nhóm (VD: computed=1.75 ms vs option=1750 µs)
-        target_val = comp_val
-        if computed_unit and opt_unit and _norm_unit(computed_unit) != _norm_unit(opt_unit):
-            try:
-                conv = convert_data_units(comp_val, computed_unit, opt_unit)
-                target_val = float(conv["value"])
-            except Exception:
-                pass
+        # Phân tầng nghiêm ngặt trong cùng 1 phương án:
+        # 1) Nếu đã có số mang đúng nhóm đơn vị (vd: "9,0 s") -> CHỈ xét các số đó, bỏ qua "1,5 slave".
+        # 2) Nếu không có số cùng nhóm -> xét số không ghi đơn vị (vd: "31 slave", hoặc "1100" khi stem ghi µs).
+        # 3) Nếu toàn bộ số trong phương án đều mang đơn vị khác nhóm (vd: "9600 bit/s" khi tìm ms) -> bỏ qua.
+        same_group = [(num, u) for num, u in pairs if comp_group and _unit_group_of(u) == comp_group]
+        unitless = [(num, u) for num, u in pairs if not u]
+        if same_group:
+            eval_pairs = [(num, u, 0) for num, u in same_group]
+        elif unitless:
+            eval_pairs = [(num, u, 1) for num, u in unitless]
+        elif not comp_group:
+            eval_pairs = [(num, u, 1) for num, u in pairs]
+        else:
+            continue
 
-        denom = max(abs(target_val), 1e-12)
-        err = abs(opt_num - target_val) / denom
-        if err < best_err:
-            best_err = err
-            best_lbl = lbl
+        for opt_num, opt_unit, tier in eval_pairs:
+            eff_opt_unit = opt_unit
+            if not eff_opt_unit and stem_unit and comp_group and stem_group == comp_group:
+                eff_opt_unit = stem_unit
 
-    if best_lbl is not None and best_err <= rel_tol:
-        return {"matched": True, "label": best_lbl, "rel_error": round(best_err, 6)}
-    return {"matched": False, "label": None, "rel_error": round(best_err, 6) if best_lbl else None}
+            target_val = comp_val
+            if computed_unit and eff_opt_unit and _norm_unit(computed_unit) != _norm_unit(eff_opt_unit):
+                try:
+                    conv = convert_data_units(comp_val, computed_unit, eff_opt_unit)
+                    target_val = float(conv["value"])
+                except Exception:
+                    pass
+
+            denom = max(abs(target_val), 1e-12)
+            err = abs(opt_num - target_val) / denom
+            if err < min_any_err:
+                min_any_err = err
+            if err <= rel_tol:
+                cand_key = (tier, err)
+                if cand_key < best_match_key:
+                    best_match_key = cand_key
+                    best_match_lbl = lbl
+                    best_match_err = err
+
+    if best_match_lbl is not None:
+        return {"matched": True, "label": best_match_lbl, "rel_error": round(best_match_err, 6)}
+    return {"matched": False, "label": None, "rel_error": round(min_any_err, 6) if min_any_err < float("inf") else None}

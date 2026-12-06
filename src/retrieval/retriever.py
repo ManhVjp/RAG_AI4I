@@ -89,7 +89,7 @@ class HybridGPURetriever:
 
     def __init__(self, cfg: dict[str, Any], load_reranker: bool = True) -> None:
         self.cfg = cfg
-        if cfg.get("system", {}).get("offline_mode", True):
+        if cfg.get("project", {}).get("offline_mode", cfg.get("system", {}).get("offline_mode", True)):
             os.environ.setdefault("HF_HUB_OFFLINE", "1")
             os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
             os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
@@ -217,7 +217,10 @@ class HybridGPURetriever:
             max_length=self.emb_max_length,
             return_tensors="pt",
         ).to(self.emb_device)
-        out = self.emb_model(**enc)
+        try:
+            out = self.emb_model(**enc, use_cache=False)
+        except TypeError:
+            out = self.emb_model(**enc)
         emb = last_token_pool(out.last_hidden_state, enc["attention_mask"])
         emb = F.normalize(emb.float(), p=2, dim=-1)
         return emb.to(self.emb_dtype)
@@ -253,8 +256,16 @@ class HybridGPURetriever:
                 max_length=self.rr_max_length,
                 return_tensors="pt",
             ).to(self.rr_device)
-            logits = self.rr_model(**enc).logits[:, -1, :]
-            pair = torch.stack([logits[:, self.no_id], logits[:, self.yes_id]], dim=-1).float()
+            if hasattr(self.rr_model, "model") and hasattr(self.rr_model, "lm_head"):
+                hidden = self.rr_model.model(**enc, use_cache=False).last_hidden_state[:, -1, :]
+                idx_pair = torch.tensor([self.no_id, self.yes_id], device=hidden.device)
+                w_pair = self.rr_model.lm_head.weight.index_select(0, idx_pair)
+                b_raw = getattr(self.rr_model.lm_head, "bias", None)
+                b_pair = b_raw.index_select(0, idx_pair) if b_raw is not None else None
+                pair = F.linear(hidden, w_pair, b_pair).float()
+            else:
+                logits = self.rr_model(**enc, use_cache=False, logits_to_keep=1).logits[:, -1, :]
+                pair = torch.stack([logits[:, self.no_id], logits[:, self.yes_id]], dim=-1).float()
             probs.extend(F.softmax(pair, dim=-1)[:, 1].cpu().tolist())
 
         return sorted(zip(cand_indices, probs), key=lambda x: (-x[1], x[0]))

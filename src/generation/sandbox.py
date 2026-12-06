@@ -13,6 +13,13 @@ FORBIDDEN_NAMES = {
     "open", "eval", "exec", "__import__", "compile", "globals", "locals",
     "getattr", "setattr", "delattr", "input", "breakpoint", "vars", "dir", "type",
     "__builtins__", "__loader__", "__spec__",
+    "sympify", "parse_expr", "lambdify", "parsing", "utilities", "external",
+}
+BLOCKED_SUBMODULES = {
+    "sympy.parsing", "sympy.utilities", "sympy.external", "sympy.codegen", "sympy.interactive",
+}
+BLOCKED_SYMPY_ATTRS = {
+    "sympify", "parse_expr", "lambdify", "parsing", "utilities", "external", "codegen", "interactive",
 }
 
 
@@ -25,6 +32,20 @@ def validate_ast(code: str) -> None:
 
     tree = ast.parse(code)
     for node in ast.walk(tree):
+        # _blocked_submod_guard
+        if isinstance(node, ast.Import):
+            for _al in node.names:
+                if any(_al.name == _b or _al.name.startswith(_b + '.') for _b in BLOCKED_SUBMODULES):
+                    raise ValueError(f'Cấm import module: {_al.name}')
+        if isinstance(node, ast.ImportFrom):
+            _fm = node.module or ''
+            if any(_fm == _b or _fm.startswith(_b + '.') for _b in BLOCKED_SUBMODULES):
+                raise ValueError(f'Cấm import từ module: {node.module}')
+            for _al in node.names:
+                if _al.name in BLOCKED_SYMPY_ATTRS or _al.name in FORBIDDEN_NAMES:
+                    raise ValueError(f'Cấm import tên nguy hiểm: {_al.name}')
+        if isinstance(node, ast.Attribute) and node.attr in BLOCKED_SYMPY_ATTRS:
+            raise ValueError(f'Cấm truy cập thuộc tính nguy hiểm: {node.attr}')
         if isinstance(node, ast.Import):
             for alias in node.names:
                 if alias.name.split(".")[0] not in ALLOWED_MODULES:
