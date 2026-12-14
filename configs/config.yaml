@@ -23,6 +23,7 @@ paths:
   embedding_model_dir: "models/embedding"
   reranker_model_dir: "models/reranker"
   llm_model_dir: "models/llm"
+  ocr_model_dir: "models/ocr"
   ui_dir: "src/ui"
   logs_dir: "logs"
 
@@ -50,6 +51,16 @@ models:
     enable_prefix_caching: true
     enforce_eager: false
     tensor_parallel_size: 1
+  ocr:
+    repo_id: "PaddlePaddle/PaddleOCR-VL-1.8"
+    local_dir: "models/ocr"
+    dtype: "bfloat16"
+    device: "cuda"
+    offload_after_call: false
+    lazy_load: false
+    max_new_tokens: 512
+    preprocess: true
+    enabled: true
 
 retrieval:
   top_k_dense: 30
@@ -70,6 +81,6 @@ routing:
   semantic_guard_cosine: 0.985
   fast_path_max_tokens: 1
   logprobs: 20
-  deep_path_max_tokens: 180
+  deep_path_max_tokens: 320
   temperature: 0.0
   request_timeout_sec: 80

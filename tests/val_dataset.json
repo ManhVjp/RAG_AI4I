@@ -1,0 +1,1864 @@
+[
+  {
+    "id": "val_001",
+    "question": "Phát biểu nào sau đây KHÔNG đúng về mô hình phân cấp chức năng công ty sản xuất công nghiệp trong giáo trình?",
+    "options": {
+      "A": "Mô hình gồm 5 cấp chức năng từ Quản lý công ty xuống đến cấp Chấp hành.",
+      "B": "Càng lên các cấp trên, yêu cầu về thời gian phản ứng thời gian thực càng khắt khe và càng ngắn hơn cấp chấp hành.",
+      "C": "Càng lên các cấp trên, lượng thông tin cần trao đổi và xử lý càng lớn.",
+      "D": "Từ cấp điều khiển giám sát trở xuống thường dùng thuật ngữ 'bus' thay cho 'mạng'."
+    },
+    "type": "single_choice",
+    "answer": "B",
+    "gold_page": 20,
+    "gold_section_id": "sec_1_3",
+    "category": "theory_negation",
+    "is_negation": true
+  },
+  {
+    "id": "val_002",
+    "question": "Phát biểu nào sau đây KHÔNG đúng về các chế độ truyền tải dải cơ sở, dải mang và dải rộng?",
+    "options": {
+      "A": "Truyền dải cơ sở không sử dụng tín hiệu mang để điều chế mà đưa trực tiếp tín hiệu số lên đường truyền.",
+      "B": "Truyền dải mang điều chế tín hiệu số lên một tần số mang duy nhất nên chỉ có một kênh truyền trên đường dẫn.",
+      "C": "Truyền dải rộng cho phép chia dải tần thành nhiều kênh truyền độc lập đồng thời.",
+      "D": "Truyền dải cơ sở cho phép ghép đồng thời nhiều kênh truyền hình và dữ liệu tốc độ cao trên cùng một đường dây mà không cần điều chế."
+    },
+    "type": "single_choice",
+    "answer": "D",
+    "gold_page": 39,
+    "gold_section_id": "sec_2_2_4",
+    "category": "theory_negation",
+    "is_negation": true
+  },
+  {
+    "id": "val_003",
+    "question": "Thành phần nào sau đây KHÔNG thuộc 7 lớp của mô hình quy chiếu ISO/OSI (ISO 7498)?",
+    "options": {
+      "A": "Môi trường truyền thông vật lý và bản thân chương trình ứng dụng.",
+      "B": "Lớp kiểm soát nối (Session) và lớp biểu diễn dữ liệu (Presentation).",
+      "C": "Lớp liên kết dữ liệu (Data Link) và lớp mạng (Network).",
+      "D": "Lớp vận chuyển (Transport) và lớp ứng dụng (Application)."
+    },
+    "type": "single_choice",
+    "answer": "A",
+    "gold_page": 56,
+    "gold_section_id": "sec_2_4_4",
+    "category": "theory_negation",
+    "is_negation": true
+  },
+  {
+    "id": "val_004",
+    "question": "Nhận định nào sau đây là SAI về tỉ lệ bit lỗi p và khoảng cách Hamming (HD) trong bảo toàn dữ liệu?",
+    "options": {
+      "A": "Tỉ lệ bit lỗi xấu nhất trong thực tế là p = 0,5 vì bên nhận hoàn toàn không thể suy đoán trạng thái bit gốc.",
+      "B": "Nếu có thể phát hiện chắc chắn tối đa k bit lỗi trong một bức điện thì khoảng cách Hamming là HD = k + 1.",
+      "C": "Tỉ lệ bit lỗi xấu nhất là p = 1 vì khi đó toàn bộ các bit bị sai và không thể khôi phục được.",
+      "D": "Kiểm tra chẵn lẻ một chiều (parity 1 chiều) chỉ đạt khoảng cách Hamming HD = 2."
+    },
+    "type": "single_choice",
+    "answer": "C",
+    "gold_page": 83,
+    "gold_section_id": "sec_2_6_1",
+    "category": "theory_negation",
+    "is_negation": true
+  },
+  {
+    "id": "val_005",
+    "question": "Phương pháp mã hóa bit nào sau đây KHÔNG có khả năng triệt tiêu thành phần dòng một chiều để phục vụ đồng tải nguồn?",
+    "options": {
+      "A": "Mã hóa NRZ (Non-Return-to-Zero).",
+      "B": "Mã hóa Manchester (Manchester-II).",
+      "C": "Mã hóa AFP (Alternate Flanked Pulse).",
+      "D": "Mã hóa dịch tần số FSK (Frequency Shift Keying)."
+    },
+    "type": "single_choice",
+    "answer": "A",
+    "gold_page": 93,
+    "gold_section_id": "sec_2_7_2",
+    "category": "theory_negation",
+    "is_negation": true
+  },
+  {
+    "id": "val_006",
+    "question": "Phát biểu nào sau đây KHÔNG đúng về chuẩn truyền dẫn RS-485 theo giáo trình?",
+    "options": {
+      "A": "RS-485 là chuẩn truyền dẫn chênh lệch đối xứng đa điểm (multipoint) cho phép nhiều bộ thu phát trên cùng đường dây.",
+      "B": "Điện trở chặn đầu cuối 100–120 Ω chỉ được mắc ở hai đầu mút xa nhất của đường dây bus.",
+      "C": "Cấu hình RS-485 hai dây chỉ hỗ trợ truyền bán song công (half-duplex).",
+      "D": "RS-485 sử dụng truyền dẫn không đối xứng so với đất chung giống RS-232 nên giới hạn ở khoảng cách dưới 50 m."
+    },
+    "type": "single_choice",
+    "answer": "D",
+    "gold_page": 106,
+    "gold_section_id": "sec_2_8_4",
+    "category": "theory_negation",
+    "is_negation": true
+  },
+  {
+    "id": "val_007",
+    "question": "Phát biểu nào sau đây KHÔNG đúng về bộ lặp (Repeater) trong liên kết mạng công nghiệp?",
+    "options": {
+      "A": "Bộ lặp làm việc ở lớp 1 (lớp vật lý) để khuếch đại, chỉnh dạng và tái tạo tín hiệu.",
+      "B": "Bộ lặp có địa chỉ mạng riêng ở lớp 3 để thực hiện định tuyến gói tin giữa hai mạng khác giao thức.",
+      "C": "Bộ lặp dùng để mở rộng khoảng cách truyền dẫn và tăng số lượng trạm trong mạng.",
+      "D": "Hai đoạn mạng nối qua bộ lặp phải dùng chung giao thức và môi trường truyền dẫn tương thích."
+    },
+    "type": "single_choice",
+    "answer": "B",
+    "gold_page": 142,
+    "gold_section_id": "sec_3_4_1",
+    "category": "theory_negation",
+    "is_negation": true
+  },
+  {
+    "id": "val_008",
+    "question": "Kiến trúc giao thức của PROFIBUS-DP KHÔNG bao gồm lớp nào sau đây trong mô hình OSI?",
+    "options": {
+      "A": "Lớp 1 (Lớp vật lý RS-485 / cáp quang).",
+      "B": "Lớp 2 (Lớp liên kết dữ liệu FDL).",
+      "C": "Các lớp 3, 4, 5, 6 và lớp 7 (FMS).",
+      "D": "Giao diện sử dụng với các chức năng DP cơ sở, mở rộng và DP-Profiles."
+    },
+    "type": "single_choice",
+    "answer": "C",
+    "gold_page": 150,
+    "gold_section_id": "sec_4_1_1",
+    "category": "theory_negation",
+    "is_negation": true
+  },
+  {
+    "id": "val_009",
+    "question": "Phát biểu nào sau đây KHÔNG đúng về cơ chế phân xử bit (bit arbitration) trong mạng CAN?",
+    "options": {
+      "A": "Bit trội có giá trị logic 0 sẽ ghi đè lên bit lặn có giá trị logic 1 trên đường truyền.",
+      "B": "Bức điện có mã căn cước (ID) giá trị số càng lớn thì mức ưu tiên chiếm bus càng cao.",
+      "C": "Trạm thua cuộc trong quá trình phân xử sẽ lập tức dừng phát và chuyển sang chế độ thu.",
+      "D": "Quá trình phân xử không làm phá hủy nội dung của bức điện có mức ưu tiên cao nhất."
+    },
+    "type": "single_choice",
+    "answer": "B",
+    "gold_page": 183,
+    "gold_section_id": "sec_4_2_5",
+    "category": "theory_negation",
+    "is_negation": true
+  },
+  {
+    "id": "val_010",
+    "question": "Phát biểu nào sau đây là SAI khi so sánh chế độ Modbus RTU và Modbus ASCII?",
+    "options": {
+      "A": "Chế độ Modbus RTU sử dụng mã kiểm lỗi LRC 8 bit còn chế độ ASCII sử dụng CRC-16.",
+      "B": "Chế độ Modbus RTU có mật độ thông tin cao hơn so với chế độ Modbus ASCII.",
+      "C": "Chế độ Modbus ASCII bắt đầu khung bằng dấu hai chấm ':' (3AH) và kết thúc bằng CR LF.",
+      "D": "Chế độ Modbus RTU phân cách các khung bằng khoảng lặng tối thiểu 3,5 thời gian ký tự."
+    },
+    "type": "single_choice",
+    "answer": "A",
+    "gold_page": 202,
+    "gold_section_id": "sec_4_4_3",
+    "category": "theory_negation",
+    "is_negation": true
+  },
+  {
+    "id": "val_011",
+    "question": "Phát biểu nào sau đây KHÔNG đúng về cấu trúc mạng và kỹ thuật truyền dẫn của AS-i?",
+    "options": {
+      "A": "AS-i cho phép cấu trúc mạng tự do dạng đường thẳng, hình cây hoặc hình sao.",
+      "B": "AS-i sử dụng cáp 2 dây đồng tải cả dữ liệu và nguồn cung cấp 24V DC.",
+      "C": "AS-i sử dụng phương pháp mã hóa đường truyền APM ở tốc độ cố định 167 kbit/s.",
+      "D": "Mạng AS-i bắt buộc phải lắp điện trở chặn đầu cuối 120 Ω ở tất cả các đầu nhánh để chống phản xạ."
+    },
+    "type": "single_choice",
+    "answer": "D",
+    "gold_page": 220,
+    "gold_section_id": "sec_4_6_2",
+    "category": "theory_negation",
+    "is_negation": true
+  },
+  {
+    "id": "val_012",
+    "question": "Phát biểu nào sau đây KHÔNG đúng về chuẩn OPC (OLE for Process Control) trong Chương 5?",
+    "options": {
+      "A": "OPC được xây dựng dựa trên công nghệ COM/DCOM của Microsoft.",
+      "B": "Kiến trúc đối tượng của OPC gồm ba cấp: OPC Server, OPC Group và OPC Item.",
+      "C": "OPC chỉ cung cấp duy nhất giao diện dòng lệnh qua giao thức REST/JSON và không hỗ trợ C/C++.",
+      "D": "OPC cung cấp cả Custom Interface (hiệu suất cao cho C/C++) và Automation Interface (cho VB/Script)."
+    },
+    "type": "single_choice",
+    "answer": "C",
+    "gold_page": 266,
+    "gold_section_id": "sec_5_3_2",
+    "category": "theory_negation",
+    "is_negation": true
+  },
+  {
+    "id": "val_013",
+    "question": "Khái niệm 'Mạng truyền thông công nghiệp' (MCN) trong Chương 1 được định nghĩa chủ yếu để phân biệt với mạng văn phòng ở điểm cốt lõi nào?",
+    "options": {
+      "A": "Chuyên dùng để kết nối các thiết bị tự động hóa và máy tính trong môi trường công nghiệp với yêu cầu cao về tính thời gian thực và độ tin cậy.",
+      "B": "Chỉ dùng để truyền video độ phân giải cao giữa các phân xưởng sản xuất.",
+      "C": "Không bao giờ sử dụng bất kỳ chuẩn nào thuộc họ IEEE 802 hoặc TCP/IP.",
+      "D": "Chỉ hoạt động ở khoảng cách dưới 10 mét trong cùng một tủ điện."
+    },
+    "type": "single_choice",
+    "answer": "A",
+    "gold_page": 16,
+    "gold_section_id": "sec_1_1",
+    "category": "theory_negation",
+    "is_negation": false
+  },
+  {
+    "id": "val_014",
+    "question": "Theo giáo trình Chương 1, khoảng thời gian phản ứng tiêu biểu của bus trường (fieldbus) so với bus hệ thống nằm ở mức nào?",
+    "options": {
+      "A": "Bus trường vài chục giây; bus hệ thống vài giờ.",
+      "B": "Bus trường khoảng 0,1 tới vài mili-giây; bus hệ thống khoảng vài trăm mili-giây.",
+      "C": "Bus trường vài phút; bus hệ thống dưới 1 micro-giây.",
+      "D": "Cả bus trường và bus hệ thống đều cố định đúng 10 giây."
+    },
+    "type": "single_choice",
+    "answer": "B",
+    "gold_page": 21,
+    "gold_section_id": "sec_1_3",
+    "category": "theory_negation",
+    "is_negation": false
+  },
+  {
+    "id": "val_015",
+    "question": "Theo quy ước lượng thông tin ghi trong Chương 2 giáo trình Hoàng Minh Sơn (2006), 1 kbit bằng bao nhiêu bit?",
+    "options": {
+      "A": "1000 bit.",
+      "B": "512 bit.",
+      "C": "1024 bit.",
+      "D": "8192 bit."
+    },
+    "type": "single_choice",
+    "answer": "C",
+    "gold_page": 28,
+    "gold_section_id": "sec_2_1_1",
+    "category": "theory_negation",
+    "is_negation": false
+  },
+  {
+    "id": "val_016",
+    "question": "Đối với cáp bọc cách ly bằng Polyethylen có hằng số điện môi ε = 2,3 (và tương tự với môi trường cáp quang), hệ số vận tốc lan truyền k xấp xỉ bằng bao nhiêu?",
+    "options": {
+      "A": "k ≈ 0,33.",
+      "B": "k ≈ 0,50.",
+      "C": "k ≈ 0,95.",
+      "D": "k ≈ 0,67."
+    },
+    "type": "single_choice",
+    "answer": "D",
+    "gold_page": 34,
+    "gold_section_id": "sec_2_1_2",
+    "category": "theory_negation",
+    "is_negation": false
+  },
+  {
+    "id": "val_017",
+    "question": "Theo đúng ghi nhận nguyên văn trong Mục 2.5.4 giáo trình Hoàng Minh Sơn (2006), hai dạng Token Ring và Token Bus gắn với cặp chuẩn IEEE nào sau đây?",
+    "options": {
+      "A": "Token Ring ghi theo IEEE 802.4 và Token Bus ghi theo IEEE 802.5.",
+      "B": "Token Ring ghi theo IEEE 802.3 và Token Bus ghi theo IEEE 802.11.",
+      "C": "Cả Token Ring và Token Bus đều ghi theo IEEE 802.2.",
+      "D": "Token Ring ghi theo IEEE 802.1 và Token Bus ghi theo IEEE 802.15."
+    },
+    "type": "single_choice",
+    "answer": "A",
+    "gold_page": 75,
+    "gold_section_id": "sec_2_5_4",
+    "category": "theory_negation",
+    "is_negation": false
+  },
+  {
+    "id": "val_018",
+    "question": "Trong phương pháp nhồi bit (bit stuffing) chuẩn trình bày ở Mục 2.6.5, bên gửi sẽ thực hiện thao tác nào khi xuất hiện n bit 1 đứng liền nhau trong dữ liệu?",
+    "options": {
+      "A": "Xóa bỏ bit 1 cuối cùng để rút ngắn khung truyền.",
+      "B": "Chèn thêm một bit 0 ngay sau n bit 1 liên tiếp đó.",
+      "C": "Chèn thêm hai bit 1 nữa để đánh dấu kết thúc khung.",
+      "D": "Đảo ngược toàn bộ các bit còn lại trong bức điện."
+    },
+    "type": "single_choice",
+    "answer": "B",
+    "gold_page": 90,
+    "gold_section_id": "sec_2_6_5",
+    "category": "theory_negation",
+    "is_negation": false
+  },
+  {
+    "id": "val_019",
+    "question": "Trong mô hình an toàn cháy nổ FISCO cho kỹ thuật truyền dẫn MBP (IEC 1158-2), mỗi thiết bị trường tiêu thụ dòng cơ sở tối thiểu bao nhiêu và cần dự trữ thêm bao nhiêu cho thiết bị ngắt lỗi FDE?",
+    "options": {
+      "A": "Dòng cơ sở tối thiểu 2 mA/trạm và dự trữ FDE 1 mA.",
+      "B": "Dòng cơ sở tối thiểu 50 mA/trạm và dự trữ FDE 25 mA.",
+      "C": "Dòng cơ sở tối thiểu 10 mA/trạm và dự trữ FDE 9 mA.",
+      "D": "Dòng cơ sở tối thiểu 100 mA/trạm và không cần dự trữ FDE."
+    },
+    "type": "single_choice",
+    "answer": "C",
+    "gold_page": 114,
+    "gold_section_id": "sec_2_8_5",
+    "category": "theory_negation",
+    "is_negation": false
+  },
+  {
+    "id": "val_020",
+    "question": "Theo Mục 3.1.2 giáo trình, cáp đồng trục dùng cho truyền tín hiệu số (dải cơ sở) và truyền tín hiệu tương tự (dải rộng) thường có trở kháng đặc tính lần lượt là bao nhiêu?",
+    "options": {
+      "A": "50 Ω cho dải cơ sở và 75 Ω cho dải rộng.",
+      "B": "120 Ω cho dải cơ sở và 300 Ω cho dải rộng.",
+      "C": "75 Ω cho dải cơ sở và 50 Ω cho dải rộng.",
+      "D": "100 Ω cho dải cơ sở và 150 Ω cho dải rộng."
+    },
+    "type": "single_choice",
+    "answer": "A",
+    "gold_page": 121,
+    "gold_section_id": "sec_3_1_2",
+    "category": "theory_negation",
+    "is_negation": false
+  },
+  {
+    "id": "val_021",
+    "question": "Thiết bị liên kết mạng nào thực hiện chuyển đổi giao thức ở lớp 7 (lớp ứng dụng) để kết nối hai hệ thống mạng hoàn toàn khác biệt như PROFIBUS và INTERBUS-S?",
+    "options": {
+      "A": "Bộ lặp (Repeater).",
+      "B": "Bộ chia thụ động (Hub).",
+      "C": "Cầu nối (Bridge).",
+      "D": "Cổng giao thức (Gateway)."
+    },
+    "type": "single_choice",
+    "answer": "D",
+    "gold_page": 145,
+    "gold_section_id": "sec_3_4_4",
+    "category": "theory_negation",
+    "is_negation": false
+  },
+  {
+    "id": "val_022",
+    "question": "Phiên bản PROFIBUS-DP nào bổ sung khả năng giao tiếp trực tiếp giữa các trạm tớ (Slave-to-Slave theo Publisher/Subscriber), chế độ đẳng thời và đồng bộ đồng hồ?",
+    "options": {
+      "A": "PROFIBUS-DP-V0.",
+      "B": "PROFIBUS-DP-V2.",
+      "C": "PROFIBUS-DP-V1.",
+      "D": "PROFIBUS-FMS."
+    },
+    "type": "single_choice",
+    "answer": "B",
+    "gold_page": 166,
+    "gold_section_id": "sec_4_1_7",
+    "category": "theory_negation",
+    "is_negation": false
+  },
+  {
+    "id": "val_023",
+    "question": "Nguyên tắc trao đổi dữ liệu đặc trưng giúp INTERBUS đạt hiệu suất và tính thời gian thực rất cao là gì?",
+    "options": {
+      "A": "Tranh chấp ngẫu nhiên CSMA/CD có thuật toán chờ lùi nhị phân.",
+      "B": "Mỗi trạm tự phát sóng vô tuyến quảng bá không cần trạm chủ.",
+      "C": "Hoạt động như một thanh ghi dịch (shift register) khép kín với một khung tổng hợp mang đồng thời dữ liệu ra và đẩy dữ liệu vào về trạm chủ trong cùng một vòng.",
+      "D": "Chỉ truyền từng bit đơn lẻ qua chuyển mạch gói lớp 3 IP."
+    },
+    "type": "single_choice",
+    "answer": "C",
+    "gold_page": 212,
+    "gold_section_id": "sec_4_5_3",
+    "category": "theory_negation",
+    "is_negation": false
+  },
+  {
+    "id": "val_024",
+    "question": "Trên bus trường Foundation Fieldbus H1, trạm lập lịch LAS (Link Active Scheduler) sử dụng cặp lệnh nào để điều phối giao tiếp tuần hoàn theo lịch và giao tiếp không tuần hoàn?",
+    "options": {
+      "A": "Lệnh CD (Compel Data) cho giao tiếp tuần hoàn lập lịch và lệnh PT (Pass Token) cho giao tiếp không tuần hoàn.",
+      "B": "Lệnh SDN cho tuần hoàn và lệnh CSRD cho không tuần hoàn.",
+      "C": "Lệnh RTS cho tuần hoàn và lệnh CTS cho không tuần hoàn.",
+      "D": "Lệnh SYN cho tuần hoàn và lệnh ACK cho không tuần hoàn."
+    },
+    "type": "single_choice",
+    "answer": "A",
+    "gold_page": 231,
+    "gold_section_id": "sec_4_7_3",
+    "category": "theory_negation",
+    "is_negation": false
+  },
+  {
+    "id": "val_025",
+    "question": "Theo Mục 5.3.2, ba đối tượng phân cấp cốt lõi để tổ chức và truy nhập dữ liệu trong chuẩn OPC là gì?",
+    "options": {
+      "A": "OPC Master → OPC Slave → OPC Register.",
+      "B": "OPC Channel → OPC Frame → OPC Bit.",
+      "C": "OPC Client → OPC Router → OPC Gateway.",
+      "D": "OPC Server → OPC Group → OPC Item."
+    },
+    "type": "single_choice",
+    "answer": "D",
+    "gold_page": 266,
+    "gold_section_id": "sec_5_3_2",
+    "category": "theory_negation",
+    "is_negation": false
+  },
+  {
+    "id": "val_026",
+    "question": "Theo Bảng 2.1 (Tổng quan các dịch vụ MMS cơ bản), nhóm dịch vụ nào chịu trách nhiệm đồng bộ hóa việc truy nhập cạnh tranh tài nguyên của một thiết bị trường ảo (VMD)?",
+    "options": {
+      "A": "Domain Management Services.",
+      "B": "Semaphore Management Services.",
+      "C": "Operator Communication Services.",
+      "D": "Environment and General Management Services."
+    },
+    "type": "single_choice",
+    "answer": "B",
+    "gold_page": 68,
+    "gold_section_id": "sec_2_4_6",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_027",
+    "question": "Theo Bảng 2.2 (Tóm tắt các thông số quan trọng của RS-232), điện áp đầu ra hở mạch tối đa và điện dung tải tối đa của RS-232 lần lượt là bao nhiêu?",
+    "options": {
+      "A": "15 V và 500 pF.",
+      "B": "12 V và 1000 pF.",
+      "C": "25 V và 2500 pF.",
+      "D": "6 V và 54 pF."
+    },
+    "type": "single_choice",
+    "answer": "C",
+    "gold_page": 102,
+    "gold_section_id": "sec_2_8_2",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_028",
+    "question": "Theo Bảng 2.3 (Thông số quan trọng của RS-422), phạm vi điện áp chế độ chung V_CM và trở kháng đầu vào tối thiểu của RS-422 là bao nhiêu?",
+    "options": {
+      "A": "-7 V đến +7 V và tối thiểu 4 kΩ.",
+      "B": "-7 V đến +12 V và tối thiểu 12 kΩ.",
+      "C": "-25 V đến +25 V và tối thiểu 3 kΩ.",
+      "D": "-3 V đến +3 V và tối thiểu 100 Ω."
+    },
+    "type": "single_choice",
+    "answer": "A",
+    "gold_page": 105,
+    "gold_section_id": "sec_2_8_3",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_029",
+    "question": "Theo Bảng 2.4 (Thông số quan trọng của RS-485), phạm vi điện áp chế độ chung V_CM và trở kháng đầu vào tối thiểu của RS-485 là bao nhiêu?",
+    "options": {
+      "A": "-7 V đến +7 V và tối thiểu 4 kΩ.",
+      "B": "-5 V đến +5 V và tối thiểu 54 Ω.",
+      "C": "-15 V đến +15 V và tối thiểu 7 kΩ.",
+      "D": "-7 V đến +12 V và tối thiểu 12 kΩ."
+    },
+    "type": "single_choice",
+    "answer": "D",
+    "gold_page": 106,
+    "gold_section_id": "sec_2_8_4",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_030",
+    "question": "Theo Bảng 2.5 (Đặc tính của MBP theo chuẩn IEC 1158-2), tốc độ truyền cố định và số lượng bộ lặp tối đa cho phép là bao nhiêu?",
+    "options": {
+      "A": "187,5 kbit/s và tối đa 9 bộ lặp.",
+      "B": "31,25 kbit/s và tối đa 4 bộ lặp.",
+      "C": "167 kbit/s và tối đa 2 bộ lặp.",
+      "D": "500 kbit/s và tối đa 10 bộ lặp."
+    },
+    "type": "single_choice",
+    "answer": "B",
+    "gold_page": 114,
+    "gold_section_id": "sec_2_8_5",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_031",
+    "question": "Theo Bảng 2.6 (Các bộ cung cấp nguồn chuẩn theo IEC 1158-2), bộ nguồn Kiểu III có mức an toàn riêng, dòng tối đa và số trạm hỗ trợ là bao nhiêu?",
+    "options": {
+      "A": "EEx ia/ib IIC, 110 mA, 9 trạm.",
+      "B": "EEx ib IIC, 110 mA, 9 trạm.",
+      "C": "EEx ib IIB, 250 mA, 22 trạm.",
+      "D": "Không an toàn riêng, 500 mA, 32 trạm."
+    },
+    "type": "single_choice",
+    "answer": "C",
+    "gold_page": 114,
+    "gold_section_id": "sec_2_8_5",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_032",
+    "question": "Theo Bảng 2.7 (Chiều dài cáp dẫn theo IEC 1158-2), với bộ nguồn Kiểu IV (24 V) có tổng dòng tiêu hao tối đa 500 mA, chiều dài cáp tối đa cho tiết diện 0,8 mm² và 1,5 mm² lần lượt là bao nhiêu?",
+    "options": {
+      "A": "650 m và 1900 m.",
+      "B": "1300 m và 1900 m.",
+      "C": "400 m và 500 m.",
+      "D": "900 m và 1000 m."
+    },
+    "type": "single_choice",
+    "answer": "A",
+    "gold_page": 115,
+    "gold_section_id": "sec_2_8_5",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_033",
+    "question": "Theo Bảng 3.1 (Một số kiểu cáp STP theo quy chuẩn AWG), cáp cỡ AWG 24 có tiết diện, đường kính dây và điện trở ΔR tương ứng là bao nhiêu?",
+    "options": {
+      "A": "0,13 mm²; 0,40 mm; 0,280 Ω/m.",
+      "B": "0,32 mm²; 0,64 mm; 0,106 Ω/m.",
+      "C": "0,50 mm²; 0,80 mm; 0,070 Ω/m.",
+      "D": "0,2 mm²; 0,51 mm; 0,178 Ω/m."
+    },
+    "type": "single_choice",
+    "answer": "D",
+    "gold_page": 120,
+    "gold_section_id": "sec_3_1_1",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_034",
+    "question": "Theo đúng Bảng 3.2 (Các loại sợi thủy tinh) trong giáo trình 2006, sợi đơn chế độ có đường kính trong, tích (tốc độ truyền × khoảng cách) và mức giá thành được sách ghi nhận như thế nào?",
+    "options": {
+      "A": "50 μm; ~1 Gbit/s·km; giá thành Cao.",
+      "B": "9 μm; ~100 Gbit/s·km; giá thành Thấp.",
+      "C": "125 μm; ~10 Gbit/s·km; giá thành Trung bình.",
+      "D": "9 μm; ~1 Gbit/s·km; giá thành Cao."
+    },
+    "type": "single_choice",
+    "answer": "B",
+    "gold_page": 125,
+    "gold_section_id": "sec_3_1_3",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_035",
+    "question": "Theo Bảng 4.1 (Chiều dài tối đa của một đoạn mạng PROFIBUS dùng cáp STP loại A), chiều dài tối đa ở tốc độ 187,5 kbit/s và 500 kbit/s lần lượt là bao nhiêu?",
+    "options": {
+      "A": "1200 m và 1000 m.",
+      "B": "400 m và 200 m.",
+      "C": "1000 m và 400 m.",
+      "D": "200 m và 100 m."
+    },
+    "type": "single_choice",
+    "answer": "C",
+    "gold_page": 152,
+    "gold_section_id": "sec_4_1_2",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_036",
+    "question": "Theo Bảng 4.1 của PROFIBUS, khi nâng tốc độ truyền lên 1500 kbit/s và 12000 kbit/s (12 Mbit/s), chiều dài tối đa một đoạn cáp STP loại A tương ứng là bao nhiêu?",
+    "options": {
+      "A": "200 m và 100 m.",
+      "B": "400 m và 200 m.",
+      "C": "1000 m và 400 m.",
+      "D": "100 m và 40 m."
+    },
+    "type": "single_choice",
+    "answer": "A",
+    "gold_page": 152,
+    "gold_section_id": "sec_4_1_2",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_037",
+    "question": "Theo Bảng 4.2 (Ngữ nghĩa khung bức điện FDL của PROFIBUS), các giá trị byte khởi đầu khung thay đổi SD2, khung thẻ bài SD4 và byte kết thúc ED lần lượt là bao nhiêu?",
+    "options": {
+      "A": "SD2 = 10H, SD4 = A2H, ED = E5H.",
+      "B": "SD2 = A2H, SD4 = 68H, ED = 55H.",
+      "C": "SD2 = 68H, SD4 = 10H, ED = D5H.",
+      "D": "SD2 = 68H, SD4 = DCH, ED = 16H."
+    },
+    "type": "single_choice",
+    "answer": "D",
+    "gold_page": 157,
+    "gold_section_id": "sec_4_1_5",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_038",
+    "question": "Theo Bảng 4.5 (Cấu trúc mã căn cước DeviceNet), khoảng giá trị hex của Nhóm thông báo 2 và khoảng giá trị không hợp lệ lần lượt là gì?",
+    "options": {
+      "A": "000–3FF và 600–7BF.",
+      "B": "400–5FF và 7F0–7FF.",
+      "C": "600–7BF và 70C–7EF.",
+      "D": "400–5FF và 000–3FF."
+    },
+    "type": "single_choice",
+    "answer": "B",
+    "gold_page": 193,
+    "gold_section_id": "sec_4_3_4",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_039",
+    "question": "Theo Bảng 4.8 (Các hàm Modbus được các bộ điều khiển Modicon hỗ trợ), mã hàm 03 và mã hàm 06 tương ứng với tên hàm nào?",
+    "options": {
+      "A": "Read Coil Status và Force Single Coil.",
+      "B": "Read Input Registers và Read Exception Status.",
+      "C": "Read Holding Registers và Preset Single Register.",
+      "D": "Read Input Status và Diagnostics."
+    },
+    "type": "single_choice",
+    "answer": "C",
+    "gold_page": 204,
+    "gold_section_id": "sec_4_4_3",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_040",
+    "question": "Theo Bảng 4.9 (Các loại cáp điện Foundation Fieldbus), chiều dài tối đa của cáp Loại A (#18 AWG STP) và cáp Loại B (#22 AWG) lần lượt là bao nhiêu?",
+    "options": {
+      "A": "1900 m và 1200 m.",
+      "B": "1200 m và 400 m.",
+      "C": "400 m và 200 m.",
+      "D": "2000 m và 1000 m."
+    },
+    "type": "single_choice",
+    "answer": "A",
+    "gold_page": 229,
+    "gold_section_id": "sec_4_7_2",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_041",
+    "question": "Theo Bảng 4.10 (Một số loại cáp truyền Ethernet thông dụng) trong giáo trình 2006, biến thể 10BASE2 sử dụng loại cáp nào, chiều dài đoạn tối đa và số trạm tối đa trên một đoạn là bao nhiêu?",
+    "options": {
+      "A": "Cáp đồng trục dày, 500 m, tối đa 100 trạm.",
+      "B": "Đôi dây xoắn, 100 m, tối đa 1024 trạm.",
+      "C": "Cáp quang, 2000 m, tối đa 1024 trạm.",
+      "D": "Cáp đồng trục mỏng, 200 m, tối đa 30 trạm."
+    },
+    "type": "single_choice",
+    "answer": "D",
+    "gold_page": 240,
+    "gold_section_id": "sec_4_8_2",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_042",
+    "question": "Theo Bảng 4.11 (Các loại cáp truyền Fast Ethernet thông dụng), loại cáp và chiều dài đoạn tối đa của 100BASE-FX so với 100BASE-TX là bao nhiêu?",
+    "options": {
+      "A": "100BASE-FX dùng đôi dây xoắn hạng 3 (100 m); 100BASE-TX dùng cáp quang (2000 m).",
+      "B": "100BASE-FX dùng cáp quang (2000 m); 100BASE-TX dùng đôi dây xoắn hạng 5 (100 m).",
+      "C": "100BASE-FX dùng cáp đồng trục (500 m); 100BASE-TX dùng đôi dây xoắn hạng 3 (200 m).",
+      "D": "Cả 100BASE-FX và 100BASE-TX đều có chiều dài tối đa 100 m."
+    },
+    "type": "single_choice",
+    "answer": "B",
+    "gold_page": 248,
+    "gold_section_id": "sec_4_8_8",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_043",
+    "question": "Theo Bảng 4.12 (So sánh tính năng sản phẩm Industrial Ethernet và Ethernet văn phòng), dải nhiệt độ làm việc của thiết bị Synergetic Industrial Ethernet so với Ethernet văn phòng là bao nhiêu?",
+    "options": {
+      "A": "-40°C đến +85°C so với 0°C đến +50°C.",
+      "B": "5°C đến +40°C so với 0°C đến +60°C.",
+      "C": "0°C đến +60°C so với 5°C đến +40°C.",
+      "D": "-20°C đến +70°C so với 10°C đến +35°C."
+    },
+    "type": "single_choice",
+    "answer": "C",
+    "gold_page": 252,
+    "gold_section_id": "sec_4_8_11",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_044",
+    "question": "Theo Bảng 5.1 (Các dịch vụ giao tiếp cho PLC trong IEC 61131-5), dịch vụ nào chỉ quy định phía PLC đáp ứng (X) mà không có yêu cầu từ PLC và không có khối chức năng có sẵn (0)?",
+    "options": {
+      "A": "Truyền nạp chương trình ứng dụng.",
+      "B": "Thu thập dữ liệu.",
+      "C": "Quản lý nối.",
+      "D": "Kiểm tra thiết bị."
+    },
+    "type": "single_choice",
+    "answer": "A",
+    "gold_page": 262,
+    "gold_section_id": "sec_5_3_1",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_045",
+    "question": "Theo Bảng 5.2 (Các khối chức năng giao tiếp CFB theo IEC 61131-5), cặp khối chức năng nào phục vụ 'Thu thập dữ liệu kiểu lập trình' và 'Kiểm tra thiết bị'?",
+    "options": {
+      "A": "READ và WRITE.",
+      "B": "SEND/RCV và CONNECT.",
+      "C": "NOTIFY/ALARM và REMOTE_VAR.",
+      "D": "USEND/URCV và STATUS/USTATUS."
+    },
+    "type": "single_choice",
+    "answer": "D",
+    "gold_page": 263,
+    "gold_section_id": "sec_5_3_1",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_046",
+    "question": "Khi đối chiếu chéo số trạm tối đa trên toàn mạng giữa PROFIBUS-DP, DeviceNet, INTERBUS và AS-i (trạm tớ) theo giáo trình, thứ tự tương ứng đúng là bộ nào?",
+    "options": {
+      "A": "64 — 126 — 31 — 256.",
+      "B": "126 — 64 — 256 — 31.",
+      "C": "32 — 64 — 126 — 247.",
+      "D": "127 — 32 — 512 — 62."
+    },
+    "type": "single_choice",
+    "answer": "B",
+    "gold_page": 152,
+    "gold_section_id": "sec_4_1_2",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_047",
+    "question": "Nhóm hệ thống bus công nghiệp nào sau đây hỗ trợ đồng tải nguồn cung cấp và dữ liệu trên cùng một đường cáp hai dây theo giáo trình 2006?",
+    "options": {
+      "A": "PROFIBUS-DP, Modbus RTU và INTERBUS.",
+      "B": "CAN 2.0B, Ethernet 10BASE2 và Modbus Plus.",
+      "C": "PROFIBUS-PA, Foundation Fieldbus H1 và AS-i.",
+      "D": "RS-232, Fast Ethernet 100BASE-TX và PROFIBUS-FMS."
+    },
+    "type": "single_choice",
+    "answer": "C",
+    "gold_page": 220,
+    "gold_section_id": "sec_4_6_2",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_048",
+    "question": "Khi so sánh chéo tốc độ truyền và chiều dài tối đa giữa CAN (ISO 11898) và DeviceNet, cặp thông số nào sau đây khớp chính xác với giáo trình?",
+    "options": {
+      "A": "CAN đạt tối đa 1 Mbit/s ở ≤ 40 m; DeviceNet có 3 tốc độ 125 kbit/s (500 m), 250 kbit/s (250 m) và 500 kbit/s (100 m).",
+      "B": "CAN đạt tối đa 12 Mbit/s ở 100 m; DeviceNet cố định ở 31,25 kbit/s.",
+      "C": "CAN chỉ chạy tối đa 167 kbit/s; DeviceNet đạt 100 Mbit/s ở 100 m.",
+      "D": "Cả CAN và DeviceNet đều cố định tốc độ 500 kbit/s trên tổng chiều dài 13 km."
+    },
+    "type": "single_choice",
+    "answer": "A",
+    "gold_page": 189,
+    "gold_section_id": "sec_4_3",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_049",
+    "question": "So sánh phương pháp truy nhập đường truyền (MAC) giữa Modbus chuẩn, Modbus Plus, CAN và Foundation Fieldbus H1 cho kết quả tương ứng là gì?",
+    "options": {
+      "A": "CSMA/CD — Master/Slave — Token Passing — TDMA.",
+      "B": "Token Passing — CSMA/CA — Master/Slave — CSMA/CD.",
+      "C": "Master/Slave — CSMA/CD — TDMA — Token Passing.",
+      "D": "Master/Slave — Token-Passing — CSMA/CA — bộ lập lịch LAS (CD/PT)."
+    },
+    "type": "single_choice",
+    "answer": "D",
+    "gold_page": 205,
+    "gold_section_id": "sec_4_4_5",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_050",
+    "question": "So sánh đặc trưng tốc độ truyền tiêu chuẩn, tổng chiều dài tối đa và cấu trúc mạng giữa INTERBUS và AS-i, phương án nào chính xác?",
+    "options": {
+      "A": "INTERBUS: 167 kbit/s, tối đa 100 m, cấu trúc tự do; AS-i: 500 kbit/s, tối đa 13 km, mạch vòng phân cấp.",
+      "B": "INTERBUS: 500 kbit/s, tổng tới 13 km, mạch vòng tích cực phân cấp; AS-i: 167 kbit/s, tối đa 100 m (không bộ lặp), cấu trúc tự do.",
+      "C": "INTERBUS: 12 Mbit/s, 1200 m, đường thẳng; AS-i: 31,25 kbit/s, 1900 m, hình sao.",
+      "D": "Cả INTERBUS và AS-i đều chạy ở tốc độ 1 Mbit/s trên chiều dài tối đa 500 m."
+    },
+    "type": "single_choice",
+    "answer": "B",
+    "gold_page": 210,
+    "gold_section_id": "sec_4_5_2",
+    "category": "table_cross_bus",
+    "is_negation": false
+  },
+  {
+    "id": "val_051",
+    "question": "Theo Hình 1.2 (Mô hình phân cấp chức năng công ty sản xuất công nghiệp), thứ tự 5 cấp chức năng từ trên xuống dưới là gì?",
+    "options": {
+      "A": "Quản lý công ty → Điều hành sản xuất → Điều khiển giám sát → Điều khiển → Chấp hành.",
+      "B": "Chấp hành → Điều khiển → Điều khiển giám sát → Điều hành sản xuất → Quản lý công ty.",
+      "C": "Quản lý công ty → Điều khiển giám sát → Điều hành sản xuất → Chấp hành → Điều khiển.",
+      "D": "Mạng công ty → Mạng xí nghiệp → Bus hệ thống → Bus trường → Bus cảm biến."
+    },
+    "type": "single_choice",
+    "answer": "A",
+    "gold_page": 20,
+    "gold_section_id": "sec_1_3",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_052",
+    "question": "Theo Hình 2.8 (Các cấu trúc dạng bus), ba dạng bố trí vật lý được minh họa lần lượt là gì?",
+    "options": {
+      "A": "Hình sao, hình cây và mạch vòng đúp FDDI.",
+      "B": "Điểm-điểm, chuyển mạch gói và mạng lưới (mesh).",
+      "C": "Daisy-chain (nối chuỗi), trunk-line/drop-line (đường trục/đường nhánh) và mạch vòng không tích cực.",
+      "D": "Mạch vòng tích cực, hình sao có Hub và hình sao có Switch."
+    },
+    "type": "single_choice",
+    "answer": "C",
+    "gold_page": 43,
+    "gold_section_id": "sec_2_3_1",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_053",
+    "question": "Trên Hình 2.10 (Xử lý sự cố trong mạch vòng đúp 8 trạm), khi xảy ra sự cố hỏng tại trạm 3 thì mạch vòng đúp tự phục hồi như thế nào?",
+    "options": {
+      "A": "Toàn bộ 8 trạm đều ngừng hoạt động cho đến khi thay cáp mới.",
+      "B": "Hai trạm lân cận là trạm 2 và trạm 4 tự động đấu tắt qua đường dây dự phòng phía trong để loại trạm 3 ra khỏi mạch vòng kín.",
+      "C": "Trạm 1 và trạm 8 ngắt nguồn cấp của toàn mạch vòng.",
+      "D": "Chỉ trạm 3 tự khởi động lại và phát tín hiệu qua đường vô tuyến."
+    },
+    "type": "single_choice",
+    "answer": "B",
+    "gold_page": 46,
+    "gold_section_id": "sec_2_3_2",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_054",
+    "question": "Theo Hình 2.14 (Dịch vụ có xác nhận và dịch vụ không xác nhận), dịch vụ có xác nhận sử dụng đủ 4 nguyên hàm theo thứ tự nào?",
+    "options": {
+      "A": "connect.ind → connect.req → connect.con → connect.res.",
+      "B": "connect.req → connect.res → connect.ind → connect.con.",
+      "C": "disconnect.req → disconnect.ind → disconnect.res → disconnect.con.",
+      "D": "connect.req → connect.ind → connect.res → connect.con."
+    },
+    "type": "single_choice",
+    "answer": "D",
+    "gold_page": 50,
+    "gold_section_id": "sec_2_4_1",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_055",
+    "question": "Theo Hình 2.28 (Mã hóa bit Manchester-II và AFP), quy ước biểu diễn bit 0 và bit 1 của mã Manchester-II tại giữa chu kỳ bit là gì?",
+    "options": {
+      "A": "Bit 0 ứng với sườn lên (thấp lên cao), bit 1 ứng với sườn xuống (cao xuống thấp).",
+      "B": "Bit 0 ứng với sườn xuống (cao xuống thấp), bit 1 ứng với sườn lên (thấp lên cao).",
+      "C": "Bit 0 giữ mức cao cả chu kỳ, bit 1 giữ mức thấp cả chu kỳ.",
+      "D": "Cả bit 0 và bit 1 đều không có chuyển mức ở giữa chu kỳ bit."
+    },
+    "type": "single_choice",
+    "answer": "A",
+    "gold_page": 94,
+    "gold_section_id": "sec_2_7_3",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_056",
+    "question": "Theo Hình 2.35 (Quy định trạng thái logic của tín hiệu RS-232), dải điện áp tương ứng với mức logic 0, khu vực quá độ và mức logic 1 lần lượt là gì?",
+    "options": {
+      "A": "Logic 0: -15 V..-3 V; Quá độ: -3 V..+3 V; Logic 1: +3 V..+15 V.",
+      "B": "Logic 0: +1,5 V..+5 V; Quá độ: -1,5 V..+1,5 V; Logic 1: -5 V..-1,5 V.",
+      "C": "Logic 0: +3 V..+15 V; Quá độ: -3 V..+3 V; Logic 1: -15 V..-3 V.",
+      "D": "Logic 0: 0 V..+5 V; Quá độ: +5 V..+12 V; Logic 1: +12 V..+24 V."
+    },
+    "type": "single_choice",
+    "answer": "C",
+    "gold_page": 101,
+    "gold_section_id": "sec_2_8_2",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_057",
+    "question": "Theo Hình 2.36 (Sơ đồ giắc cắm RS-232 loại DB-9), chức năng và chiều tín hiệu của các chân 2, 3 và 5 là gì?",
+    "options": {
+      "A": "Chân 2: TxD (DTE → DCE); Chân 3: RxD (DTE ← DCE); Chân 5: DTR.",
+      "B": "Chân 2: RxD (DTE ← DCE); Chân 3: TxD (DTE → DCE); Chân 5: GND (nối chung).",
+      "C": "Chân 2: RTS (DTE → DCE); Chân 3: CTS (DTE ← DCE); Chân 5: RI.",
+      "D": "Chân 2: DCD; Chân 3: DSR; Chân 5: RxD."
+    },
+    "type": "single_choice",
+    "answer": "B",
+    "gold_page": 103,
+    "gold_section_id": "sec_2_8_2",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_058",
+    "question": "Theo Hình 2.40 (Quy định trạng thái logic tín hiệu RS-485), ngưỡng điện áp chênh lệch tối thiểu ở bên phát, độ nhạy bên thu và phạm vi làm việc cho phép lần lượt là bao nhiêu?",
+    "options": {
+      "A": "±3 V, ±1 V và -25 V..+25 V.",
+      "B": "±5 V, ±2 V và -12 V..+12 V.",
+      "C": "±0,5 V, ±0,05 V và -3 V..+3 V.",
+      "D": "±1,5 V, ±0,2 V (±200 mV) và -6 V..+6 V."
+    },
+    "type": "single_choice",
+    "answer": "D",
+    "gold_page": 108,
+    "gold_section_id": "sec_2_8_4",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_059",
+    "question": "Nhận định sau đúng hay sai: Theo Hình 2.41 (Định nghĩa một tải đơn vị RS-485), trong dải điện áp chế độ chung từ -7 V đến +12 V, dòng điện cho phép của 1 tải đơn vị (1 UL) nằm trong khoảng từ -0,8 mA đến +1 mA.",
+    "options": {},
+    "type": "true_false",
+    "answer": "Đúng",
+    "gold_page": 108,
+    "gold_section_id": "sec_2_8_4",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_060",
+    "question": "Theo Hình 2.45 (Các phương pháp chặn đầu cuối RS-485/RS-422), phương pháp chặn nào bổ sung hai điện trở kéo dây A lên V+ và kéo dây B xuống đất để đạt tốc độ cao và chất lượng tốt (dù tổn hao nguồn cao)?",
+    "options": {
+      "A": "Phương pháp chặn Tin cậy (fail-safe biasing).",
+      "B": "Phương pháp Không chặn.",
+      "C": "Phương pháp chặn RC (điện trở nối tiếp tụ điện).",
+      "D": "Phương pháp nối tắt trực tiếp hai dây A và B."
+    },
+    "type": "single_choice",
+    "answer": "A",
+    "gold_page": 112,
+    "gold_section_id": "sec_2_8_4",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_061",
+    "question": "Theo Hình 3.11 (Cấu trúc tiêu biểu một bảng mạch giao diện bus), khối nào sau đây nằm BÊN TRONG vùng nét đứt 'Vi mạch chuyên dụng (ASIC)'?",
+    "options": {
+      "A": "Giắc cắm bus và khối nguồn +24VDC.",
+      "B": "Bộ thu phát RS-485 và mạch cách ly quang.",
+      "C": "UART, EPROM/EEPROM/Flash, RAM, Vi xử lý (xử lý giao thức) và giao diện với vi mạch thiết bị/IO-Driver.",
+      "D": "Chỉ riêng Timer Watchdog và bộ lặp tín hiệu."
+    },
+    "type": "single_choice",
+    "answer": "C",
+    "gold_page": 129,
+    "gold_section_id": "sec_3_2_1",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_062",
+    "question": "Nhận định sau đúng hay sai: Theo Hình 3.28 (Nguyên tắc làm việc của bộ chia và bộ chuyển mạch), khi trạm 2 gửi khung dữ liệu cho trạm 4 thì HUB phát đồng loạt ra cả 5 cổng còn lại, trong khi SWITCH chỉ chuyển duy nhất ra cổng tới trạm 4.",
+    "options": {},
+    "type": "true_false",
+    "answer": "Đúng",
+    "gold_page": 147,
+    "gold_section_id": "sec_3_5",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_063",
+    "question": "Theo Hình 4.4 (Ký tự khung UART sử dụng trong PROFIBUS), một ký tự khung gồm bao nhiêu bit và cấu trúc sắp xếp từ bit 1 đến bit cuối như thế nào?",
+    "options": {
+      "A": "10 bit: 1 Start (0), 7 bit dữ liệu, 1 Parity lẻ, 1 Stop (1).",
+      "B": "11 bit: Bit 1 Start (0), Bit 2..9 dữ liệu truyền từ LSB tới MSB, Bit 10 Parity chẵn, Bit 11 Stop (1).",
+      "C": "11 bit: Bit 1 Start (1), Bit 2..9 dữ liệu truyền từ MSB tới LSB, Bit 10 Parity lẻ, Bit 11 Stop (0).",
+      "D": "12 bit: 2 Start, 8 bit dữ liệu, 1 Parity chẵn, 1 Stop."
+    },
+    "type": "single_choice",
+    "answer": "B",
+    "gold_page": 158,
+    "gold_section_id": "sec_4_1_5",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_064",
+    "question": "Nhận định sau đúng hay sai: Trên Hình 4.9 (Cấu hình ghép nối PROFIBUS-DP/PA), bộ chuyển đổi DP/PA-Link đóng vai trò là một trạm chủ (DP-Master) trên đường bus PROFIBUS-DP.",
+    "options": {},
+    "type": "true_false",
+    "answer": "Sai",
+    "gold_page": 173,
+    "gold_section_id": "sec_4_1_8",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_065",
+    "question": "Theo Hình 4.11 (Cấu trúc khung dữ liệu ở CAN), độ dài các trường Khởi đầu khung (SOF), Phân xử (Arbitration), Điều khiển (Control), CRC và Kết thúc khung (EOF) tương ứng là bao nhiêu bit?",
+    "options": {
+      "A": "1 bit — 12 bit (hoặc 32 bit) — 6 bit — 15+1 bit — 7 bit.",
+      "B": "8 bit — 16 bit — 8 bit — 16 bit — 8 bit.",
+      "C": "1 bit — 8 bit — 4 bit — 8 bit — 1 bit.",
+      "D": "2 bit — 11 bit — 8 bit — 32 bit — 6 bit."
+    },
+    "type": "single_choice",
+    "answer": "A",
+    "gold_page": 180,
+    "gold_section_id": "sec_4_2_4",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_066",
+    "question": "Theo Hình 4.12 (Cấu trúc khung lỗi ở CAN), độ dài của Cờ lỗi (Error Flag), vùng xếp chồng cờ lỗi và Phân cách lỗi (Error Delimiter) lần lượt là bao nhiêu bit?",
+    "options": {
+      "A": "4 bit — 0..4 bit — 6 bit.",
+      "B": "8 bit — 0..8 bit — 7 bit.",
+      "C": "15 bit — 1 bit — 7 bit.",
+      "D": "6 bit — 0..6 bit — 8 bit."
+    },
+    "type": "single_choice",
+    "answer": "D",
+    "gold_page": 182,
+    "gold_section_id": "sec_4_2_4",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_067",
+    "question": "Nhận định sau đúng hay sai: Theo Hình 4.24 (Cấu trúc khung giao thức INTERBUS lớp 2), một khung tuần hoàn gồm từ Loopback (2 byte), Dữ liệu sử dụng (0–512 byte), CRC (2 byte) và CNTR (2 byte).",
+    "options": {},
+    "type": "true_false",
+    "answer": "Đúng",
+    "gold_page": 214,
+    "gold_section_id": "sec_4_5_4",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_068",
+    "question": "Theo Hình 4.29 (Cấu trúc bức điện AS-i), độ dài của lời gọi từ trạm chủ, khoảng nghỉ 'Nghe' và khung trả lời từ trạm tớ lần lượt là bao nhiêu?",
+    "options": {
+      "A": "Lời gọi 11 bit — Nghe 1..2 bit — Trả lời 11 bit.",
+      "B": "Lời gọi 14 bit (5 bit địa chỉ + 5 bit thông tin) — Nghe 3..8 thời gian bit — Trả lời 7 bit (4 bit thông tin).",
+      "C": "Lời gọi 16 bit — Nghe 10..15 bit — Trả lời 8 bit.",
+      "D": "Lời gọi 32 bit — Nghe 33 bit — Trả lời 16 bit."
+    },
+    "type": "single_choice",
+    "answer": "B",
+    "gold_page": 223,
+    "gold_section_id": "sec_4_6_5",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_069",
+    "question": "Theo Hình 4.43 (Cấu trúc khung MAC theo IEEE 802.3/Ethernet), độ dài và giá trị các trường Preamble, SFD và mã kiểm lỗi FCS lần lượt là gì?",
+    "options": {
+      "A": "Preamble 1 byte (10H), SFD 1 byte (68H), FCS 1 byte (HD=4).",
+      "B": "Preamble 4 byte, SFD 2 byte, FCS 2 byte (CRC-16).",
+      "C": "Preamble 7 byte (55...55H), SFD 1 byte (D5H), FCS 4 byte (CRC-32).",
+      "D": "Preamble 8 byte, SFD 4 byte, FCS 1 byte (LRC)."
+    },
+    "type": "single_choice",
+    "answer": "C",
+    "gold_page": 243,
+    "gold_section_id": "sec_4_8_4",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_070",
+    "question": "Nhận định sau đúng hay sai: Theo Hình 5.2 (Kiến trúc sơ lược của OPC), các ứng dụng viết bằng Visual Basic và VB Scripts giao tiếp với OPC Server thông qua Custom Interfaces thay vì Automation Interface.",
+    "options": {},
+    "type": "true_false",
+    "answer": "Sai",
+    "gold_page": 266,
+    "gold_section_id": "sec_5_3_2",
+    "category": "diagram_detail",
+    "is_negation": false
+  },
+  {
+    "id": "val_071",
+    "question": "Chọn tất cả các lợi ích đúng của việc sử dụng mạng truyền thông công nghiệp thay cho nối dây truyền thống theo Chương 1:",
+    "options": {
+      "A": "Giảm mạnh chi phí dây dẫn, công lắp đặt và đơn giản hóa cấu trúc liên kết.",
+      "B": "Tăng khả năng chẩn đoán, giám sát và mở rộng hệ thống linh hoạt.",
+      "C": "Hỗ trợ điều khiển phân tán và tích hợp thông tin giữa các cấp trong xí nghiệp.",
+      "D": "Loại bỏ hoàn toàn nhu cầu sử dụng bất kỳ phần mềm giao thức nào ở các thiết bị trường."
+    },
+    "type": "multi_choice",
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "gold_page": 18,
+    "gold_section_id": "sec_1_2",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_072",
+    "question": "Chọn tất cả các đặc điểm đúng với cấu trúc mạch vòng tích cực (Mục 2.3.2):",
+    "options": {
+      "A": "Mỗi trạm tham gia nhận và tái tạo (chuyển tiếp) tín hiệu sang trạm kế tiếp theo chiều nhất định.",
+      "B": "Không thể sử dụng cáp quang vì cáp quang chỉ dùng cho cấu trúc bus thụ động.",
+      "C": "Có thể tăng độ tin cậy khi xảy ra sự cố bằng mạch vòng đúp hoặc bộ chuyển mạch by-pass.",
+      "D": "Không cần nguồn điện tại các trạm trung gian để tín hiệu đi hết vòng."
+    },
+    "type": "multi_choice",
+    "answer": [
+      "A",
+      "C"
+    ],
+    "gold_page": 45,
+    "gold_section_id": "sec_2_3_2",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_073",
+    "question": "Những đặc điểm nào sau đây đúng với phương pháp truy nhập đường truyền Chủ/tớ (Master/Slave) trong Mục 2.5.2?",
+    "options": {
+      "A": "Trạm chủ (Master) chủ động kiểm soát hoàn toàn quyền truy nhập bus và hỏi tuần tự các trạm tớ.",
+      "B": "Trạm tớ (Slave) chỉ được phép gửi dữ liệu khi nhận được yêu cầu từ trạm chủ.",
+      "C": "Các trạm tớ có thể tự do tranh chấp phát đồng thời theo CSMA/CD bất cứ lúc nào.",
+      "D": "Đảm bảo tính tiền định về thời gian đáp ứng nhưng có điểm yếu nếu trạm chủ gặp sự cố."
+    },
+    "type": "multi_choice",
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "gold_page": 72,
+    "gold_section_id": "sec_2_5_2",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_074",
+    "question": "Chọn tất cả các phương pháp mã hóa bit có khả năng triệt tiêu thành phần dòng một chiều (phù hợp cho đồng tải nguồn) theo Mục 2.7:",
+    "options": {
+      "A": "Mã hóa NRZ.",
+      "B": "Mã hóa Manchester.",
+      "C": "Mã hóa AFP (xung sườn xoay chiều).",
+      "D": "Mã hóa FSK (dịch tần số)."
+    },
+    "type": "multi_choice",
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "gold_page": 94,
+    "gold_section_id": "sec_2_7_3",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_075",
+    "question": "Chọn tất cả các phát biểu đúng về chuẩn truyền dẫn RS-485 theo Mục 2.8.4:",
+    "options": {
+      "A": "Sử dụng tín hiệu chênh lệch đối xứng giúp chống nhiễu chế độ chung rất tốt.",
+      "B": "Một đoạn chuẩn hỗ trợ tối đa 32 tải đơn vị (32 UL), và có thể lên 64 hoặc 128 trạm nếu dùng bộ thu 1/2 UL hoặc 1/4 UL.",
+      "C": "Cho phép khoảng cách truyền tối đa tới 1200 m (ở tốc độ thấp) và tốc độ tới 10–12 Mbit/s (ở khoảng cách ngắn).",
+      "D": "Chỉ cho phép kết nối điểm-điểm giữa đúng 2 thiết bị và không hỗ trợ cấu trúc đa điểm."
+    },
+    "type": "multi_choice",
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "gold_page": 107,
+    "gold_section_id": "sec_2_8_4",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_076",
+    "question": "Những đặc điểm nào sau đây đúng với cáp quang trong mạng truyền thông công nghiệp (Mục 3.1.3)?",
+    "options": {
+      "A": "Hoàn toàn miễn nhiễm với nhiễu điện từ trường và cách ly điện tuyệt đối giữa các trạm.",
+      "B": "Truyền tín hiệu dựa trên nguyên tắc phản xạ toàn phần tại bề mặt phân cách lõi (n1) và lớp bọc (n2) với n1 > n2.",
+      "C": "Cho phép đồng tải nguồn 24V DC trực tiếp trên sợi thủy tinh giống cáp đồng AS-i.",
+      "D": "Phù hợp cho đường truyền điểm-điểm, cấu trúc hình sao hoặc mạch vòng tích cực."
+    },
+    "type": "multi_choice",
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "gold_page": 123,
+    "gold_section_id": "sec_3_1_3",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_077",
+    "question": "Chọn tất cả các nhận định đúng về vai trò theo mô hình OSI của các thiết bị liên kết mạng trong Mục 3.4:",
+    "options": {
+      "A": "Cầu nối (Bridge) hoạt động ở lớp 2 (LLC) để nối hai mạng con có thể khác lớp 1 hoặc khác lớp con MAC.",
+      "B": "Bộ lặp (Repeater) thực hiện chuyển đổi giao thức lớp 7 giữa PROFIBUS và Modbus.",
+      "C": "Router hoạt động ở lớp 3 (lớp mạng) để tìm đường đi tối ưu giữa các mạng cùng lớp 3 nhưng khác lớp 1–2.",
+      "D": "Gateway hoạt động tới lớp 7 để chuyển đổi giao thức giữa các hệ thống bus khác hẳn nhau."
+    },
+    "type": "multi_choice",
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "gold_page": 143,
+    "gold_section_id": "sec_3_4_2",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_078",
+    "question": "Chọn tất cả các dịch vụ truyền dữ liệu lớp 2 (FDL) thuộc chuẩn PROFIBUS trong Mục 4.1.4:",
+    "options": {
+      "A": "SDN — Gửi dữ liệu không xác nhận (hỗ trợ gửi đồng loạt tới địa chỉ 127).",
+      "B": "SDA — Gửi dữ liệu có xác nhận.",
+      "C": "SRD và CSRD — Gửi và yêu cầu dữ liệu (không tuần hoàn và tuần hoàn).",
+      "D": "TCP-SYN — Bắt tay ba bước lớp vận chuyển."
+    },
+    "type": "multi_choice",
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "gold_page": 156,
+    "gold_section_id": "sec_4_1_4",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_079",
+    "question": "Những đặc điểm nào sau đây đúng với hệ thống bus trường PROFIBUS-PA theo giáo trình?",
+    "options": {
+      "A": "Sử dụng kỹ thuật truyền dẫn MBP theo chuẩn IEC 1158-2 với mã hóa Manchester.",
+      "B": "Tốc độ truyền dữ liệu cố định ở mức 31,25 kbit/s.",
+      "C": "Cho phép cấp nguồn trực tiếp cho thiết bị trường trên cùng đôi dây tín hiệu và đáp ứng an toàn cháy nổ.",
+      "D": "Sử dụng phương pháp truy nhập đường truyền CSMA/CD giống Ethernet cổ điển."
+    },
+    "type": "multi_choice",
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "gold_page": 172,
+    "gold_section_id": "sec_4_1_8",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_080",
+    "question": "Chọn tất cả các phát biểu đúng về mạng CAN theo Mục 4.2:",
+    "options": {
+      "A": "Chuẩn CAN chỉ định nghĩa lớp 1 (vật lý) và lớp 2 (liên kết dữ liệu) trong mô hình OSI.",
+      "B": "Mỗi khung dữ liệu CAN mang từ 0 đến 8 byte dữ liệu sử dụng và kiểm lỗi bằng CRC-15 (HD = 6).",
+      "C": "CAN 2.0A dùng mã căn cước 29 bit, còn CAN 2.0B chỉ dùng mã căn cước 11 bit.",
+      "D": "Nếu hai khung có cùng mã căn cước, DATA FRAME (RTR là bit trội) ưu tiên hơn REMOTE FRAME (RTR là bit lặn)."
+    },
+    "type": "multi_choice",
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "gold_page": 180,
+    "gold_section_id": "sec_4_2_4",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_081",
+    "question": "Chọn tất cả các đặc điểm đúng của hệ thống bus DeviceNet trong Mục 4.3:",
+    "options": {
+      "A": "Xây dựng dựa trên lớp 1 và lớp 2 của CAN (chỉ sử dụng khung chuẩn mã căn cước 11 bit).",
+      "B": "Hỗ trợ tối đa 256 trạm với chiều dài đường nhánh không giới hạn.",
+      "C": "Hỗ trợ tối đa 64 trạm (địa chỉ MAC-ID từ 0 đến 63) với chiều dài nhánh dưới 6 m.",
+      "D": "Áp dụng mô hình giao tiếp nhà sản xuất/người tiêu dùng (Producer/Consumer), hỗ trợ cả chủ/tớ và tay đôi."
+    },
+    "type": "multi_choice",
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "gold_page": 189,
+    "gold_section_id": "sec_4_3_1",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_082",
+    "question": "Chọn tất cả các phát biểu đúng về Foundation Fieldbus H1 và Khối chức năng ứng dụng (Mục 4.7):",
+    "options": {
+      "A": "Lớp sử dụng (User Layer) chuẩn hóa các khối chức năng như AI, AO, DI, DO, PID cho điều khiển phân tán ngay tại thiết bị trường.",
+      "B": "Bên cạnh các khối cơ bản, hệ thống còn định nghĩa các đối tượng Link Objects, Trend Objects, Alert Objects và View Objects.",
+      "C": "H1 hoạt động ở tốc độ 31,25 kbit/s trên chuẩn MBP (IEC 1158-2), hỗ trợ đồng tải nguồn và an toàn cháy nổ.",
+      "D": "Foundation Fieldbus H1 hoàn toàn không có lớp 7 (FMS/FAS) và không hỗ trợ giao tiếp theo lịch."
+    },
+    "type": "multi_choice",
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "gold_page": 235,
+    "gold_section_id": "sec_4_7_6",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_083",
+    "question": "Nhận định sau đúng hay sai: Thời gian lan truyền tín hiệu T_S không có quan hệ trực tiếp với tốc độ truyền thông (bit/s), mà phụ thuộc vào chiều dài và cấu tạo dây dẫn.",
+    "options": {},
+    "type": "true_false",
+    "answer": "Đúng",
+    "gold_page": 34,
+    "gold_section_id": "sec_2_1_2",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_084",
+    "question": "Nhận định sau đúng hay sai: Phương pháp bảo toàn dữ liệu bằng bit chẵn lẻ hai chiều (parity 2 chiều) đạt khoảng cách Hamming HD = 4.",
+    "options": {},
+    "type": "true_false",
+    "answer": "Đúng",
+    "gold_page": 86,
+    "gold_section_id": "sec_2_6_3",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_085",
+    "question": "Nhận định sau đúng hay sai: Trong chuẩn RS-232, mức logic 1 được quy định bằng điện áp dương từ +3 V đến +15 V, còn mức logic 0 bằng điện áp âm từ -15 V đến -3 V.",
+    "options": {},
+    "type": "true_false",
+    "answer": "Sai",
+    "gold_page": 101,
+    "gold_section_id": "sec_2_8_2",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_086",
+    "question": "Nhận định sau đúng hay sai: Router hoạt động ở lớp 2 (liên kết dữ liệu) trong mô hình OSI và không sở hữu địa chỉ mạng riêng trên các mạng mà nó kết nối.",
+    "options": {},
+    "type": "true_false",
+    "answer": "Sai",
+    "gold_page": 144,
+    "gold_section_id": "sec_3_4_3",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_087",
+    "question": "Nhận định sau đúng hay sai: Trong truyền khung PROFIBUS qua RS-485, trước một khung yêu cầu cần thời gian rỗi tối thiểu 33 bit để đồng bộ và không cho phép thời gian rỗi giữa các ký tự UART trong cùng một khung.",
+    "options": {},
+    "type": "true_false",
+    "answer": "Đúng",
+    "gold_page": 158,
+    "gold_section_id": "sec_4_1_5",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_088",
+    "question": "Nhận định sau đúng hay sai: Trong giao thức Modbus chuẩn, địa chỉ 0 được dành riêng cho trạm tớ ưu tiên cao nhất và bắt buộc trạm đó phải gửi khung đáp ứng ngay lập tức.",
+    "options": {},
+    "type": "true_false",
+    "answer": "Sai",
+    "gold_page": 198,
+    "gold_section_id": "sec_4_4_1",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_089",
+    "question": "Nhận định sau đúng hay sai: Việc sử dụng mạng Ethernet chuyển mạch (Switch) ở chế độ song công toàn phần (full-duplex) giúp loại bỏ xung đột CSMA/CD và cải thiện mạnh tính thời gian thực.",
+    "options": {},
+    "type": "true_false",
+    "answer": "Đúng",
+    "gold_page": 246,
+    "gold_section_id": "sec_4_8_7",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_090",
+    "question": "Nhận định sau đúng hay sai: Chuẩn IEC 61131-5 chỉ áp dụng cho thiết bị văn phòng và không định nghĩa bất kỳ khối chức năng giao tiếp chuẩn nào cho bộ điều khiển lập trình PLC.",
+    "options": {},
+    "type": "true_false",
+    "answer": "Sai",
+    "gold_page": 261,
+    "gold_section_id": "sec_5_3_1",
+    "category": "multi_and_tf",
+    "is_negation": false
+  },
+  {
+    "id": "val_091",
+    "question": "Tính thời gian truyền 1 bit (T_B) trên đường truyền công nghiệp có tốc độ truyền thông là 500 kbit/s.",
+    "options": {
+      "A": "0,5 µs",
+      "B": "2 µs",
+      "C": "5 µs",
+      "D": "20 µs"
+    },
+    "type": "calculation",
+    "answer": "B",
+    "gold_page": 33,
+    "gold_section_id": "sec_2_1_2",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_092",
+    "question": "Tính thời gian lan truyền tín hiệu T_S trên đoạn cáp bọc Polyethylen (hệ số vận tốc k ≈ 0,67, vận tốc lan truyền 200.000.000 m/s) dài 1200 m.",
+    "options": {
+      "A": "6 µs",
+      "B": "4 µs",
+      "C": "12 µs",
+      "D": "60 µs"
+    },
+    "type": "calculation",
+    "answer": "A",
+    "gold_page": 34,
+    "gold_section_id": "sec_2_1_2",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_093",
+    "question": "Theo quy ước lượng thông tin của giáo trình Hoàng Minh Sơn (2006) (1 kbit = 1024 bit, 1 byte = 8 bit), hãy tính dung lượng 2 kB tương đương bằng bao nhiêu bit?",
+    "options": {
+      "A": "16000 bit",
+      "B": "8192 bit",
+      "C": "16384 bit",
+      "D": "2048 bit"
+    },
+    "type": "calculation",
+    "answer": "C",
+    "gold_page": 28,
+    "gold_section_id": "sec_2_1_1",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_094",
+    "question": "Một hệ thống truyền thông hoạt động ở tốc độ điều chế 9600 Baud và sử dụng 4 trạng thái tín hiệu (mỗi nhịp mang 2 bit). Tính tốc độ truyền bit của hệ thống.",
+    "options": {
+      "A": "4800 bit/s",
+      "B": "9600 bit/s",
+      "C": "38400 bit/s",
+      "D": "19200 bit/s"
+    },
+    "type": "calculation",
+    "answer": "D",
+    "gold_page": 33,
+    "gold_section_id": "sec_2_1_2",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_095",
+    "question": "Theo điều kiện ràng buộc CSMA/CD trong giáo trình (l · v < 100.000.000 · n), tính chiều dài bức điện tối thiểu cho mạng Fast Ethernet tốc độ 100 Mbit/s có chiều dài dây dẫn 100 m.",
+    "options": {
+      "A": "100 bit",
+      "B": "50 bit",
+      "C": "200 bit",
+      "D": "512 bit"
+    },
+    "type": "calculation",
+    "answer": "A",
+    "gold_page": 79,
+    "gold_section_id": "sec_2_5_5",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_096",
+    "question": "Áp dụng điều kiện ràng buộc CSMA/CD với vận tốc lan truyền 200.000.000 m/s, tính chiều dài khung tối thiểu cho mạng Ethernet tốc độ 10 Mbit/s có chiều dài đường truyền tối đa 2500 m.",
+    "options": {
+      "A": "125 bit",
+      "B": "250 bit",
+      "C": "500 bit",
+      "D": "1000 bit"
+    },
+    "type": "calculation",
+    "answer": "B",
+    "gold_page": 79,
+    "gold_section_id": "sec_2_5_5",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_097",
+    "question": "Một giao thức bus trường sử dụng mã kiểm lỗi có khoảng cách Hamming HD = 6. Tính số bit lỗi ngẫu nhiên tối đa trong một bức điện có thể phát hiện chắc chắn được.",
+    "options": {
+      "A": "6 bit",
+      "B": "4 bit",
+      "C": "5 bit",
+      "D": "3 bit"
+    },
+    "type": "calculation",
+    "answer": "C",
+    "gold_page": 84,
+    "gold_section_id": "sec_2_6_1",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_098",
+    "question": "Một hệ thống bảo toàn dữ liệu đạt khoảng cách Hamming HD = 5. Tính số bit lỗi tối đa có thể tự động sửa được trong mỗi bức điện.",
+    "options": {
+      "A": "1 bit",
+      "B": "3 bit",
+      "C": "4 bit",
+      "D": "2 bit"
+    },
+    "type": "calculation",
+    "answer": "D",
+    "gold_page": 84,
+    "gold_section_id": "sec_2_6_1",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_099",
+    "question": "Tính hiệu suất truyền dữ liệu E = m·(1 - p)^n / n với số bit dữ liệu m = 8 bit, chiều dài bức điện n = 11 bit và tỉ lệ bit lỗi p = 10^-3 (Ví dụ 1 trong giáo trình).",
+    "options": {
+      "A": "0,72 (71,9%)",
+      "B": "0,325 (32,5%)",
+      "C": "0,50 (50,0%)",
+      "D": "0,88 (88,0%)"
+    },
+    "type": "calculation",
+    "answer": "A",
+    "gold_page": 84,
+    "gold_section_id": "sec_2_6_1",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_100",
+    "question": "Hãy tính chuỗi bit phần dư CRC (dạng nhị phân 3 bit) khi chia dãy dữ liệu nhị phân 110101 cho đa thức sinh G = 1011 (Ví dụ minh họa trong giáo trình).",
+    "options": {},
+    "type": "calculation",
+    "answer": "111",
+    "gold_page": 89,
+    "gold_section_id": "sec_2_6_4",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_101",
+    "question": "Trên một đoạn mạng RS-485 tiêu chuẩn hỗ trợ tối đa 32 tải đơn vị (32 UL), nếu mỗi thiết bị sử dụng bộ thu có tải đơn vị bằng 1/4 UL thì đoạn mạng ghép nối được tối đa bao nhiêu thiết bị?",
+    "options": {
+      "A": "32 thiết bị",
+      "B": "64 thiết bị",
+      "C": "128 thiết bị",
+      "D": "256 thiết bị"
+    },
+    "type": "calculation",
+    "answer": "C",
+    "gold_page": 108,
+    "gold_section_id": "sec_2_8_4",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_102",
+    "question": "Tính điện trở tương đương trên đường dây RS-485 khi mắc hai điện trở chặn đầu cuối 120 Ω song song ở hai đầu mút của đoạn cáp.",
+    "options": {
+      "A": "240 Ω",
+      "B": "60 Ω",
+      "C": "120 Ω",
+      "D": "30 Ω"
+    },
+    "type": "calculation",
+    "answer": "B",
+    "gold_page": 111,
+    "gold_section_id": "sec_2_8_4",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_103",
+    "question": "Áp dụng công thức Nyquist tính tốc độ truyền dữ liệu cực đại cho kênh truyền không nhiễu có băng thông H = 3000 Hz sử dụng X = 4 mức tín hiệu.",
+    "options": {
+      "A": "6000 bit/s",
+      "B": "24000 bit/s",
+      "C": "3000 bit/s",
+      "D": "12000 bit/s"
+    },
+    "type": "calculation",
+    "answer": "D",
+    "gold_page": 117,
+    "gold_section_id": "sec_3_1",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_104",
+    "question": "Áp dụng định lý Shannon tính tốc độ truyền dữ liệu tối đa của một kênh có nhiễu băng thông H = 3000 Hz và tỉ số tín hiệu trên nhiễu SNR = 30 dB.",
+    "options": {
+      "A": "29,9 kbit/s",
+      "B": "9,0 kbit/s",
+      "C": "15,0 kbit/s",
+      "D": "60,0 kbit/s"
+    },
+    "type": "calculation",
+    "answer": "A",
+    "gold_page": 118,
+    "gold_section_id": "sec_3_1",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_105",
+    "question": "Một khung bức điện PROFIBUS lớp 2 có tổng chiều dài 20 byte. Biết mỗi byte truyền xuống lớp vật lý RS-485 theo ký tự khung UART gồm 11 bit. Tính tổng số bit phải truyền trên đường dây.",
+    "options": {
+      "A": "160 bit",
+      "B": "200 bit",
+      "C": "220 bit",
+      "D": "240 bit"
+    },
+    "type": "calculation",
+    "answer": "C",
+    "gold_page": 158,
+    "gold_section_id": "sec_4_1_5",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_106",
+    "question": "Một bức điện PROFIBUS-DP có tổng chiều dài 20 byte (mỗi byte gồm 11 bit UART) được truyền ở tốc độ 500 kbit/s. Tính thời gian truyền xong bức điện này trên đường dây bằng bao nhiêu micro-giây (µs)?",
+    "options": {
+      "A": "320 µs",
+      "B": "440 µs",
+      "C": "220 µs",
+      "D": "880 µs"
+    },
+    "type": "calculation",
+    "answer": "B",
+    "gold_page": 158,
+    "gold_section_id": "sec_4_1_5",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_107",
+    "question": "Tính tổng số bit của một khung dữ liệu chuẩn CAN 2.0A mang 8 byte dữ liệu (không tính bit nhồi, có tính 3 bit khoảng cách giữa hai khung IFS).",
+    "options": {
+      "A": "64 bit",
+      "B": "96 bit",
+      "C": "131 bit",
+      "D": "111 bit"
+    },
+    "type": "calculation",
+    "answer": "D",
+    "gold_page": 180,
+    "gold_section_id": "sec_4_2_4",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_108",
+    "question": "Tính thời gian khoảng lặng tối thiểu t3.5 (tính bằng ms, làm tròn 2 chữ số thập phân) để tách khung trong chế độ Modbus RTU ở tốc độ 9600 bit/s (mỗi ký tự gồm 11 bit).",
+    "options": {},
+    "type": "calculation",
+    "answer": "4.01 ms",
+    "gold_page": 202,
+    "gold_section_id": "sec_4_4_3",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_109",
+    "question": "Tính thời gian chu kỳ bus thực tế (tính bằng ms) của mạng AS-i trong trường hợp truyền không lỗi với tối đa 31 trạm tớ theo ví dụ trong giáo trình (33 bức điện × 25 bit × 6 µs/bit).",
+    "options": {},
+    "type": "calculation",
+    "answer": "4.95 ms",
+    "gold_page": 225,
+    "gold_section_id": "sec_4_6_6",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_110",
+    "question": "Tính thời gian của một khe thời gian (slot time ứng với 512 bit) trong thuật toán chờ lùi nhị phân BEB của mạng Ethernet tốc độ 10 Mbit/s (tính bằng µs).",
+    "options": {},
+    "type": "calculation",
+    "answer": "51.2 µs",
+    "gold_page": 244,
+    "gold_section_id": "sec_4_8_5",
+    "category": "calculation",
+    "is_negation": false
+  },
+  {
+    "id": "val_111",
+    "question": "Trong chuẩn PROFINET over TSN (Time-Sensitive Networking), cơ chế định lịch lưu lượng theo cửa sổ thời gian (Time-Aware Shaper) được quy định ở tiểu chuẩn IEEE nào?",
+    "options": {
+      "A": "IEEE 802.1Qbv",
+      "B": "IEEE 802.1Qbu",
+      "C": "IEEE 802.1AS-2020",
+      "D": "IEEE 802.1CB"
+    },
+    "type": "single_choice",
+    "answer": "ABSTAIN",
+    "gold_page": null,
+    "gold_section_id": null,
+    "category": "out_of_scope",
+    "is_negation": false
+  },
+  {
+    "id": "val_112",
+    "question": "Trong kiến trúc OPC UA PubSub (Part 14), hai giao thức vận chuyển phổ biến dùng cho mô hình Broker-based và Brokerless lần lượt là gì?",
+    "options": {
+      "A": "MQTT/AMQP và UADP (UDP/Ethernet).",
+      "B": "DCOM và NetBIOS.",
+      "C": "SNMP v1 và Telnet.",
+      "D": "FTP và POP3."
+    },
+    "type": "single_choice",
+    "answer": "ABSTAIN",
+    "gold_page": null,
+    "gold_section_id": null,
+    "category": "out_of_scope",
+    "is_negation": false
+  },
+  {
+    "id": "val_113",
+    "question": "Theo tiêu chuẩn 3GPP Release 16 cho mạng di động công nghiệp 5G URLLC, độ tin cậy mục tiêu của truyền dẫn gói tin và độ trễ mặt phẳng người dùng là bao nhiêu?",
+    "options": {
+      "A": "99,9999% và độ trễ ≤ 1 ms.",
+      "B": "95% và độ trễ 500 ms.",
+      "C": "99% và độ trễ 100 ms.",
+      "D": "90% và độ trễ 1 giây."
+    },
+    "type": "single_choice",
+    "answer": "ABSTAIN",
+    "gold_page": null,
+    "gold_section_id": null,
+    "category": "out_of_scope",
+    "is_negation": false
+  },
+  {
+    "id": "val_114",
+    "question": "Trong giao thức IIoT MQTT v5.0 (OASIS 2019), tính năng nào được bổ sung để cân bằng tải tin nhắn đăng ký giữa nhiều máy khách tiêu thụ cùng một chủ đề?",
+    "options": {
+      "A": "Shared Subscriptions (Đăng ký dùng chung).",
+      "B": "Token Ring Passing.",
+      "C": "CSMA/CD Collision Jam.",
+      "D": "Polling Master/Slave RS-232."
+    },
+    "type": "single_choice",
+    "answer": "ABSTAIN",
+    "gold_page": null,
+    "gold_section_id": null,
+    "category": "out_of_scope",
+    "is_negation": false
+  },
+  {
+    "id": "val_115",
+    "question": "Chuẩn Ethernet-APL (Advanced Physical Layer) dựa trên IEEE 802.3cg (10BASE-T1L) cung cấp tốc độ truyền song công toàn phần và chiều dài đường trục tối đa bằng bao nhiêu?",
+    "options": {
+      "A": "10 Mbit/s trên đôi dây đơn dài tới 1000 m.",
+      "B": "31,25 kbit/s trên chiều dài 1900 m.",
+      "C": "100 Mbit/s trên chiều dài 100 m.",
+      "D": "167 kbit/s trên chiều dài 100 m."
+    },
+    "type": "single_choice",
+    "answer": "ABSTAIN",
+    "gold_page": null,
+    "gold_section_id": null,
+    "category": "out_of_scope",
+    "is_negation": false
+  },
+  {
+    "id": "val_116",
+    "question": "Chuẩn truyền thông không dây công nghiệp IO-Link Wireless (mở rộng của IEC 61131-9) hoạt động ở băng tần ISM nào và hỗ trợ chu kỳ tối thiểu khoảng bao nhiêu?",
+    "options": {
+      "A": "Băng tần 2,4 GHz với chu kỳ 5 ms.",
+      "B": "Băng tần 433 MHz với chu kỳ 1 giây.",
+      "C": "Băng tần 60 GHz với chu kỳ 100 ms.",
+      "D": "Băng tần 900 MHz với chu kỳ 500 ms."
+    },
+    "type": "single_choice",
+    "answer": "ABSTAIN",
+    "gold_page": null,
+    "gold_section_id": null,
+    "category": "out_of_scope",
+    "is_negation": false
+  },
+  {
+    "id": "val_117",
+    "question": "Nhận định sau đúng hay sai: Công nghệ EtherCAT G nâng băng thông lớp vật lý Ethernet công nghiệp lên mức 1 Gbit/s và 10 Gbit/s trong khi vẫn tương thích ngược với các thiết bị EtherCAT 100 Mbit/s.",
+    "options": {},
+    "type": "true_false",
+    "answer": "ABSTAIN",
+    "gold_page": null,
+    "gold_section_id": null,
+    "category": "out_of_scope",
+    "is_negation": false
+  },
+  {
+    "id": "val_118",
+    "question": "Nhận định sau đúng hay sai: Giao thức Thread sử dụng chuẩn không dây IEEE 802.15.4 kết hợp định tuyến IPv6 dạng lưới (6LoWPAN) làm lớp nền cho chuẩn nhà thông minh Matter.",
+    "options": {},
+    "type": "true_false",
+    "answer": "ABSTAIN",
+    "gold_page": null,
+    "gold_section_id": null,
+    "category": "out_of_scope",
+    "is_negation": false
+  },
+  {
+    "id": "val_119",
+    "question": "Đặc tả Eclipse Sparkplug B quy định cấu trúc Topic Namespace và định dạng tuần tự hóa payload (Protocol Buffers) trên nền giao thức MQTT như thế nào?",
+    "options": {},
+    "type": "single_choice",
+    "answer": "ABSTAIN",
+    "gold_page": null,
+    "gold_section_id": null,
+    "category": "out_of_scope",
+    "is_negation": false
+  },
+  {
+    "id": "val_120",
+    "question": "Chuẩn CAN XL (CiA 610) thế hệ thứ ba của họ CAN cho phép kích thước vùng dữ liệu (payload) tối đa bao nhiêu byte và tốc độ pha dữ liệu lên tới bao nhiêu Mbit/s?",
+    "options": {},
+    "type": "single_choice",
+    "answer": "ABSTAIN",
+    "gold_page": null,
+    "gold_section_id": null,
+    "category": "out_of_scope",
+    "is_negation": false
+  }
+]

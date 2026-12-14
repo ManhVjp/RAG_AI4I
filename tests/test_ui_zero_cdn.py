@@ -33,9 +33,9 @@ def test_ui_cockpit_features_present_and_served() -> None:
     js = Path("src/ui/app.js").read_text(encoding="utf-8")
 
     # Kiểm tra đủ yếu tố Buồng lái F1: 90.0s, F1-F4, Ctrl+Enter, Shift+Enter, Auto-Send on Paste, SSE 3 nhịp
-    for needle in ("90.0s", "F1", "F2", "F3", "F4", "Ctrl+Enter", "Shift+Enter", "autoPasteToggle", "negationBadge"):
+    for needle in ("90.0s", "F1", "F2", "F3", "F4", "Ctrl+Enter", "Shift+Enter", "autoPasteToggle", "negationBadge", "ocrPanel", "ocrHighlights", "autoOcrToggle"):
         assert needle in html, f"Thiếu thành phần UI '{needle}' trong index.html"
-    for needle in ("/api/ask_stream", "/health", "GREEN_LOCK", "YELLOW_VERIFYING", "NEEDS_HUMAN_REVIEW", "escapeHtml"):
+    for needle in ("/api/ask_stream", "/api/ocr", "/health", "GREEN_LOCK", "YELLOW_VERIFYING", "NEEDS_HUMAN_REVIEW", "escapeHtml", "extractImageFromClipboard"):
         assert needle in js, f"Thiếu logic '{needle}' trong app.js"
 
     cfg = load_config(env_mode="local")

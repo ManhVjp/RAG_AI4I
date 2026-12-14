@@ -4,7 +4,8 @@ from __future__ import annotations
 from pathlib import Path
 import unicodedata
 
-from src.ingestion.audit_ocr import audit_and_clean
+import pytest
+
 from src.retrieval.text_norm import normalize_nfc, tokenize_tech_vi
 
 
@@ -51,6 +52,8 @@ def test_tokenize_tech_vi_preserves_codes_and_nfc() -> None:
 
 
 def test_audit_ocr_preserves_chapter_heading_and_flags_broken_table(tmp_path: Path) -> None:
+    _mod = pytest.importorskip("src.ingestion.audit_ocr", reason="Luồng A không đóng gói trong Docker runtime")
+    audit_and_clean = _mod.audit_and_clean
     raw_file = tmp_path / "raw_ocr.md"
     clean_file = tmp_path / "clean_ocr.md"
     report_file = tmp_path / "ocr_audit_report.md"

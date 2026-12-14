@@ -9,6 +9,7 @@ huggingface-hub
 pytest
 tqdm
 faiss-cpu
-transformers>=4.51.0
+pillow
+einops
+transformers>=4.55.0,<5.0.0
 accelerate
-vllm>=0.8.5

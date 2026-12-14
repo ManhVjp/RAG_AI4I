@@ -17,14 +17,30 @@ UNIT_GROUPS: dict[str, dict[str, sp.Rational]] = {
         "b": sp.Rational(1),
         "byte": sp.Rational(8),
         "bytes": sp.Rational(8),
-        "B": sp.Rational(8),
-        "kbit": sp.Rational(1000),
-        "kb": sp.Rational(1000),
-        "kbyte": sp.Rational(8000),
+        "kbit": sp.Rational(1024),
+        "kbits": sp.Rational(1024),
+        "kb": sp.Rational(1024),
         "kib": sp.Rational(1024),
-        "kibyte": sp.Rational(8192),
-        "mbit": sp.Rational(10**6),
-        "mbyte": sp.Rational(8 * 10**6),
+        "kbyte": sp.Rational(8 * 1024),
+        "kbytes": sp.Rational(8 * 1024),
+        "kibyte": sp.Rational(8 * 1024),
+        "kibytes": sp.Rational(8 * 1024),
+        "mbit": sp.Rational(1024**2),
+        "mbits": sp.Rational(1024**2),
+        "mb": sp.Rational(1024**2),
+        "mib": sp.Rational(1024**2),
+        "mbyte": sp.Rational(8 * 1024**2),
+        "mbytes": sp.Rational(8 * 1024**2),
+        "mibyte": sp.Rational(8 * 1024**2),
+        "mibytes": sp.Rational(8 * 1024**2),
+        "gbit": sp.Rational(1024**3),
+        "gbits": sp.Rational(1024**3),
+        "gb": sp.Rational(1024**3),
+        "gib": sp.Rational(1024**3),
+        "gbyte": sp.Rational(8 * 1024**3),
+        "gbytes": sp.Rational(8 * 1024**3),
+        "gibyte": sp.Rational(8 * 1024**3),
+        "gibytes": sp.Rational(8 * 1024**3),
     },
     "data_rate": {
         "bps": sp.Rational(1),
@@ -58,6 +74,11 @@ UNIT_GROUPS: dict[str, dict[str, sp.Rational]] = {
         "sec": sp.Rational(1),
         "giây": sp.Rational(1),
         "min": sp.Rational(60),
+        "phút": sp.Rational(60),
+        "h": sp.Rational(3600),
+        "giờ": sp.Rational(3600),
+        "ngày": sp.Rational(86400),
+        "năm": sp.Rational(31536000),
     },
     "length": {
         "mm": sp.Rational(1, 1000),
@@ -75,20 +96,38 @@ UNIT_GROUPS: dict[str, dict[str, sp.Rational]] = {
     "resistance": {
         "ohm": sp.Rational(1),
         "ω": sp.Rational(1),
-        "Ω": sp.Rational(1),
         "kohm": sp.Rational(1000),
         "kω": sp.Rational(1000),
-        "kΩ": sp.Rational(1000),
-        "mohm": sp.Rational(10**6),
+        "megaohm": sp.Rational(10**6),
+        "milliohm": sp.Rational(1, 1000),
     },
 }
 
 
-def _norm_unit(u: str) -> str:
-    s = (u or "").strip().replace("μ", "µ").replace("Ω", "ω")
-    if s == "B":
-        return "B"
-    return s.lower()
+def _norm_unit(unit: str) -> str:
+    raw = (unit or "").strip().replace("μ", "µ").replace("Ω", "Ω")
+    raw_nospace = re.sub(r"\s+", "", raw)
+    # Phân biệt hoa/thường cho Byte (B/kB/MB/GB) và Megaohm/milliohm (MΩ vs mΩ)
+    case_map = {
+        "B": "byte",
+        "kB": "kbyte",
+        "KB": "kbyte",
+        "KiB": "kibyte",
+        "MB": "mbyte",
+        "MiB": "mibyte",
+        "GB": "gbyte",
+        "GiB": "gibyte",
+        "MΩ": "megaohm",
+        "Mohm": "megaohm",
+        "MOhm": "megaohm",
+        "mΩ": "milliohm",
+        "mohm": "milliohm",
+    }
+    if raw_nospace in case_map:
+        return case_map[raw_nospace]
+    u = raw_nospace.lower()
+    u = u.replace("ω", "ω").replace("ohms", "ohm")
+    return u
 
 
 def _to_float(val: Any) -> float:
@@ -213,15 +252,59 @@ def calc_bit_length_on_wire(bit_rate_bps: Any, propagation_speed: Any = 2e8) -> 
     return {"value": length_m, "unit": "m", "km": length_m / 1e3}
 
 
-def calc_propagation_delay(distance_m: Any, propagation_speed: Any = 2e8) -> dict[str, Any]:
+def calc_propagation_delay(
+    distance_m: Any,
+    propagation_speed: Any = 2e8,
+    epsilon: Any = None,
+) -> dict[str, Any]:
     d = sp.Float(_to_base_unit(distance_m, "m", "length"))
-    v = sp.Float(_to_float(propagation_speed))
+    if epsilon is not None:
+        eps = _to_float(epsilon)
+        # Theo giáo trình Hoàng Minh Sơn (2006), cáp cách điện Polyethylen (ε = 2.3) lấy v_s ≈ 2e8 m/s
+        v = sp.Float(2e8) if abs(eps - 2.3) <= 0.05 else sp.Float(3e8) / sp.sqrt(sp.Float(eps))
+    else:
+        v = sp.Float(_to_float(propagation_speed))
     tau_s = float(d / v)
     return {"value": tau_s * 1e6, "unit": "µs", "s": tau_s, "ms": tau_s * 1e3, "us": tau_s * 1e6}
 
 
-def calc_frame_tx_time(frame_bits: Any, bit_rate_bps: Any) -> dict[str, Any]:
-    n_bits = sp.Float(_to_base_unit(frame_bits, "bit", "data_size"))
+def calc_ts_tb_ratio(
+    distance_m: Any,
+    bit_rate_bps: Any,
+    propagation_speed: Any = 2e8,
+    epsilon: Any = None,
+) -> dict[str, Any]:
+    """Tỷ số giữa thời gian lan truyền toàn tuyến T_S và chu kỳ 1 bit T_B: a = T_S / T_B = (l / v_s) * R_b."""
+    ts_res = calc_propagation_delay(distance_m, propagation_speed=propagation_speed, epsilon=epsilon)
+    tb_res = calc_bit_duration(bit_rate_bps)
+    ratio = float(sp.Float(ts_res["s"]) / sp.Float(tb_res["s"]))
+    return {
+        "value": ratio,
+        "unit": "",
+        "ts_us": ts_res["us"],
+        "tb_us": tb_res["us"],
+        "ratio": ratio,
+    }
+
+
+def calc_frame_tx_time(
+    frame_bits: Any = None,
+    bit_rate_bps: Any = None,
+    num_bytes: Any = None,
+    bits_per_byte: Any = None,
+) -> dict[str, Any]:
+    if bit_rate_bps is None:
+        raise ValueError("Thiếu bit_rate_bps.")
+    bpb = _to_float(bits_per_byte) if bits_per_byte is not None else 11.0
+    if frame_bits is not None:
+        if isinstance(frame_bits, str) and "byte" in frame_bits.lower() and bits_per_byte is not None:
+            n_bits = sp.Float(_to_float(frame_bits)) * sp.Float(bpb)
+        else:
+            n_bits = sp.Float(_to_base_unit(frame_bits, "bit", "data_size"))
+    elif num_bytes is not None:
+        n_bits = sp.Float(_to_float(num_bytes)) * sp.Float(bpb)
+    else:
+        raise ValueError("Cần cung cấp frame_bits hoặc num_bytes.")
     rb = sp.Float(_to_base_unit(bit_rate_bps, "bps", "data_rate"))
     t_s = float(n_bits / rb)
     return {"value": t_s * 1e3, "unit": "ms", "s": t_s, "ms": t_s * 1e3, "us": t_s * 1e6}
@@ -240,8 +323,13 @@ def calc_modbus_rtu_t35_t15(
 ) -> dict[str, Any]:
     br = sp.Float(_to_base_unit(baud_rate, "bps", "data_rate"))
     bpc = sp.Integer(_to_int(bits_per_char))
-    t15_ms = float(sp.Rational(3, 2) * bpc / br * 1000)
-    t35_ms = float(sp.Rational(7, 2) * bpc / br * 1000)
+    # Theo chuẩn Modbus RTU (Hoàng Minh Sơn, 2006): khi tốc độ > 19200 bit/s, cố định t1.5 = 750 µs và t3.5 = 1750 µs
+    if float(br) > 19200.0:
+        t15_ms = 0.75
+        t35_ms = 1.75
+    else:
+        t15_ms = float(sp.Rational(3, 2) * bpc / br * 1000)
+        t35_ms = float(sp.Rational(7, 2) * bpc / br * 1000)
     tgt = str(target or "t35").lower().replace(",", ".").replace("_", "").strip()
     is_t15 = ("1.5" in tgt) or (tgt in ("t15", "15"))
     chosen_ms = t15_ms if is_t15 else t35_ms
@@ -256,9 +344,69 @@ def calc_modbus_rtu_t35_t15(
     }
 
 
-def calc_frame_efficiency(data_bits: Any, overhead_bits: Any) -> dict[str, Any]:
-    d = sp.Float(_to_base_unit(data_bits, "bit", "data_size"))
-    ov = sp.Float(_to_base_unit(overhead_bits, "bit", "data_size"))
+def calc_frame_efficiency(
+    data_bits: Any = None,
+    overhead_bits: Any = None,
+    bits_per_byte: Any = 8,
+    data_bytes: Any = None,
+    overhead_bytes: Any = None,
+    total_bytes: Any = None,
+) -> dict[str, Any]:
+    bpb = float(_to_float(bits_per_byte)) if bits_per_byte is not None else 8.0
+    if bpb <= 0:
+        raise ValueError("bits_per_byte phải > 0.")
+
+    if abs(bpb - 8.0) > 1e-9:
+        # Khung truyền ký tự (vd UART 11 bit/byte trên PROFIBUS-DP/Modbus): tử số là số bit dữ liệu hữu ích (data_bytes * 8), mẫu số là tổng bit đường dây (total_bytes * bits_per_byte)
+        d_is_bytes = False
+        if data_bytes is not None:
+            d_bytes = float(_to_float(data_bytes))
+            useful_bits = d_bytes * 8.0
+            d_is_bytes = True
+        elif isinstance(data_bits, str) and "byte" in data_bits.lower():
+            d_bytes = float(_to_base_unit(data_bits, "byte", "data_size")) / 8.0
+            useful_bits = d_bytes * 8.0
+            d_is_bytes = True
+        elif isinstance(data_bits, str) and "bit" in data_bits.lower():
+            useful_bits = float(_to_base_unit(data_bits, "bit", "data_size"))
+            d_bytes = useful_bits / 8.0
+        else:
+            raw_d = float(_to_float(data_bits))
+            if overhead_bytes is not None or total_bytes is not None or (isinstance(overhead_bits, str) and "byte" in overhead_bits.lower()):
+                d_bytes = raw_d
+                useful_bits = d_bytes * 8.0
+                d_is_bytes = True
+            else:
+                useful_bits = raw_d
+                d_bytes = useful_bits / 8.0
+
+        if total_bytes is not None:
+            total_line_bits = float(_to_float(total_bytes)) * bpb
+        elif overhead_bytes is not None:
+            total_line_bits = (d_bytes + float(_to_float(overhead_bytes))) * bpb
+        elif isinstance(overhead_bits, str) and "byte" in overhead_bits.lower():
+            ov_bytes = float(_to_base_unit(overhead_bits, "byte", "data_size")) / 8.0
+            total_line_bits = (d_bytes + ov_bytes) * bpb
+        elif isinstance(overhead_bits, str) and "bit" in overhead_bits.lower():
+            ov_b = float(_to_base_unit(overhead_bits, "bit", "data_size"))
+            total_line_bits = d_bytes * bpb + ov_b
+        else:
+            ov_raw = float(_to_float(overhead_bits)) if overhead_bits is not None else 0.0
+            total_line_bits = (d_bytes + ov_raw) * bpb if d_is_bytes else (d_bytes * bpb + ov_raw)
+
+        if total_line_bits <= 0:
+            raise ValueError("Tổng số bit khung bằng 0.")
+        ratio = float(useful_bits / total_line_bits)
+        return {"value": ratio * 100.0, "unit": "%", "ratio": ratio}
+
+    d = sp.Float(_to_float(data_bytes)) * 8 if data_bytes is not None else sp.Float(_to_base_unit(data_bits, "bit", "data_size"))
+    if total_bytes is not None:
+        tot = sp.Float(_to_float(total_bytes)) * 8
+        ov = tot - d
+    elif overhead_bytes is not None:
+        ov = sp.Float(_to_float(overhead_bytes)) * 8
+    else:
+        ov = sp.Float(_to_base_unit(overhead_bits, "bit", "data_size"))
     if (d + ov) == 0:
         raise ValueError('Tổng số bit khung bằng 0.')
     ratio = float(d / (d + ov))
@@ -305,8 +453,20 @@ def calc_crc_remainder(data_bits_str: str, generator_poly_str: str) -> dict[str,
     return {"value": rem, "unit": "bits_str", "transmitted_frame": data + rem}
 
 
-def calc_can_stuff_bits_worst(arbitration_control_data_bits: int) -> dict[str, Any]:
-    n = _to_int(arbitration_control_data_bits)
+def calc_can_stuff_bits_worst(
+    arbitration_control_data_bits: Any = None,
+    data_bytes: Any = None,
+    is_extended: Any = False,
+) -> dict[str, Any]:
+    if arbitration_control_data_bits is not None:
+        n = _to_int(arbitration_control_data_bits)
+    elif data_bytes is not None:
+        d = _to_int(data_bytes)
+        if not (0 <= d <= 8):
+            raise ValueError("Khung CAN chỉ hỗ trợ 0..8 byte dữ liệu.")
+        n = (54 if _to_bool(is_extended) else 34) + 8 * d
+    else:
+        raise ValueError("Cần cung cấp arbitration_control_data_bits hoặc data_bytes.")
     # CAN nhồi 1 bit đảo sau 5 bit giống nhau liên tiếp; tối đa floor((N - 1) / 4)
     stuff = (n - 1) // 4 if n >= 5 else 0
     return {"value": stuff, "unit": "bit"}
@@ -364,15 +524,26 @@ def calc_profibus_dp_cycle_time(
 
 
 def calc_asi_cycle_time(num_slaves: Any = 31, is_extended_v21: Any = False) -> dict[str, Any]:
+    """Chu kỳ quét tối đa mạng AS-i theo giáo trình Hoàng Minh Sơn (2006), Tr. 225-226:
+    31 slave chuẩn: (31 + 2) * 25 bit * 6 µs/bit = 4.95 ms (tối đa 5 ms); v2.1 (62 slave): 9.90 ms (tối đa 10 ms)."""
     n = _to_int(num_slaves)
     ext21 = _to_bool(is_extended_v21)
-    # Giáo trình (Mục 4.6): mỗi giao dịch Master-Slave tối đa ~156 µs; 31 slave -> 156*(31+1)=4992 µs (~5 ms)
-    # Với AS-i v2.1 mở rộng (A/B tới 62 slave): cần 2 vòng quét (~10 ms ở 62 slave)
-    if ext21:
-        t_us = 156.0 * (n + 2)
-    else:
-        t_us = 156.0 * (n + 1)
-    return {"value": t_us / 1e3, "unit": "ms", "ms": t_us / 1e3, "us": t_us}
+    if n <= 0:
+        raise ValueError("Số slave AS-i phải > 0.")
+    # Mỗi bức điện trao đổi dài 25 bit * 6 µs/bit = 150 µs; cộng 2 khe điều khiển/quản lý = (n + 2)
+    t_us = float(sp.Rational(n + 2) * sp.Integer(150))
+    if ext21 and n <= 31:
+        t_us *= 2.0
+    elif ext21 and n > 31:
+        t_us = float(sp.Rational(n + 4) * sp.Integer(150))
+    t_ms = t_us / 1000.0
+    return {
+        "value": t_ms,
+        "unit": "ms",
+        "ms": t_ms,
+        "us": t_us,
+        "textbook_max_ms": 10.0 if ext21 else 5.0,
+    }
 
 
 def calc_csma_cd_min_frame(max_distance_m: Any, bit_rate_bps: Any, prop_speed: Any = 2e8) -> dict[str, Any]:
@@ -472,14 +643,20 @@ FORMULAS_CATALOG: dict[str, dict[str, Any]] = {
     },
     "calc_propagation_delay": {
         "formula_id": "calc_propagation_delay",
-        "required_vars": ["distance_m", "propagation_speed(opt=2e8)"],
-        "description": "Thời gian trễ lan truyền tín hiệu: tau = d / v (µs, ms, s)",
+        "required_vars": ["distance_m", "propagation_speed(opt=2e8)", "epsilon(opt=None)"],
+        "description": "Thời gian trễ lan truyền tín hiệu T_S = l / v_p (tỷ lệ thuận với chiều dài cáp l; hỗ trợ hằng số điện môi epsilon, trả về µs, ms, s)",
         "func": calc_propagation_delay,
+    },
+    "calc_ts_tb_ratio": {
+        "formula_id": "calc_ts_tb_ratio",
+        "required_vars": ["distance_m", "bit_rate_bps", "epsilon(opt=None)", "propagation_speed(opt=2e8)"],
+        "description": "Tỷ số giữa thời gian lan truyền toàn tuyến T_S và chu kỳ 1 bit T_B: a = T_S / T_B = (l / v_p) * v (khi giữ nguyên tốc độ truyền v và v_p, tăng chiều dài cáp l lên k lần thì cả T_S và T_S/T_B đều tăng k lần)",
+        "func": calc_ts_tb_ratio,
     },
     "calc_frame_tx_time": {
         "formula_id": "calc_frame_tx_time",
-        "required_vars": ["frame_bits", "bit_rate_bps"],
-        "description": "Thời gian truyền 1 khung N bit ở tốc độ R_b (ms, µs, s)",
+        "required_vars": ["frame_bits(opt)", "num_bytes(opt)", "bit_rate_bps", "bits_per_byte(opt=11)"],
+        "description": "Thời gian truyền xong 1 khung/bức điện (truyền frame_bits hoặc num_bytes kèm bits_per_byte) ở tốc độ bit_rate_bps (ms, µs, s)",
         "func": calc_frame_tx_time,
     },
     "calc_uart_char_bits": {
@@ -496,8 +673,8 @@ FORMULAS_CATALOG: dict[str, dict[str, Any]] = {
     },
     "calc_frame_efficiency": {
         "formula_id": "calc_frame_efficiency",
-        "required_vars": ["data_bits", "overhead_bits"],
-        "description": "Hiệu suất khung truyền: eta = data / (data + overhead) * 100%",
+        "required_vars": ["data_bits", "overhead_bits", "bits_per_byte(opt=8, set 11 for UART 11-bit/byte)"],
+        "description": "Hiệu suất khung truyền: eta = useful_data_bits / total_line_bits * 100% (nếu truyền qua khung UART 11 bit/byte thì truyền data_bits='... byte', overhead_bits='... byte', bits_per_byte=11)",
         "func": calc_frame_efficiency,
     },
     "calc_effective_throughput": {
@@ -557,13 +734,13 @@ FORMULAS_CATALOG: dict[str, dict[str, Any]] = {
     "calc_asi_cycle_time": {
         "formula_id": "calc_asi_cycle_time",
         "required_vars": ["num_slaves", "is_extended_v21(opt=False)"],
-        "description": "Chu kỳ quét tối đa của mạng AS-i (~156 µs * (N + 1))",
+        "description": "Chu kỳ quét tối đa của mạng AS-i: (N + 2) * 150 µs (31 slave chuẩn = 4.95 ms ~ xấp xỉ 5 ms; 62 slave v2.1 = 9.90 ms ~ 10 ms)",
         "func": calc_asi_cycle_time,
     },
     "calc_csma_cd_min_frame": {
         "formula_id": "calc_csma_cd_min_frame",
         "required_vars": ["max_distance_m", "bit_rate_bps", "prop_speed(opt=2e8)"],
-        "description": "Kích thước khung tối thiểu CSMA/CD: L_min = 2*(d/v)*R_b (bit)",
+        "description": "Kích thước khung tối thiểu CSMA/CD: n_min = 2*(l / v_p)*v (bit, với l là chiều dài cáp, v là tốc độ truyền bit, v_p là vận tốc truyền sóng; tương đương l*v < 10^8 * n khi v_p = 2*10^8 m/s)",
         "func": calc_csma_cd_min_frame,
     },
     "calc_rs485_unit_load": {
@@ -593,7 +770,7 @@ FORMULAS_CATALOG: dict[str, dict[str, Any]] = {
     "calc_ethernet_slot_time": {
         "formula_id": "calc_ethernet_slot_time",
         "required_vars": ["bit_rate_bps", "slot_bits(opt=512)"],
-        "description": "Slot Time chuẩn Ethernet (512 bit) ra µs ở 10/100 Mbps",
+        "description": "Thời gian khe (Slot Time) chuẩn Ethernet (512 bit / R_b): Ethernet 10 Mbit/s = 51,2 µs (51.2 µs); Fast Ethernet 100 Mbit/s = 5,12 µs (5.12 µs) — cả hai đều ĐÚNG theo công thức chuẩn.",
         "func": calc_ethernet_slot_time,
     },
     "convert_data_units": {
@@ -619,7 +796,33 @@ def execute_formula(formula_id: str, args: dict[str, Any]) -> dict[str, Any]:
         if accepts_var_kw:
             clean_args = dict(raw_args)
         else:
-            clean_args = {k: v for k, v in raw_args.items() if k in sig.parameters}
+            norm_raw: dict[str, Any] = {}
+            for k, v in raw_args.items():
+                k_str = str(k).split("(", 1)[0].strip()
+                if "|" in k_str:
+                    parts = [p.strip() for p in k_str.split("|") if p.strip()]
+                    if "num_bytes" in parts and (
+                        "bits_per_byte" in raw_args
+                        or any(str(rk).startswith("bits_per_byte") for rk in raw_args)
+                        or (isinstance(v, str) and "byte" in v.lower())
+                    ):
+                        k_str = "num_bytes"
+                    else:
+                        k_str = parts[0]
+                norm_raw[k_str] = v
+            alias_map = {
+                "bytes": "num_bytes",
+                "n_bytes": "num_bytes",
+                "total_bytes": "num_bytes",
+                "bits": "frame_bits",
+                "n_bits": "frame_bits",
+            }
+            clean_args = {}
+            for k, v in norm_raw.items():
+                if k in sig.parameters:
+                    clean_args[k] = v
+                elif alias_map.get(k) in sig.parameters and alias_map[k] not in norm_raw:
+                    clean_args[alias_map[k]] = v
         res = func(**clean_args)
         if isinstance(res, dict):
             v = res.get("value")
@@ -656,14 +859,100 @@ def _unit_group_of(unit: str) -> str | None:
 
 UNIT_TOKEN_PATTERN = (
     r"(?:kbit/s|mbit/s|gbit/s|bit/s|kb/s|mb/s|gb/s|b/s|kbps|mbps|gbps|bps|"
-    r"kbaud|mbaud|baud|bd|µs|μs|us|ms|ns|sec|giây|min|s|"
-    r"km|cm|mm|mét|m|kbytes?|mbytes?|bytes?|kbits?|mbits?|bits?|"
-    r"ghz|mhz|khz|hz|kω|kΩ|ω|Ω|kohm|mohm|ohm|mA|ma|dB|db|%)"
+    r"kbaud|mbaud|baud|bd|µs|μs|us|ms|ns|sec|giây|phút|giờ|ngày|năm|min|s|"
+    r"km|cm|mm|mét|m|kibytes?|mibytes?|gibytes?|kbytes?|mbytes?|gbytes?|bytes?|kbits?|mbits?|gbits?|bits?|KiB|MiB|GiB|kB|MB|GB|(?-i:B)|"
+    r"ghz|mhz|khz|hz|kω|kΩ|MΩ|mΩ|ω|Ω|kohm|mohm|Mohm|megaohm|ohm|mA|ma|dB|db|%)"
 )
 
 
+def _clean_latex_units(text: str) -> str:
+    """Làm sạch cú pháp LaTeX toán học trong đề/đáp án copy-paste & VLM (vd: `$440\\text{ }\\mu\\text{s}$` -> `440 µs`, `$10^{-8}$` -> `10^-8`, `$\\frac{n}{v\\cdot R}$` -> `(n)/(v*R)`)."""
+    s = str(text or "")
+    if "\\" not in s and "$" not in s and "{" not in s:
+        return s
+    for _ in range(3):
+        s = re.sub(r"\\(?:d|t)?frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}", r"(\1)/(\2)", s)
+    for _ in range(2):
+        s = re.sub(r"\\(?:text|mathrm|mathbf|mathit|operatorname|rm|textbf|textit)\s*\{([^{}]*)\}", r"\1", s)
+    s = s.replace(r"\%", "%").replace(r"\mu", "µ").replace(r"\Omega", "Ω").replace(r"\omega", "ω")
+    s = s.replace(r"\eta", "η").replace(r"\varepsilon", "ε").replace(r"\epsilon", "ε").replace(r"\approx", "≈").replace(r"\sim", "≈")
+    s = re.sub(r"\\sqrt\s*\{\s*([^{}]+?)\s*\}", r"√(\1)", s)
+    s = s.replace(r"\times", "*").replace(r"\cdot", "*").replace(r"\Rightarrow", "=>")
+    s = re.sub(r"\\(?:left|right)\b", "", s)
+    s = re.sub(r"\\(?:min|max|log|ln)\b", lambda m: m.group(0)[1:], s)
+    s = s.replace(r"\,", " ").replace(r"\;", " ").replace(r"\:", " ").replace(r"\ ", " ")
+    s = re.sub(
+        r"\^\s*\{\s*([^{}]+?)\s*\}",
+        lambda m: f"^{m.group(1)}" if len(m.group(1)) <= 5 and " " not in m.group(1) else f"^({m.group(1)})",
+        s,
+    )
+    s = re.sub(r"_\s*\{\s*([^{}]+?)\s*\}", r"_\1", s)
+    s = s.replace("$", " ")
+    s = re.sub(r"\b(Gbit|Mbit|kbit|bit|GB|MB|kB|byte|km|m|dB)\s*/\s*(s|100m|km|byte)\b", r"\1/\2", s, flags=re.IGNORECASE)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+_DEC_SPACE_UNIT_RE = re.compile(
+    r"(?<![.,\d])(?<!\d,\s)(\d+),\s+(\d+)(\s*(?:"
+    r"%|dB\s*/\s*100\s*m|dB\s*/\s*km|dB\s*/\s*m|dBm|dB|db|"
+    r"kbit/s|mbit/s|gbit/s|bit/s|kbps|mbps|bps|kBd|MBd|Bd|kBaud|MBaud|Baud|"
+    r"µs|μs|us|ms|ns|µm|μm|km|m/s|khz|mhz|ghz|hz|"
+    r"kW|mW|µW|μW|uW|mA|µA|uA|kΩ|kω|ohm|ω|Ω|"
+    r"giây|ngày|phút|giờ|năm|\*10\^|×10\^"
+    r"|(?-i:m|W|V)(?![a-zA-ZÀ-ỹ0-9_/])"
+    r")(?![a-zA-ZÀ-ỹ0-9_])|%)",
+    re.IGNORECASE,
+)
+
+
+def _normalize_decimal_spaces(text: str) -> str:
+    """Ghép an toàn số thập phân bị tách khoảng trắng sau dấu phẩy (0, 04608 -> 0,04608), giữ nguyên danh sách số nguyên như '5, 2 bit'."""
+    if not text or "," not in text:
+        return str(text or "")
+    s = str(text)
+    s = re.sub(r"\b0,\s+(\d+)", r"0,\1", s)
+    s = re.sub(r"(\b\d+),\s+(0\d+)\b", r"\1,\2", s)
+    s = re.sub(r"([=≈~<>≤≥]\s*-?\d+),\s+(\d+\b)", r"\1,\2", s)
+    s = _DEC_SPACE_UNIT_RE.sub(r"\1,\2\3", s)
+    return s
+
+
+def _normalize_vn_thousands(text: str) -> str:
+    """Chuẩn hóa dấu chấm phân tách hàng nghìn kiểu Việt Nam cho đơn vị quy mô nguyên (19.200 bit/s -> 19200 bit/s, 1.200 m -> 1200 m)."""
+    if not text or "." not in text:
+        return str(text or "")
+    s = str(text)
+    s = re.sub(r"\b(\d{1,3}(?:\.\d{3}){2,})\b", lambda m: m.group(1).replace(".", ""), s)
+    s = re.sub(
+        r"\b([1-9]\d{0,2})\.(\d{3})(?=\s*(?:bit/s|bits/s|bps|b/s|baud|bd|hz|kbits?|kbytes?|bits?|bytes?|m(?![a-zA-ZÀ-ỹ0-9_/])|mét|thiết\s+bị|trạm|slave)\b)",
+        r"\1\2",
+        s,
+        flags=re.IGNORECASE,
+    )
+    return s
+
+
 def _extract_all_numbers_and_units(text: str) -> list[tuple[float, str]]:
-    s = (text or "").replace(",", ".")
+    s_clean = _clean_latex_units(text)
+    s_clean = _normalize_vn_thousands(s_clean)
+    s_clean = re.sub(r"\b(\d+(?:[.,]\d+)?)\s*[µμ]\s+s\b", r"\1 µs", s_clean)
+    s_clean = re.sub(r"\b(\d{1,3})\s+(\d{3})(?=\s*(?:bit/s|bps|kbit/s|baud|hz|bit|byte)\b)", r"\1\2", s_clean, flags=re.IGNORECASE)
+    # Loại bỏ chỉ số dưới của tên biến (vd: E_1, E_2, n_1, n_2, t_1.5, T_tx_8B =) để không trích nhầm chỉ số 1, 2 làm giá trị số
+    s_clean = re.sub(r"\b[A-Za-zÀ-ỹηµ]+_(?:\{\s*[A-Za-z0-9.,_]+\s*\}|[A-Za-z0-9.,_]*\d+[A-Za-z0-9.,_]*)\b", " ", s_clean)
+    s_clean = re.sub(r"\bt_?[13][.,]5\b", " ", s_clean, flags=re.IGNORECASE)
+    s_clean = _normalize_decimal_spaces(s_clean)
+    s = s_clean.replace(",", ".")
+    # Quy đổi ký hiệu lũy thừa cơ số 10 (vd: "9.6 * 10^6 giây", "9.6 × 10^6", "10^6 giây", "10^-8") sang chuẩn float khoa học 1e...
+    s = re.sub(
+        r"(-?\d+(?:\.\d+)?)\s*(?:\*|×|x|X)\s*10\s*\^\s*\{?\s*([+-]?\d+)\s*\}?",
+        r"\1e\2",
+        s,
+    )
+    s = re.sub(
+        r"(?<![\d\.eE])10\s*\^\s*\{?\s*([+-]?\d+)\s*\}?",
+        r"1e\1",
+        s,
+    )
     # (?![a-zA-ZÀ-ỹ0-9_]) chặn cướp chữ đầu của từ khác (vd: "31 slave" KHÔNG được đọc thành "31 s")
     pat = re.compile(
         rf"(-?\d+(?:\.\d+)?(?:e[+-]?\d+)?)\s*(?:({UNIT_TOKEN_PATTERN})(?![a-zA-ZÀ-ỹ0-9_/]))?",
@@ -676,12 +965,12 @@ def _extract_all_numbers_and_units(text: str) -> list[tuple[float, str]]:
 
 
 def _infer_target_unit_from_stem(stem: str) -> str:
-    """Suy ra đơn vị đích trên thân câu hỏi (vd: 'bằng bao nhiêu µs?', 'tính theo ms', 'đổi sang kbit/s')."""
-    s = (stem or "").strip()
+    """Suy ra đơn vị đích trên thân câu hỏi (vd: 'bằng bao nhiêu µs?', 'tính bằng ms', '(theo kbit/s)', 'đổi sang kbit/s')."""
+    s = _clean_latex_units(stem).strip()
     if not s:
         return ""
     pat = re.compile(
-        rf"(?:bao\s+nhiêu|theo\s+đơn\s+vị|đơn\s+vị\s*(?:là)?|tính\s+(?:theo|ra)|đổi\s+(?:sang|ra)|quy\s+đổi\s+(?:sang|ra))\s*\(?({UNIT_TOKEN_PATTERN})(?![a-zA-ZÀ-ỹ0-9_/])",
+        rf"(?:bao\s+nhiêu|theo\s+(?:đơn\s+vị\s*)?|đơn\s+vị\s*(?:là)?|tính\s+(?:theo|ra|bằng)|đổi\s+(?:sang|ra)|quy\s+đổi\s+(?:sang|ra))\s*\(?({UNIT_TOKEN_PATTERN})(?![a-zA-ZÀ-ỹ0-9_/])",
         re.IGNORECASE,
     )
     matches = list(pat.finditer(s))
@@ -691,15 +980,64 @@ def _infer_target_unit_from_stem(stem: str) -> str:
 
 
 def match_numeric_to_options(
-    computed_value: float | str,
+    computed_value: float | str | list[float] | tuple[float, ...],
     options: dict[str, str],
     computed_unit: str = "",
     rel_tol: float = 0.01,
     stem_hint: str = "",
 ) -> dict[str, Any]:
-    """Đối chiếu kết quả số thực/chuỗi bit từ SymPy với phương án A/B/C/D (phân tầng đơn vị chặt, hỗ trợ nhiều số & đơn vị ở stem)."""
+    """Đối chiếu kết quả số thực/danh sách nhiều số/chuỗi bit từ SymPy với phương án A/B/C/D (chặn khớp mơ hồ khi >= 2 phương án trùng 1 số)."""
     if not options:
         return {"matched": False, "label": None, "rel_error": None}
+
+    if isinstance(computed_value, (list, tuple)):
+        comp_seq = [float(x) for x in computed_value]
+        k = len(comp_seq)
+        if k == 0:
+            return {"matched": False, "label": None, "rel_error": None}
+        if k == 1:
+            computed_value = comp_seq[0]
+        else:
+            tuple_hits: list[tuple[str, float]] = []
+            min_seq_err = float("inf")
+            from itertools import combinations
+
+            for lbl, txt in options.items():
+                opt_nums = [num for num, _ in _extract_all_numbers_and_units(txt)]
+                if len(opt_nums) < k:
+                    continue
+                # Ưu tiên các giá trị đứng ngay sau dấu '=/≈/~' nếu phương án ghi dạng 'X = ... và Y = ...' hoặc 'E_1 ≈ ... và E_2 ≈ ...'
+                txt_for_rhs = _clean_latex_units(txt)
+                eq_rhs = re.findall(r"[=≈~]\s*([^=≈~;]+)", txt_for_rhs)
+                eq_nums: list[float] = []
+                for seg in eq_rhs:
+                    seg_pairs = _extract_all_numbers_and_units(seg)
+                    if seg_pairs:
+                        eq_nums.append(seg_pairs[0][0])
+                if len(eq_nums) == k:
+                    cand_seqs = [tuple(eq_nums)]
+                elif len(opt_nums) == k:
+                    cand_seqs = [tuple(opt_nums)]
+                elif len(opt_nums) <= 10:
+                    cand_seqs = list(combinations(opt_nums, k))
+                else:
+                    cand_seqs = [tuple(opt_nums[:k])]
+                mx_err = min(
+                    max(abs(seq[i] - comp_seq[i]) / max(abs(comp_seq[i]), 1e-12) for i in range(k))
+                    for seq in cand_seqs
+                )
+                if mx_err < min_seq_err:
+                    min_seq_err = mx_err
+                if mx_err <= rel_tol:
+                    tuple_hits.append((lbl, mx_err))
+            if len(tuple_hits) == 1:
+                return {"matched": True, "label": tuple_hits[0][0], "rel_error": round(tuple_hits[0][1], 6)}
+            return {
+                "matched": False,
+                "label": None,
+                "rel_error": round(min_seq_err, 6) if min_seq_err < float("inf") else None,
+                "ambiguous_tie": len(tuple_hits) > 1,
+            }
 
     if isinstance(computed_value, str):
         target = computed_value.strip()
@@ -712,6 +1050,7 @@ def match_numeric_to_options(
     best_match_key: tuple[int, float] = (2, float("inf"))
     best_match_err = float("inf")
     min_any_err = float("inf")
+    per_label_best: dict[str, tuple[int, float]] = {}
 
     comp_val = float(computed_value)
     comp_group = _unit_group_of(computed_unit)
@@ -723,10 +1062,6 @@ def match_numeric_to_options(
         if not pairs:
             continue
 
-        # Phân tầng nghiêm ngặt trong cùng 1 phương án:
-        # 1) Nếu đã có số mang đúng nhóm đơn vị (vd: "9,0 s") -> CHỈ xét các số đó, bỏ qua "1,5 slave".
-        # 2) Nếu không có số cùng nhóm -> xét số không ghi đơn vị (vd: "31 slave", hoặc "1100" khi stem ghi µs).
-        # 3) Nếu toàn bộ số trong phương án đều mang đơn vị khác nhóm (vd: "9600 bit/s" khi tìm ms) -> bỏ qua.
         same_group = [(num, u) for num, u in pairs if comp_group and _unit_group_of(u) == comp_group]
         unitless = [(num, u) for num, u in pairs if not u]
         if same_group:
@@ -757,11 +1092,25 @@ def match_numeric_to_options(
                 min_any_err = err
             if err <= rel_tol:
                 cand_key = (tier, err)
+                if lbl not in per_label_best or cand_key < per_label_best[lbl]:
+                    per_label_best[lbl] = cand_key
                 if cand_key < best_match_key:
                     best_match_key = cand_key
                     best_match_lbl = lbl
                     best_match_err = err
 
     if best_match_lbl is not None:
+        win_tier = best_match_key[0]
+        tier_errs = sorted((err_v, lb) for lb, (tr, err_v) in per_label_best.items() if tr == win_tier)
+        if len(tier_errs) >= 2:
+            second_err = tier_errs[1][0]
+            # Chỉ chặn ambiguous_tie khi 2 phương án thực sự trùng giá trị gần như nhau (vd B='256 và 240', D='256 và 60'),
+            # KHÔNG chặn khi phương án nhất khớp sát rõ rệt (vd 99,6667 vs A=99,6666, B=99,9 hay 16,046 vs A=16,05, B=16,20)
+            is_distinct_winner = (
+                (best_match_err <= 5e-4 and second_err >= max(5e-4, 4.0 * best_match_err))
+                or (second_err - best_match_err >= 0.002)
+            )
+            if not is_distinct_winner:
+                return {"matched": False, "label": None, "rel_error": round(best_match_err, 6), "ambiguous_tie": True}
         return {"matched": True, "label": best_match_lbl, "rel_error": round(best_match_err, 6)}
     return {"matched": False, "label": None, "rel_error": round(min_any_err, 6) if min_any_err < float("inf") else None}

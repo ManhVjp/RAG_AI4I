@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI4Industry 2026 — Buồng lái F1 RAG</title>
-  <link rel="stylesheet" href="/ui/styles.css" />
+  <title>AI4INDUSTRY 2026 — Tra cứu Mạng truyền thông công nghiệp</title>
+  <link rel="stylesheet" href="/ui/styles.css?v=20261215b" />
 </head>
 <body>
-  <!-- TOP TELEMETRY BAR -->
+  <!-- TOP HEADER: SÁNG, GỌN, TỐI GIẢN -->
   <header class="topbar">
     <div class="brand-group">
-      <div class="brand-title">AI4INDUSTRY 2026 <span class="brand-sub">F1 COCKPIT</span></div>
-      <div id="healthBadge" class="health-badge badge-init">ĐANG KẾT NỐI...</div>
+      <div class="brand-title">AI4INDUSTRY 2026</div>
+      <div id="healthBadge" class="health-badge badge-init">Đang kết nối...</div>
     </div>
 
     <div class="mode-group" role="group" aria-label="Chọn dạng câu hỏi">
       <button type="button" class="mode-btn active" data-type="auto" title="Tự nhận dạng (F5)">
-        <kbd>F5</kbd> Auto
+        <kbd>F5</kbd> Tự động
       </button>
       <button type="button" class="mode-btn" data-type="single_choice" title="Một đáp án (F1)">
-        <kbd>F1</kbd> 1 Đáp án
+        <kbd>F1</kbd> 1 đáp án
       </button>
       <button type="button" class="mode-btn" data-type="multi_choice" title="Nhiều đáp án (F2)">
         <kbd>F2</kbd> Nhiều ĐA
@@ -33,141 +33,183 @@
     </div>
 
     <div class="timer-group">
-      <span class="timer-label">BUZZER</span>
       <div id="timerDisplay" class="timer-display">90.0s</div>
-      <button type="button" id="resetTimerBtn" class="mini-btn" title="Đặt lại đồng hồ 90s">↻</button>
+      <button type="button" id="resetTimerBtn" class="icon-btn" title="Đặt lại đồng hồ 90s">↻</button>
     </div>
   </header>
 
-  <!-- MAIN 2-COLUMN COCKPIT (40% LEFT / 60% RIGHT) -->
-  <main class="cockpit">
-    <!-- LEFT COLUMN: FAST INPUT -->
-    <section class="panel left-panel">
-      <div class="panel-header">
-        <h2>NHẬP ĐỀ SIÊU TỐC</h2>
-        <div id="negationBadge" class="negation-badge hidden">⚠ CẢNH BÁO PHỦ ĐỊNH</div>
+  <!-- MAIN 2-COLUMN WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT: 1 Ô NHẬP DUY NHẤT (100% BÀN PHÍM, KHÔNG CẦN CHUỘT) -->
+    <section class="card left-pane">
+      <div class="pane-head">
+        <h2>Nhập câu hỏi</h2>
+        <div class="head-right">
+          <span id="parseStatus" class="parse-pill">Gõ đề + xuống dòng A B C D</span>
+          <span id="negationBadge" class="negation-badge hidden">Câu phủ định</span>
+        </div>
       </div>
+
+      <!-- KHUNG OCR GOOGLE MEET (CHỈ HIỆN KHI DÁN CTRL+V HOẶC CHỌN ẢNH) -->
+      <div id="ocrPanel" class="ocr-panel hidden">
+        <div class="ocr-top">
+          <div class="ocr-status-wrap">
+            <span id="ocrStatusBadge" class="ocr-badge ocr-badge-idle">OCR</span>
+            <span id="ocrMetaText" class="ocr-meta"></span>
+          </div>
+          <div class="ocr-tools">
+            <button type="button" id="ocrRerunVlmBtn" class="ocr-mini-btn" title="Đọc lại ảnh bằng VLM (PaddleOCR-VL) cho công thức/LaTeX khó">Đọc VLM</button>
+            <button type="button" id="ocrRerunTableBtn" class="ocr-mini-btn" title="Đọc lại ảnh bằng chế độ Bảng (Table Recognition)">Đọc bảng</button>
+            <button type="button" id="ocrRerunFormulaBtn" class="ocr-mini-btn" title="Đọc lại ảnh bằng chế độ Công thức (Formula Recognition)">Công thức</button>
+            <button type="button" id="ocrCloseBtn" class="ocr-mini-btn ocr-mini-close" title="Ẩn ảnh đối chiếu">✕</button>
+          </div>
+        </div>
+        <div class="ocr-body">
+          <button type="button" id="ocrThumbBtn" class="ocr-thumb-btn" title="Bấm để phóng to 1:1 đối chiếu dấu mũ / số liệu">
+            <img id="ocrThumb" class="ocr-thumb" alt="Ảnh slide Google Meet" />
+          </button>
+          <div class="ocr-side">
+            <div id="ocrReviewNote" class="ocr-review-note hidden"></div>
+            <div id="ocrHighlightsWrap" class="ocr-highlights-wrap hidden">
+              <div class="ocr-hl-label">Số liệu / Công thức cần liếc nhanh:</div>
+              <div id="ocrHighlights" class="ocr-highlights"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <input type="file" id="ocrFileInput" accept="image/*" class="hidden" />
 
       <textarea
         id="questionInput"
         class="question-input"
         autofocus
         spellcheck="false"
-        placeholder="Dán nguyên đề (A. B. C. D. hoặc a) b) c) d)) hoặc gõ tốc ký:&#10;Câu hỏi? / Đáp án A / Đáp án B / Đáp án C / Đáp án D&#10;&#10;• Ctrl+Enter: Chốt đáp án đầy đủ&#10;• Shift+Enter: Tra nhanh Stem-Only (không cần A/B/C/D)&#10;• Esc: Xóa nhanh &amp; đặt lại đồng hồ"
+        placeholder="Gõ thẳng câu hỏi và các phương án (không cần chuột):&#10;Chiều dài tối đa PROFIBUS-DP ở 187.5 kbit/s?&#10;A. 100 m&#10;B. 400 m&#10;C. 1000 m&#10;D. 1200 m&#10;&#10;Mẹo nhanh: có thể gõ 'A 100 m' không cần dấu chấm, hoặc 1 dòng 'Câu hỏi? / A / B / C / D'.&#10;Gõ tắt + Space: pb, pbdp, dn, ib, mb, cd, td, kd."
       ></textarea>
 
-      <div class="controls-row">
-        <label class="toggle-item" title="Nhấn Enter để gửi luôn (dùng Alt+Enter để xuống dòng)">
-          <input type="checkbox" id="enterSendToggle" />
-          <span>Enter gửi ngay</span>
+      <div class="options-bar">
+        <label class="check-item" title="Tự bung viết tắt chuyên ngành khi bấm Space (pb → PROFIBUS...)">
+          <input type="checkbox" id="abbrToggle" checked />
+          <span>Gõ tắt</span>
         </label>
-        <label class="toggle-item" title="Tự động gửi ngay khi dán (Ctrl+V) nếu phát hiện câu hỏi hợp lệ">
+        <label class="check-item" title="Tự động gửi ngay khi dán (Ctrl+V) đề có sẵn">
           <input type="checkbox" id="autoPasteToggle" />
-          <span>Auto-Send khi dán</span>
+          <span>Dán tự gửi</span>
         </label>
-        <label class="toggle-item" title="Bỏ qua Fast-Path, đi thẳng Luồng Sâu">
+        <label class="check-item" title="Bỏ qua Luồng Nhanh, kiểm chứng sâu ngay">
           <input type="checkbox" id="forceDeepToggle" />
-          <span>Ép Deep-Path</span>
+          <span>Kiểm chứng sâu</span>
         </label>
+        <label class="check-item" title="Lý thuyết sạch tự động giải ngay sau OCR; bài tính toán dừng 1 nhịp để liếc số liệu">
+          <input type="checkbox" id="autoOcrToggle" checked />
+          <span>OCR tự giải ngay</span>
+        </label>
+        <button type="button" id="ocrPickBtn" class="text-link" title="Chọn file ảnh slide hoặc bấm Ctrl+V dán thẳng ảnh chụp Google Meet">Ảnh OCR (Ctrl+V)</button>
+        <button type="button" id="abbrHelpBtn" class="text-link">Bảng gõ tắt</button>
+      </div>
+
+      <div id="abbrCheatSheet" class="abbr-sheet hidden">
+        <code>pb</code> PROFIBUS · <code>pbdp</code> PROFIBUS-DP · <code>pbpa</code> PROFIBUS-PA · <code>dn</code> DeviceNet · <code>ib</code> INTERBUS · <code>mb</code> Modbus · <code>mbrtu</code> Modbus RTU · <code>ff</code> Foundation Fieldbus · <code>asi</code> AS-i · <code>eth</code> Ethernet · <code>feth</code> Fast Ethernet · <code>rs485</code> RS-485 · <code>man</code> Manchester · <code>hd</code> khoảng cách Hamming · <code>cd</code> chiều dài tối đa · <code>td</code> tốc độ truyền · <code>tb</code> thời gian truyền 1 bit · <code>ts</code> thời gian lan truyền · <code>ckq</code> chu kỳ quét · <code>tnd</code> truy nhập đường truyền · <code>dtn</code> đồng tải nguồn · <code>atcn</code> an toàn cháy nổ · <code>tp</code> Token Passing · <code>ms</code> Master/Slave · <code>kd</code> KHÔNG đúng · <code>kth</code> KHÔNG thuộc · <code>tc</code> Chọn tất cả
       </div>
 
       <div class="actions-row">
         <button type="button" id="sendBtn" class="btn btn-primary">
-          GỬI NGAY <kbd>Ctrl+Enter</kbd>
+          Chốt đáp án <kbd>Ctrl+Enter</kbd>
         </button>
         <button type="button" id="stemOnlyBtn" class="btn btn-secondary">
-          TRA NHANH <kbd>Shift+Enter</kbd>
+          Tra sách <kbd>Shift+Enter</kbd>
         </button>
         <button type="button" id="clearBtn" class="btn btn-ghost">
-          XÓA <kbd>Esc</kbd>
+          Xóa <kbd>Esc</kbd>
         </button>
       </div>
 
-      <!-- LIVE PARSED PREVIEW -->
-      <div class="preview-card">
-        <div class="preview-head">
-          <span>XEM TRƯỚC TÁCH ĐỀ TỨC THÌ</span>
-          <span id="detectedMeta" class="meta-pill">Chờ nhập đề...</span>
+      <!-- THANH TIẾN ĐỘ & THỜI GIAN TỐI GIẢN -->
+      <div class="status-footer">
+        <div class="steps-inline">
+          <span id="beat1" class="step-tag">1. Tra sách</span>
+          <span class="step-sep">›</span>
+          <span id="beat2" class="step-tag">2. Nhanh</span>
+          <span class="step-sep">›</span>
+          <span id="beat3" class="step-tag">3. Chốt</span>
         </div>
-        <div id="previewStem" class="preview-stem muted">Chưa có nội dung.</div>
-        <div id="previewOptions" class="preview-options"></div>
-      </div>
-
-      <!-- BEAT PROGRESS & TELEMETRY -->
-      <div class="telemetry-card">
-        <div class="beats-row">
-          <span id="beat1" class="beat-pill">Nhịp 1: Truy xuất</span>
-          <span id="beat2" class="beat-pill">Nhịp 2: Fast-Path</span>
-          <span id="beat3" class="beat-pill">Nhịp 3: Chốt</span>
-        </div>
-        <div class="metrics-grid">
-          <div class="metric-box"><span class="m-lbl">Router</span><span id="mRouter" class="m-val">—</span></div>
-          <div class="metric-box"><span class="m-lbl">Retrieval</span><span id="mRetrieval" class="m-val">—</span></div>
-          <div class="metric-box"><span class="m-lbl">Rerank</span><span id="mRerank" class="m-val">—</span></div>
-          <div class="metric-box"><span class="m-lbl">LLM</span><span id="mLlm" class="m-val">—</span></div>
-          <div class="metric-box metric-total"><span class="m-lbl">Tổng</span><span id="mTotal" class="m-val">—</span></div>
+        <div class="timing-inline">
+          <span>Tra <strong id="mRetrieval">—</strong></span>
+          <span>LLM <strong id="mLlm">—</strong></span>
+          <span>Tổng <strong id="mTotal">—</strong></span>
         </div>
       </div>
     </section>
 
-    <!-- RIGHT COLUMN: BUZZER ANSWER LOCK + EVIDENCE -->
-    <section class="panel right-panel">
-      <!-- GIANT ANSWER BOX -->
-      <div id="answerCard" class="answer-card state-idle">
+    <!-- RIGHT: ĐÁP ÁN RÕ RÀNG + BẰNG CHỨNG GIÁO TRÌNH -->
+    <section class="right-pane">
+      <!-- THẺ ĐÁP ÁN CHÍNH -->
+      <div id="answerCard" class="card answer-card state-idle">
         <div class="answer-top">
           <div class="status-group">
-            <span id="statusBadge" class="status-badge">SẴN SÀNG</span>
-            <span id="pathBadge" class="meta-pill">—</span>
-            <span id="qTypeBadge" class="meta-pill">—</span>
-            <span id="zeroBBadge" class="meta-pill badge-0b hidden">0B INJECTED</span>
+            <span id="statusBadge" class="status-badge">Sẵn sàng</span>
+            <span id="pathBadge" class="meta-tag">—</span>
+            <span id="qTypeBadge" class="meta-tag">—</span>
+            <span id="zeroBBadge" class="meta-tag tag-info hidden">Bảng đối chiếu</span>
           </div>
           <div class="scores-mini">
-            <span>Đồng thuận: <strong id="agreeVal">—</strong></span>
-            <span>Rerank Top-1: <strong id="rerankTop1">—</strong></span>
-            <span>Margin: <strong id="rerankMargin">—</strong></span>
+            <span>Đồng thuận <strong id="agreeVal">—</strong></span>
+            <span>Độ khớp <strong id="rerankTop1">—</strong></span>
           </div>
         </div>
 
-        <div class="answer-main">
-          <div id="answerBig" class="answer-big">—</div>
-          <div class="conf-wrap">
-            <div class="conf-header">
-              <span>ĐỘ TỰ TIN (CONFIDENCE)</span>
+        <div class="answer-body">
+          <div class="answer-left">
+            <div id="answerBig" class="answer-big">—</div>
+            <div id="answerOptText" class="answer-opt-text hidden"></div>
+          </div>
+          <div class="conf-block">
+            <div class="conf-row">
+              <span>Độ tin cậy</span>
               <strong id="confPct">0%</strong>
             </div>
             <div class="conf-track">
               <div id="confFill" class="conf-fill" style="width: 0%"></div>
             </div>
-            <div id="gateReasons" class="gate-reasons"></div>
             <div id="probsGrid" class="probs-grid"></div>
+            <div id="gateReasons" class="gate-reasons"></div>
           </div>
         </div>
       </div>
 
-      <!-- DEEP-PATH / SYMPY REASONING -->
-      <div id="reasoningCard" class="reasoning-card hidden">
-        <div class="section-head">
-          <h3>PHÂN TÍCH LUỒNG SÂU / SYMPY SANDBOX</h3>
-          <span id="formulaTag" class="meta-pill hidden"></span>
+      <!-- PHÂN TÍCH SÂU / SYMPY (CHỈ HIỆN KHI CÓ) -->
+      <div id="reasoningCard" class="card reasoning-card hidden">
+        <div class="pane-head">
+          <h3>Giải thích / Tính toán</h3>
+          <span id="formulaTag" class="meta-tag hidden"></span>
         </div>
         <pre id="reasoningBody" class="reasoning-body"></pre>
       </div>
 
-      <!-- TEXTBOOK EVIDENCE (BEAT 1) -->
-      <div class="evidence-card">
-        <div class="section-head">
-          <h3>BẰNG CHỨNG GIÁO TRÌNH GỐC (HOÀNG MINH SƠN, 2006)</h3>
-          <span id="citeCount" class="meta-pill">0 đoạn</span>
+      <!-- TRÍCH DẪN GIÁO TRÌNH GỐC -->
+      <div class="card evidence-card">
+        <div class="pane-head">
+          <h3>Trích dẫn giáo trình (Hoàng Minh Sơn, 2006)</h3>
+          <span id="citeCount" class="meta-tag">0 đoạn</span>
         </div>
         <div id="evidenceList" class="evidence-list">
           <div class="empty-evidence">
-            Bằng chứng trích dẫn theo Chương / Trang (kèm tô sáng từ khóa) sẽ bật lên ngay ở Nhịp 1 (~100–350 ms).
+            Nhập đề bên trái rồi bấm <strong>Ctrl+Enter</strong> để chốt đáp án, hoặc <strong>Shift+Enter</strong> để tra nhanh đoạn giáo trình gốc.
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <script src="/ui/app.js"></script>
+  <!-- HỘP PHÓNG TO ẢNH GỐC 1:1 (ZERO-CDN) -->
+  <div id="ocrLightbox" class="ocr-lightbox hidden" role="dialog" aria-modal="true" aria-label="Ảnh gốc phóng to">
+    <div class="ocr-lightbox-inner">
+      <button type="button" id="ocrLightboxClose" class="ocr-lightbox-close" title="Đóng (Esc)">Đóng ✕</button>
+      <img id="ocrLightboxImg" class="ocr-lightbox-img" alt="Ảnh slide phóng to 1:1" />
+    </div>
+  </div>
+
+  <script src="/ui/app.js?v=20261215b"></script>
 </body>
 </html>

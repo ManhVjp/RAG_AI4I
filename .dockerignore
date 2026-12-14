@@ -22,9 +22,11 @@ logs/
 *.pdf
 *.tar
 *.tar.gz
+*.zip
 data/processed/*.bak
 data/processed/figures_tier3b*.json
 data/processed/kaggle_patch_*.json
 *.docx
 scripts/
+e2e_*.py
 **/.cache/

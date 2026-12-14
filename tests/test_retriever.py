@@ -67,3 +67,14 @@ def test_parent_expansion_and_ablation_modes(retriever: HybridGPURetriever) -> N
     parent_ctx = retriever.get_parent_context(parent_ids)
     assert len(parent_ctx) > 200
     print(f"\n[Q4 PARENT & ABLATION] parent_ids={parent_ids[:2]} parent_words={len(parent_ctx.split())}")
+
+
+def test_misnumbered_table_does_not_bury_top_table_and_bus_kv_injected(retriever: HybridGPURetriever) -> None:
+    """Câu hỏi nêu nhầm 'Bảng 4.4' cho PROFIBUS 500 kbit/s vẫn không được đẩy bảng FMS (rr thấp) lên trên Bảng 4.1 (rr~1.0)."""
+    res = retriever.retrieve(
+        stem="Một đoạn cáp STP loại A của mạng PROFIBUS có chiều dài thực tế 650 m và tốc độ truyền đặt là 500 kbit/s. Theo Bảng 4.4, nhận định nào sau đây ĐÚNG?",
+        options={"A": "Vượt giới hạn tối đa 400 m.", "B": "Cho phép tới 1000 m."},
+    )
+    assert res["chunks"][0]["rerank_score"] >= 0.85
+    assert "400" in res["context_text"]
+    assert any("profibus-dp" in x for x in res["injected_0b_ids"])

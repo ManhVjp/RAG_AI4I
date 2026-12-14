@@ -9,16 +9,32 @@ from src.retrieval.text_norm import normalize_nfc
 
 VALID_DEFAULT_LABELS = ["A", "B", "C", "D"]
 _ERROR_RE = re.compile(
-    r"\b(?:lỗi|error|timeout|blocked|exception|traceback|nan|inf|infinity|không\s+tính\s+được|chưa\s+xác\s+định)\b",
+    r"(?:^|\b)(?:lỗi\s+(?:cú\s+pháp|thực\s+thi|hệ\s+thống|sandbox|truy\s+xuất|fast-path|deep-path|tính\s+toán|kết\s+nối|timeout)|"
+    r"error|timeout|blocked|exception|traceback|nan|inf|infinity|không\s+tính\s+được|chưa\s+xác\s+định)\b",
     re.IGNORECASE,
 )
 
 
+_TECH_EN_ERROR_TERMS_RE = re.compile(
+    r"\b(?:(?:bit|frame|crc|parity|bus)\s+error|error\s+(?:frame|rate|control|check|detection|correction|flag|passive|active)|watchdog\s+timeout)\b",
+    re.IGNORECASE,
+)
+
+
+def _strip_outer_wrappers(text: str) -> str:
+    s = text.strip(" *`\"'")
+    if s.startswith("[") and s.endswith("]"):
+        s = s[1:-1].strip()
+    elif s.startswith("(") and s.endswith(")") and "(" not in s[1:-1]:
+        s = s[1:-1].strip()
+    return s
+
+
 def _extract_ket_luan_tail(text: str) -> str | None:
-    """Trích phần nội dung sau dòng KET_LUAN: cuối cùng (chịu được Markdown đậm/code)."""
+    """Trích phần nội dung sau dòng KET_LUAN: / KẾT LUẬN: cuối cùng (chịu được Markdown đậm/code)."""
     matches = list(
         re.finditer(
-            r"KET_LUAN\s*[\*`]*\s*:\s*[\*`]*\s*(.+)$",
+            r"(?:KET_LUAN|KẾT\s+LUẬN)\s*[\*`]*\s*:\s*[\*`]*\s*(.+)$",
             text,
             re.IGNORECASE | re.MULTILINE,
         )
@@ -26,6 +42,12 @@ def _extract_ket_luan_tail(text: str) -> str | None:
     if not matches:
         return None
     return matches[-1].group(1).strip(" *`\"'")
+
+
+_ABSTAIN_RE = re.compile(
+    r"(?:khong_co_thong_tin|không\s+có\s+thông\s+tin|không\s+đề\s+cập|ngoài\s+phạm\s+vi|abstain)",
+    re.IGNORECASE,
+)
 
 
 def validate_answer(
@@ -50,11 +72,14 @@ def validate_answer(
         else {str(lbl).strip().upper() for lbl in (valid_labels or VALID_DEFAULT_LABELS) if str(lbl).strip()}
     )
     tail = _extract_ket_luan_tail(text)
+    if tail is not None and _ABSTAIN_RE.search(tail):
+        return {"valid": False, "answer": None, "status": "NEEDS_HUMAN_REVIEW"}
 
-    # Chế độ tra nhanh không có phương án A/B/C/D (Shift+Enter)
+    # Chế độ tra nhanh / câu hỏi mở không có phương án A/B/C/D
     if stem_only and question_type in ("single_choice", "multi_choice"):
-        cand = (tail if tail is not None else text).strip(" []()*`\"'")
-        if cand and len(cand) <= 300 and not _ERROR_RE.search(cand):
+        cand = _strip_outer_wrappers(tail if tail is not None else text)
+        cand_for_err = _TECH_EN_ERROR_TERMS_RE.sub("", cand)
+        if cand and len(cand) <= 450 and not _ERROR_RE.search(cand_for_err):
             return {"valid": True, "answer": cand, "status": "OK"}
         return {"valid": False, "answer": None, "status": "NEEDS_HUMAN_REVIEW"}
 
@@ -118,7 +143,7 @@ def validate_answer(
         return {"valid": False, "answer": None, "status": "NEEDS_HUMAN_REVIEW"}
 
     if question_type == "calculation":
-        cand = (tail if tail is not None else text).strip(" []()*`\"'")
+        cand = _strip_outer_wrappers(tail if tail is not None else text)
         if not cand or _ERROR_RE.search(cand):
             return {"valid": False, "answer": None, "status": "NEEDS_HUMAN_REVIEW"}
 

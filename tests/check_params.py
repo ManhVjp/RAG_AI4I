@@ -26,6 +26,7 @@ MODEL_DIRS: Dict[str, Path] = {
     "embedding": ROOT_DIR / "models" / "embedding",
     "reranker": ROOT_DIR / "models" / "reranker",
     "llm": ROOT_DIR / "models" / "llm",
+    "ocr": ROOT_DIR / "models" / "ocr",
 }
 
 
@@ -74,7 +75,13 @@ def count_params_from_transformers_meta(model_dir: Path, role: str) -> Tuple[int
 
     cfg = AutoConfig.from_pretrained(str(model_dir), local_files_only=True)
     with torch.device("meta"):
-        if role in ("llm", "reranker"):
+        if role == "ocr":
+            try:
+                from transformers import AutoModelForImageTextToText
+                model = AutoModelForImageTextToText.from_config(cfg)
+            except Exception:
+                model = AutoModel.from_config(cfg)
+        elif role in ("llm", "reranker"):
             try:
                 model = AutoModelForCausalLM.from_config(cfg)
             except Exception:

@@ -52,7 +52,7 @@ def _apply_offline_env_vars() -> None:
 def _validate_no_fp8(cfg: dict[str, Any]) -> None:
     """Chặn tuyệt đối mọi cấu hình FP8/Float8 theo AGENT_RULES."""
     models = cfg.get("models", {})
-    for role in ("embedding", "reranker", "llm"):
+    for role in ("embedding", "reranker", "llm", "ocr"):
         dtype = str(models.get(role, {}).get("dtype", "")).strip().lower()
         if any(tok in dtype for tok in FORBIDDEN_DTYPE_TOKENS):
             raise ValueError(
@@ -63,7 +63,8 @@ def _validate_no_fp8(cfg: dict[str, Any]) -> None:
 def _validate_prod_invariants(cfg: dict[str, Any]) -> None:
     """Kiểm định các khóa cứng bắt buộc của môi trường thi đấu A30/L40."""
     models = cfg["models"]
-    for role in ("embedding", "reranker", "llm"):
+    roles_req = ("embedding", "reranker", "llm", "ocr") if "ocr" in models and models["ocr"].get("enabled", True) else ("embedding", "reranker", "llm")
+    for role in roles_req:
         dtype = str(models[role].get("dtype", "")).strip().lower()
         if dtype != "bfloat16":
             raise ValueError(
@@ -96,9 +97,14 @@ def load_config(
     emb_cfg = cfg["models"]["embedding"]
     rr_cfg = cfg["models"]["reranker"]
     llm_cfg = cfg["models"]["llm"]
+    ocr_cfg = cfg["models"].get("ocr")
 
     if mode == "prod":
         llm_cfg.setdefault("device", "cuda:0")
+        if isinstance(ocr_cfg, dict):
+            ocr_cfg.setdefault("device", "cuda:0")
+            ocr_cfg["offload_after_call"] = _parse_bool_env("PROD_OCR_OFFLOAD", bool(ocr_cfg.get("offload_after_call", False)))
+            ocr_cfg["lazy_load"] = _parse_bool_env("PROD_OCR_LAZY", bool(ocr_cfg.get("lazy_load", False)))
         _validate_prod_invariants(cfg)
         if cfg.get("project", {}).get("offline_mode", True):
             _apply_offline_env_vars()
@@ -127,6 +133,11 @@ def load_config(
         llm_cfg["device"] = "cuda:0"
         llm_cfg["gpu_memory_utilization"] = float(os.getenv("KAGGLE_GPU_MEM_UTIL", "0.85"))
         llm_cfg["max_model_len"] = int(os.getenv("KAGGLE_MAX_MODEL_LEN", "4096"))
+        if isinstance(ocr_cfg, dict):
+            ocr_cfg["dtype"] = "float16"
+            ocr_cfg["device"] = aux_device
+            ocr_cfg["offload_after_call"] = bool(single_gpu)
+            ocr_cfg["lazy_load"] = bool(single_gpu)
 
         cfg["runtime"] = {
             "env_mode": "kaggle",
@@ -144,8 +155,11 @@ def load_config(
                 f"DEV_LLM_BACKEND='{llm_backend}' không hợp lệ. Chỉ chấp nhận: {VALID_LOCAL_LLM_BACKENDS}"
             )
 
-        emb_device = os.getenv("LOCAL_EMB_DEVICE", "cuda").strip().lower()
-        rr_device = os.getenv("LOCAL_RR_DEVICE", "cpu").strip().lower()
+        # Khi chạy LLM thật trên Laptop 6GB VRAM, dùng GPU CUDA (tự động FP16 handoff ở retriever
+        # để dành ~2.5GB VRAM trống cho PaddleOCR-VL BF16) và top_k_rerank=8 / batch_size=8 (< 2s).
+        default_emb_dev = "cuda"
+        emb_device = os.getenv("LOCAL_EMB_DEVICE", default_emb_dev).strip().lower()
+        rr_device = os.getenv("LOCAL_RR_DEVICE", "cuda").strip().lower()
 
         emb_cfg["device"] = emb_device
         emb_cfg["dtype"] = "float16" if "cuda" in emb_device else "float32"
@@ -153,12 +167,28 @@ def load_config(
 
         rr_cfg["device"] = rr_device
         rr_cfg["dtype"] = "float16" if "cuda" in rr_device else "float32"
-        rr_cfg["batch_size"] = int(os.getenv("LOCAL_RR_BATCH_SIZE", "4"))
+        default_rr_bs = "3" if rr_device.startswith("cuda") else "4"
+        rr_cfg["batch_size"] = int(os.getenv("LOCAL_RR_BATCH_SIZE", default_rr_bs))
+
+        if llm_backend == "transformers":
+            cfg["retrieval"]["top_k_rerank"] = int(os.getenv("LOCAL_TOP_K_RERANK", "5"))
+            cfg["retrieval"]["fast_word_budget"] = int(os.getenv("LOCAL_FAST_WORD_BUDGET", "680"))
 
         llm_cfg["dtype"] = "float16"
         llm_cfg["device"] = "cuda:0" if llm_backend == "vllm" else "cpu"
         llm_cfg["max_model_len"] = int(os.getenv("LOCAL_MAX_MODEL_LEN", "4096"))
         llm_cfg["gpu_memory_utilization"] = float(os.getenv("LOCAL_GPU_MEM_UTIL", "0.60"))
+        if isinstance(ocr_cfg, dict):
+            ocr_dev = os.getenv("LOCAL_OCR_DEVICE", "cuda").strip().lower()
+            ocr_cfg["device"] = ocr_dev
+            ocr_cfg["dtype"] = os.getenv("LOCAL_OCR_DTYPE", "bfloat16" if "cuda" in ocr_dev else "float32").strip().lower()
+            ocr_cfg["offload_after_call"] = _parse_bool_env("LOCAL_OCR_OFFLOAD", True)
+            ocr_cfg["lazy_load"] = _parse_bool_env("LOCAL_OCR_LAZY", True)
+            ocr_cfg["use_4bit_local"] = _parse_bool_env("LOCAL_OCR_USE_4BIT", False)
+            if "engine" not in os.environ and os.getenv("AI4I_OCR_BACKEND") is None:
+                ocr_cfg["local_default_engine"] = "auto"
+        default_to = "75" if llm_backend == "transformers" else str(cfg["routing"].get("request_timeout_sec", 80))
+        cfg["routing"]["request_timeout_sec"] = int(os.getenv("LOCAL_REQUEST_TIMEOUT_SEC", default_to))
 
         cfg["runtime"] = {
             "env_mode": "local",
@@ -208,6 +238,12 @@ def _summarize(cfg: dict[str, Any]) -> dict[str, Any]:
             "dtype": cfg["models"]["llm"]["dtype"],
             "gpu_memory_utilization": cfg["models"]["llm"]["gpu_memory_utilization"],
             "max_model_len": cfg["models"]["llm"]["max_model_len"],
+        },
+        "ocr": {
+            "device": (cfg["models"].get("ocr") or {}).get("device"),
+            "dtype": (cfg["models"].get("ocr") or {}).get("dtype"),
+            "offload_after_call": (cfg["models"].get("ocr") or {}).get("offload_after_call"),
+            "enabled": (cfg["models"].get("ocr") or {}).get("enabled", False),
         },
     }
 

@@ -1,0 +1,35 @@
+services:
+  ragpeak-ai4i:
+    # Đội RAGPEAK (Port 9001) — AI4Industry Challenge 2026
+    # Build & push lên Docker Hub:
+    #   docker build -t manhvjp/ragpeak-ai4i:2026 .
+    #   docker push manhvjp/ragpeak-ai4i:2026
+    image: manhvjp/ragpeak-ai4i:2026
+    container_name: ragpeak-ai4i-9001
+    ports:
+      - "9001:8000"
+    ipc: host
+    environment:
+      - ENV_MODE=prod
+      - PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+      - HF_HUB_OFFLINE=1
+      - TRANSFORMERS_OFFLINE=1
+      - HF_DATASETS_OFFLINE=1
+      - VLLM_NO_USAGE_STATS=1
+      - VLLM_USAGE_STATS=0
+      - DO_NOT_TRACK=1
+      - TOKENIZERS_PARALLELISM=false
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import json,urllib.request; r=json.loads(urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=3).read()); assert r.get('status')=='ok'"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 120s

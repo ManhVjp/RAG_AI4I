@@ -64,7 +64,7 @@
       "chuyển thẻ bài",
       "mạch vòng logic"
     ],
-    "content": "Token Passing là phương pháp truy nhập tiền định, kiểm soát phân tán; một trạm chỉ được phát khi giữ token. LƯU Ý BOOK-OVER-WORLD (Trang 75, Mục 2.5.4 sách Hoàng Minh Sơn 2006 ghi nguyên văn): trình tự chuyển token đúng theo sắp xếp vật lý trong mạch vòng gọi là Token Ring (sách ghi chuẩn IEEE 802.4); trình tự quy định logic trên cấu trúc bus gọi là Token Bus (sách ghi chuẩn IEEE 802.5). Khi trả lời theo giáo trình 2006, phải tuân thủ đúng cách ghi của sách."
+    "content": "Token Passing là phương pháp truy nhập tiền định, kiểm soát phân tán; một trạm chỉ được phát khi giữ token. LƯU Ý BOOK-OVER-WORLD (Trang 75, Mục 2.5.4 sách Hoàng Minh Sơn 2006 ghi nguyên văn): trình tự chuyển token đúng theo sắp xếp vật lý trong mạch vòng gọi là Token Ring (sách ghi chuẩn IEEE 802.4); trình tự quy định logic trên cấu trúc bus gọi là Token Bus (sách ghi chuẩn IEEE 802.5). Khi trả lời theo giáo trình 2006, phải tuân thủ đúng cách ghi của sách. Dù cấu trúc vật lý là mạch vòng (Token Ring) hay đường thẳng/bus (Token Bus), trình tự luân chuyển thẻ bài khép kín giữa các trạm chủ động luôn tạo thành một mạch vòng logic (logical ring)."
   },
   {
     "card_id": "card_csmacd_vs_csmaca_constraints",
@@ -74,13 +74,13 @@
     "triggers": [
       "csma/cd",
       "csma/ca",
-      "điều kiện ràng buộc",
       "2ts",
       "100.000.000",
-      "xung đột",
-      "chiều dài bức điện tối thiểu"
+      "chiều dài bức điện tối thiểu",
+      "phát hiện xung đột",
+      "tránh xung đột"
     ],
-    "content": "Điều kiện thực hiện CSMA/CD (Trang 79): thời gian gửi bức điện phải lớn hơn 2 lần thời gian lan truyền tín hiệu: n/v > 2*T_S <=> l * v < 100.000.000 * n (với k = 0,67; l tính bằng m, v bằng bit/s, n là số bit của khung). Ví dụ Fast Ethernet 100 Mbit/s dài 100m thì khung không thể ngắn hơn 100 bit. Điều kiện thực hiện CSMA/CA (Trang 80-81): thời gian 1 bit phải lớn hơn 2*T_S: T_B = 1/v > 2*T_S <=> l * v < 100.000.000 (không phụ thuộc chiều dài khung; ví dụ 1 Mbit/s thì l < 100m)."
+    "content": "Điều kiện thực hiện CSMA/CD (Trang 79): thời gian gửi bức điện phải lớn hơn 2 lần thời gian lan truyền tín hiệu: n/v > 2*T_S <=> l * v < 100.000.000 * n (với k = 0,67; l tính bằng m, v bằng bit/s, n là số bit của khung). Ví dụ Fast Ethernet 100 Mbit/s dài 100m thì khung không thể ngắn hơn 100 bit. Điều kiện thực hiện CSMA/CA (Trang 80-81): thời gian 1 bit phải lớn hơn 2*T_S: T_B = 1/v > 2*T_S <=> l * v < 100.000.000 (không phụ thuộc chiều dài khung; ví dụ 1 Mbit/s thì l < 100m). Hệ quả trực tiếp từ công thức (Trang 79-81): khi tăng chiều dài cáp l lên k lần và giữ nguyên tốc độ truyền v (v_p không đổi), thời gian lan truyền tín hiệu T_S = l/v_p và tỷ số T_S/T_B = (l/v_p)*v đều tăng gấp k lần; với CSMA/CD (l*v < 10^8*n) có thể giữ nguyên tốc độ v miễn là tăng chiều dài khung tối thiểu n_min lên k lần; với CSMA/CA (l*v < 10^8, độc lập với n) việc tăng n_min hay số byte dữ liệu KHÔNG giúp giữ nguyên tốc độ v nếu k*l*v >= 10^8."
   },
   {
     "card_id": "card_error_protection_hd_efficiency",
@@ -96,9 +96,13 @@
       "bit stuffing",
       "parity",
       "din 19 244",
-      "ft2"
+      "ft2",
+      "bit chẵn lẻ",
+      "parity 1 chiều",
+      "parity 2 chiều",
+      "crc"
     ],
-    "content": "Tỉ lệ bit lỗi xấu nhất là p = 0,5 (KHÔNG phải p = 1, vì nếu p = 1 chỉ cần đảo toàn bộ bit). Thời gian trung bình giữa 2 lần lỗi: T_MTBF = n / (v * R). Khoảng cách Hamming HD = k + 1 (số bit lỗi tối thiểu không chắc chắn phát hiện được; phát hiện chắc chắn k bit lỗi). Parity 1 chiều có HD = 2; Parity 2 chiều có HD = 4; bus trường thông dụng HD = 4, độ tin cậy rất cao HD = 6. Hiệu suất truyền dữ liệu E = m * (1 - p)^n / n. Chuẩn DIN 19 244 lớp FT2 dùng mã (8i+8, 8i), G = 11100101, HD = 4. Nhồi bit (Bit Stuffing, Trang 90-91): nguyên tắc chung/HDLC chèn 1 bit 0 sau n=5 bit 1 liên tiếp; riêng ở mạng CAN (Trang 184-185) nhồi 1 bit nghịch đảo sau 5 bit liên tiếp giống nhau (0 hoặc 1)."
+    "content": "Tỉ lệ bit lỗi xấu nhất là p = 0,5 (KHÔNG phải p = 1, vì nếu p = 1 chỉ cần đảo toàn bộ bit). Thời gian trung bình giữa 2 lần lỗi: T_MTBF = n / (v * R). Khoảng cách Hamming HD = k + 1 (số bit lỗi tối thiểu không chắc chắn phát hiện được; phát hiện chắc chắn k bit lỗi). Parity 1 chiều có HD = 2; Parity 2 chiều có HD = 4; bus trường thông dụng HD = 4, độ tin cậy rất cao HD = 6. Hiệu suất truyền dữ liệu E = m * (1 - p)^n / n. Chuẩn DIN 19 244 lớp FT2 dùng mã (8i+8, 8i), G = 11100101, HD = 4. Nhồi bit (Bit Stuffing, Trang 90-91): nguyên tắc chung/HDLC chèn 1 bit 0 sau n=5 bit 1 liên tiếp; riêng ở mạng CAN (Trang 184-185) nhồi 1 bit nghịch đảo sau 5 bit liên tiếp giống nhau (0 hoặc 1). Chi tiết Parity (Trang 85-87): Parity 1 chiều (HD=2) chỉ phát hiện chắc chắn số bit lỗi lẻ (1, 3, 5...) và bỏ lọt lỗi 2 bit; Parity 2 chiều (bảo toàn khối theo hàng và cột, HD=4) định vị và sửa được 1 bit lỗi đơn lẻ, nhưng KHÔNG phát hiện được 4 bit lỗi nằm ở 4 đỉnh hình chữ nhật (2 hàng, 2 cột)."
   },
   {
     "card_id": "card_bit_coding_comparison",
@@ -152,9 +156,15 @@
       "31.25",
       "bảng 2.5",
       "bảng 2.6",
-      "bảng 2.7"
+      "bảng 2.7",
+      "segment coupler",
+      "dp/pa-link",
+      "dp/pa",
+      "profibus-pa",
+      "bộ nối đoạn",
+      "eex"
     ],
-    "content": "MBP (Manchester Coded, Bus-Powered, Trang 113-115): truyền đồng bộ, mã Manchester, tốc độ 31,25 kbit/s, truyền chênh lệch đối xứng trên STP, trở đầu cuối 100Ω, mức áp 0,75-1V, tối đa 32 trạm/đoạn (tổng 126, tối đa 4 bộ lặp). Mô hình FISCO: mỗi đoạn chỉ 1 nguồn cấp, mỗi thiết bị tiêu thụ dòng cơ sở cố định >= 10mA (tải thụ động), hai đầu có trở đầu cuối thụ động; cộng thêm 9mA dự trữ cho thiết bị ngắt lỗi FDE. Bảng 2.6 (10mA/trạm): Kiểu I (EEx ia/ib IIC, 13.5V, 110mA, 1.8W -> 9 trạm), Kiểu II (EEx ib IIC, 13.5V, 110mA, 1.8W -> 9 trạm), Kiểu III (EEx ib IIB, 13.5V, 250mA, 4.2W -> 22 trạm), Kiểu IV (Không Ex, 24V, 500mA, 12W -> 32 trạm). Chiều dài tối đa đạt 1900m (Kiểu IV)."
+    "content": "MBP (Manchester Coded, Bus-Powered, Trang 113-115): truyền đồng bộ, mã Manchester, tốc độ 31,25 kbit/s, truyền chênh lệch đối xứng trên STP, trở đầu cuối 100Ω, mức áp 0,75-1V, tối đa 32 trạm/đoạn (tổng 126, tối đa 4 bộ lặp). Mô hình FISCO: mỗi đoạn chỉ 1 nguồn cấp, mỗi thiết bị tiêu thụ dòng cơ sở cố định >= 10mA (tải thụ động), hai đầu có trở đầu cuối thụ động; cộng thêm 9mA dự trữ cho thiết bị ngắt lỗi FDE. Bảng 2.6 (10mA/trạm): Kiểu I (EEx ia/ib IIC, 13.5V, 110mA, 1.8W -> 9 trạm), Kiểu II (EEx ib IIC, 13.5V, 110mA, 1.8W -> 9 trạm), Kiểu III (EEx ib IIB, 13.5V, 250mA, 4.2W -> 22 trạm), Kiểu IV (Không Ex, 24V, 500mA, 12W -> 32 trạm). Chiều dài tối đa đạt 1900m (Kiểu IV). Ghép nối PROFIBUS-DP (RS-485) với PROFIBUS-PA (MBP, Trang 153-154): Segment Coupler (bộ nối đoạn) chuyển đổi tín hiệu ở lớp vật lý nên HẠN CHẾ (làm giảm) tốc độ truyền bên đoạn RS-485; trong khi DP/PA-Link ánh xạ toàn bộ thiết bị trong đoạn MBP thành một DP-Slave duy nhất trên RS-485 nên KHÔNG hạn chế tốc độ truyền bên đoạn PROFIBUS-DP (giữ nguyên tốc độ cao 1,5 - 12 Mbit/s)."
   },
   {
     "card_id": "card_nyquist_shannon_media",
@@ -237,11 +247,15 @@
       "dpm2",
       "gsd",
       "auto-clear",
-      "clear",
-      "operate",
-      "profibus-dp"
+      "profibus-dp",
+      "profibus-fms",
+      "variable list",
+      "program invocation",
+      "source od",
+      "remote od",
+      "đối tượng tĩnh"
     ],
-    "content": "4 dịch vụ FDL PROFIBUS (Trang 155-156): 3 không tuần hoàn là SDN (gửi không xác nhận, dùng broadcast địa chỉ 127), SDA (gửi có xác nhận), SRD (gửi và yêu cầu dữ liệu) và 1 tuần hoàn là CSRD (gửi & yêu cầu tuần hoàn bằng polling cho DP). PROFIBUS-DP (Trang 165-169) có 3 phiên bản: DP-V0 (trao đổi tuần hoàn, chẩn đoán, tệp GSD), DP-V1 (thêm trao đổi không tuần hoàn, EDD/FDT, khối IEC 61131-3, PROFIsafe, cảnh báo), DP-V2 (thêm giao tiếp trực tiếp giữa các slave publisher/subscriber, đẳng thời, đồng bộ đồng hồ, HART, dự phòng). Thiết bị DP: DPM1 (bộ điều khiển trung tâm PLC/PC trao đổi tuần hoàn), DPM2 (máy lập trình/cấu hình/chẩn đoán), DP-Slave (tối đa 246 byte vào + 246 byte ra; 512 bit vào + 512 bit ra cho 32 trạm ở 12 Mbit/s mất < 2ms). Trạng thái Master: STOP, CLEAR, OPERATE (nếu bật auto-clear, lỗi 1 slave sẽ đưa đầu ra về an toàn và chuyển Master về CLEAR)."
+    "content": "4 dịch vụ FDL PROFIBUS (Trang 155-156): 3 không tuần hoàn là SDN (gửi không xác nhận, dùng broadcast địa chỉ 127), SDA (gửi có xác nhận), SRD (gửi và yêu cầu dữ liệu) và 1 tuần hoàn là CSRD (gửi & yêu cầu tuần hoàn bằng polling cho DP). PROFIBUS-DP (Trang 165-169) có 3 phiên bản: DP-V0 (trao đổi tuần hoàn, chẩn đoán, tệp GSD), DP-V1 (thêm trao đổi không tuần hoàn, EDD/FDT, khối IEC 61131-3, PROFIsafe, cảnh báo), DP-V2 (thêm giao tiếp trực tiếp giữa các slave publisher/subscriber, đẳng thời, đồng bộ đồng hồ, HART, dự phòng). Thiết bị DP: DPM1 (bộ điều khiển trung tâm PLC/PC trao đổi tuần hoàn), DPM2 (máy lập trình/cấu hình/chẩn đoán), DP-Slave (tối đa 246 byte vào + 246 byte ra; 512 bit vào + 512 bit ra cho 32 trạm ở 12 Mbit/s mất < 2ms). Trạng thái Master: STOP, CLEAR, OPERATE (nếu bật auto-clear, lỗi 1 slave sẽ đưa đầu ra về an toàn và chuyển Master về CLEAR). PROFIBUS-FMS (Trang 164-166): mô hình đối tượng phân loại đối tượng tĩnh (static: simple variable, array, record, domain, event — phải tạo trước khi chương trình chạy) và đối tượng động (dynamic: variable list, program invocation — có thể tạo/xóa trong khi chương trình ứng dụng đang chạy). Từ điển đối tượng đặt tại chính thiết bị là Source OD, bản sao lưu tại đối tác giao tiếp là Remote OD."
   },
   {
     "card_id": "card_can_bit_arbitration_and_frames",
@@ -336,11 +350,7 @@
       "31 trạm",
       "5 ms",
       "5ms",
-      "14 bit",
-      "7 bit",
-      "bức điện as-i",
-      "trạm chủ",
-      "trạm tớ"
+      "bức điện as-i"
     ],
     "content": "AS-i (Actuator-Sensor Interface, Trang 218-226) là bus cấp thấp nhất ghép nối cảm biến và cơ cấu chấp hành số. Qui định 2 loại cáp 2 dây: cáp tròn thông thường và cáp dẹt đặc biệt (đường kính lõi dây 1,5 mm, đồng tải dữ liệu và nguồn 24V DC, dòng tối thiểu 2A; các sản phẩm mới cho phép 6-8A). Cấu trúc tự do (đường thẳng, cây, sao) không cần trở đầu cuối, tổng chiều dài cáp tối đa 100m (khoảng cách lớn hơn cần bộ lặp repeater hoặc bộ mở rộng extender). Tốc độ cố định 167 kbit/s (thời gian bit 6 μs), mã hóa APM (Alternate Pulse Modulation — kết hợp AFP và Manchester) chống nhiễu và triệt tiêu dòng một chiều. Master/Slave hỏi tuần tự tối đa 31 trạm tớ (tối đa 124 kênh vào số và 124 kênh ra số, mỗi trạm tối đa 4 thiết bị), chu kỳ quét tối đa 5 ms (thực tế 33 bức điện x 25 bit x 6 μs = 4,95 ms). Lệnh gọi của trạm chủ dài 14 bit (9 loại lệnh), trả lời của trạm tớ dài 7 bit."
   },

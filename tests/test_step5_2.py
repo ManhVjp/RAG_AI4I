@@ -63,8 +63,8 @@ def test_fast_input_parsers() -> None:
 
 
 def test_all_28_formulas_exactness_and_option_matching() -> None:
-    assert len(FORMULAS_CATALOG) == 28
-    assert len(get_formulas_summary().splitlines()) == 28
+    assert len(FORMULAS_CATALOG) == 29
+    assert len(get_formulas_summary().splitlines()) == 29
 
     # Kiểm chứng chéo các công thức trụ cột bằng số liệu giáo trình
     assert execute_formula("calc_bit_rate_from_baud", {"baud_rate": 1000, "levels_M": 4})["result"]["value"] == pytest.approx(2000.0)
@@ -74,6 +74,8 @@ def test_all_28_formulas_exactness_and_option_matching() -> None:
     assert execute_formula("calc_bit_duration", {"bit_rate_bps": "500 kbit/s"})["result"]["value"] == pytest.approx(2.0)  # 2 µs
     assert execute_formula("calc_bit_length_on_wire", {"bit_rate_bps": "1 Mbit/s"})["result"]["value"] == pytest.approx(200.0)  # 200 m
     assert execute_formula("calc_propagation_delay", {"distance_m": "1.2 km"})["result"]["value"] == pytest.approx(6.0)  # 6 µs
+    assert execute_formula("calc_propagation_delay", {"distance_m": 600, "epsilon": 2.3})["result"]["value"] == pytest.approx(3.0)
+    assert execute_formula("calc_ts_tb_ratio", {"distance_m": 600, "bit_rate_bps": "500 kbit/s", "epsilon": 2.3})["result"]["value"] == pytest.approx(1.5)
     assert execute_formula("calc_frame_tx_time", {"frame_bits": 110, "bit_rate_bps": "100 kbit/s"})["result"]["value"] == pytest.approx(1.1)  # 1.1 ms
     assert execute_formula("calc_uart_char_bits", {"data_bits": 8, "has_parity": True, "stop_bits": 1})["result"]["value"] == 11
 
@@ -92,7 +94,7 @@ def test_all_28_formulas_exactness_and_option_matching() -> None:
     assert execute_formula("calc_can_bus_cycle", {"total_bits": 111, "bit_rate_bps": "1 Mbit/s", "num_frames": 10})["result"]["value"] == pytest.approx(1.11)
     assert execute_formula("calc_profibus_uart_frame_bits", {"num_bytes": 10})["result"]["value"] == 110
     assert execute_formula("calc_profibus_dp_cycle_time", {"num_slaves": 10, "tx_time": "0.5 ms", "tsdi": "0.1 ms", "tid": "0.1 ms"})["result"]["value"] == pytest.approx(7.0)
-    assert execute_formula("calc_asi_cycle_time", {"num_slaves": 31})["result"]["value"] == pytest.approx(4.992)
+    assert execute_formula("calc_asi_cycle_time", {"num_slaves": 31})["result"]["value"] == pytest.approx(4.95)
     assert execute_formula("calc_csma_cd_min_frame", {"max_distance_m": 2500, "bit_rate_bps": "10 Mbit/s"})["result"]["value"] == pytest.approx(250.0)
     assert execute_formula("calc_rs485_unit_load", {"unit_load_fraction": "1/4"})["result"]["value"] == 128
     assert execute_formula("calc_rs485_parallel_resistance", {"r1_ohm": 120, "r2_ohm": 120})["result"]["value"] == pytest.approx(60.0)

@@ -124,7 +124,7 @@ def test_multi_choice_and_true_false() -> None:
     )
     assert r_mc["question_type"] == "multi_choice"
     assert r_mc["answer"] == "A, C"
-    assert r_mc["status"] == "GREEN_LOCK"
+    assert r_mc["path_used"] == "deep" and r_mc["status"] == "DEEP_CONFIRMED"
 
     r_tf = eng.solve("Phát biểu sau Đúng hay Sai: Bit 1 là mức trội trong mạng CAN.")
     assert r_tf["question_type"] == "true_false"

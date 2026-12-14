@@ -164,3 +164,88 @@ def test_sse_ambiguous_triggers_deep_2hop(tmp_path: Path) -> None:
         assert [e[0] for e in evs] == ["retrieval", "fast_path", "final"]
         assert evs[1][1]["status"] == "YELLOW_VERIFYING"
         assert evs[2][1]["path_used"] == "deep" and evs[2][1]["status"] == "FINAL_LOCK" and evs[2][1]["answer"] == "C"
+
+
+def test_sse_confidence_and_error_handling(tmp_path: Path) -> None:
+    cfg = load_config(env_mode="local")
+    ret = StubAppRetriever()
+    eng = TwoSpeedEngine(cfg, ret, MockLLMBackend("confident"))
+    log_f = tmp_path / "benchmark_latency.jsonl"
+    app = create_app(cfg=cfg, retriever=ret, engine=eng, latency_log_path=log_f)
+
+    with TestClient(app) as client:
+        r = client.post(
+            "/api/ask_stream",
+            json={
+                "stem": "Theo Bảng 4.1, chiều dài tối đa PROFIBUS-DP ở 187,5 kbit/s?",
+                "options": {"A": "100 m", "B": "400 m", "C": "1000 m", "D": "1200 m"},
+            },
+        )
+        evs = _parse_sse(r.text)
+        b2 = next(d for n, d in evs if n == "fast_path")
+        b3 = next(d for n, d in evs if n == "final")
+        assert b2["confidence"] >= 0.88, f"Confidence Beat 2 phải >= 0.88, nhận {b2['confidence']}"
+        assert b3["confidence"] >= 0.88, f"Confidence Beat 3 phải >= 0.88, nhận {b3['confidence']}"
+
+    class BoomRetriever:
+        def retrieve(self, *args, **kwargs):
+            raise RuntimeError("boom_test_gpu")
+
+    app_err = create_app(
+        cfg=cfg,
+        retriever=BoomRetriever(),
+        engine=TwoSpeedEngine(cfg, BoomRetriever(), MockLLMBackend("confident")),
+        latency_log_path=log_f,
+    )
+    with TestClient(app_err) as client:
+        r_err = client.post("/api/ask_stream", json={"raw_text": "Câu hỏi gây lỗi"})
+        assert r_err.status_code == 200
+        evs_err = _parse_sse(r_err.text)
+        assert evs_err[-1][0] == "final"
+        d_err = evs_err[-1][1]
+        assert d_err["status"] == "NEEDS_HUMAN_REVIEW"
+        assert d_err["path_used"] == "error"
+        assert d_err["failed_beat"] == 1
+        assert "boom_test_gpu" in d_err["error"]
+        assert "total_ms" in d_err["telemetry"]
+
+
+def test_sse_force_deep_and_stem_only_do_not_crash_on_none_fast_res(tmp_path: Path) -> None:
+    cfg = load_config(env_mode="local")
+    ret = StubAppRetriever()
+    eng = TwoSpeedEngine(cfg, ret, MockLLMBackend("confident"))
+    log_f = tmp_path / "bench_fd.jsonl"
+    app = create_app(cfg=cfg, retriever=ret, engine=eng, latency_log_path=log_f)
+
+    with TestClient(app) as client:
+        # 1. force_deep=True -> skip_fast=True (fast_res=None) nhưng Deep-Path vẫn chạy sạch không AttributeError
+        r_fd = client.post(
+            "/api/ask_stream",
+            json={
+                "stem": "Theo Bảng 4.1, chiều dài tối đa PROFIBUS-DP ở 187,5 kbit/s?",
+                "options": {"A": "100 m", "B": "400 m", "C": "1000 m", "D": "1200 m"},
+                "force_deep": True,
+            },
+        )
+        assert r_fd.status_code == 200
+        evs_fd = _parse_sse(r_fd.text)
+        assert [e[0] for e in evs_fd] == ["retrieval", "fast_path", "final"]
+        assert evs_fd[0][1]["citations"][0]["parent_section_id"] == "sec_4_1_2"
+        assert evs_fd[2][1]["path_used"] == "deep"
+        assert evs_fd[2][1]["status"] == "FINAL_LOCK"
+        assert evs_fd[2][1]["answer"] == "C"
+
+        # 2. stem_only=True (Shift+Enter tra cứu mở không có A/B/C/D) -> không crash NoneType
+        r_so = client.post(
+            "/api/ask_stream",
+            json={
+                "raw_text": "Chiều dài tối đa đoạn mạng PROFIBUS-DP ở 187,5 kbit/s là bao nhiêu?",
+                "stem_only": True,
+            },
+        )
+        assert r_so.status_code == 200
+        evs_so = _parse_sse(r_so.text)
+        assert [e[0] for e in evs_so] == ["retrieval", "fast_path", "final"]
+        assert evs_so[2][1]["path_used"] == "deep"
+        assert "AttributeError" not in str(evs_so[2][1].get("reasoning", ""))
+
