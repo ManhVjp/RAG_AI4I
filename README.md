@@ -58,7 +58,7 @@ RAG_AI4I/
 ├── data/indexes/                    # Chỉ mục FAISS + docstore (đóng vào Docker image, không đẩy Git)
 ├── models/                          # 4 mô hình offline + tessdata (đóng vào Docker image, không đẩy Git)
 ├── tests/                           # 90 kiểm thử tự động + check_params.py
-├── Dockerfile                       # Đóng gói image Linux GPU (vllm/vllm-openai:v0.11.2)
+├── Dockerfile                       # Đóng gói image Linux GPU gọn nhẹ (python:3.12-slim + vLLM 0.11.2 BF16)
 ├── docker-compose.yml               # File triển khai nộp BTC (Port 9001:8000)
 ├── requirements_docker.txt          # Phụ thuộc Python trong container
 └── run_local.bat                    # Khởi chạy nhanh 1 chạm trên Windows local
