@@ -73,14 +73,21 @@ def count_params_from_transformers_meta(model_dir: Path, role: str) -> Tuple[int
     import torch
     from transformers import AutoConfig, AutoModel, AutoModelForCausalLM
 
-    cfg = AutoConfig.from_pretrained(str(model_dir), local_files_only=True)
+    use_trc = role == "ocr"
+    try:
+        cfg = AutoConfig.from_pretrained(str(model_dir), local_files_only=True, trust_remote_code=False)
+        trc_flag = False
+    except Exception:
+        cfg = AutoConfig.from_pretrained(str(model_dir), local_files_only=True, trust_remote_code=use_trc)
+        trc_flag = use_trc
+
     with torch.device("meta"):
         if role == "ocr":
             try:
                 from transformers import AutoModelForImageTextToText
-                model = AutoModelForImageTextToText.from_config(cfg)
+                model = AutoModelForImageTextToText.from_config(cfg, trust_remote_code=trc_flag)
             except Exception:
-                model = AutoModel.from_config(cfg)
+                model = AutoModel.from_config(cfg, trust_remote_code=trc_flag)
         elif role in ("llm", "reranker"):
             try:
                 model = AutoModelForCausalLM.from_config(cfg)
