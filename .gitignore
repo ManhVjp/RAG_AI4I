@@ -27,4 +27,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 ~$*.docx
+*.docx
 *.bak
+AGENT_RULES*.md
