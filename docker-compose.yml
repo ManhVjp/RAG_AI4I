@@ -6,6 +6,11 @@ services:
     #   docker push manhvjp/ragpeak-ai4i:2026
     image: manhvjp/ragpeak-ai4i:2026
     container_name: ragpeak-ai4i-9001
+    networks:
+      default: {}
+      tunnel-net:
+        aliases:
+          - ragpeak-ai4i-9001
     ports:
       - "9001:8000"
     ipc: host
@@ -33,3 +38,8 @@ services:
       timeout: 5s
       retries: 20
       start_period: 120s
+
+networks:
+  tunnel-net:
+    external: true
+    name: tunnel-net
