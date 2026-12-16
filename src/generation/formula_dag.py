@@ -160,6 +160,7 @@ _OPT_VAR_TAG_TO_DAG: dict[str, set[str]] = {
     "nmin": {"n_min_csmacd"},
     "eta": {"eta", "eta_ber", "eta_uart"},
     "η": {"eta", "eta_ber", "eta_uart"},
+    "e": {"eta_ber", "eta", "eta_uart"},
     "c": {"C_shannon", "C_nyquist"},
     "c_shannon": {"C_shannon"},
     "c_nyquist": {"C_nyquist"},
@@ -193,6 +194,8 @@ _STEM_VAR_ORDER_PATTERNS: dict[str, str] = {
     "l_bit": r"chiều\s+dài(?:\s+vật\s+lý)?\s+(?:của\s+)?(?:1|một)\s*bit|\bl_?b\b",
     "d_cable": r"chiều\s+dài\s+(?:cáp|tuyến|đoạn)",
     "eta": r"hiệu\s+suất|\bη\b",
+    "eta_ber": r"hiệu\s+suất|\be\b|\bη\b",
+    "overhead_ratio": r"mào\s+đầu|overhead",
     "R_eff": r"thông\s+lượng|\br_?eff\b",
     "n_min_csmacd": r"chiều\s+dài\s+(?:tối\s+thiểu|bức\s+điện|khung)|\bn_?min\b",
     "T_min_csmacd": r"thời\s+gian\s+truyền",
@@ -718,6 +721,10 @@ def propagate_dag(init_state: dict[str, tuple[float, str]], low_stem: str = "") 
             if "p" in st:
                 _put("eta_ber", (n_use[0] * ((1.0 - st["p"][0]) ** st["N_total"][0])) / st["N_total"][0], "ratio")
             _put("eta", n_use[0] / st["N_total"][0], "ratio")
+            if 0.0 < n_use[0] < st["N_total"][0]:
+                _put("overhead_ratio", (st["N_total"][0] - n_use[0]) / st["N_total"][0], "ratio")
+        elif "N_oh" in st and "N_total" in st and st["N_total"][0] > 0 and 0.0 < st["N_oh"][0] < st["N_total"][0]:
+            _put("overhead_ratio", st["N_oh"][0] / st["N_total"][0], "ratio")
 
         if "eta" in st and "R" in st:
             _put("R_eff", st["eta"][0] * st["R"][0], "rate")
@@ -989,19 +996,34 @@ def match_dag_to_options(
             "C_shannon": {"SNR_dB", "SNR_lin", "loss_dB"},
             "SNR_dB": {"loss_dB"},
             "R_eff": {"eta", "eta_uart"},
+            "eta_ber": {"eta", "eta_uart"},
             "eta": {"eta_uart"},
-            "R_eff_ber": {"eta_ber"},
+            "R_eff_ber": {"R_eff", "eta_ber", "eta"},
             "d_cable": {"l_bit"},
             "M_nyquist_pow2": {"M_nyquist_exact", "M_nyquist"},
         }
         cand_scores.sort(key=lambda x: (x[0], x[1]))
         low_hint = _normalize_calc_text(stem_hint).lower()
-        exact_singles = [c for c in cand_scores if c[0] <= 0.005 and len(c[2]) == 1 and c[2][0] in ancestors]
-        if exact_singles and not re.search(r"\b(?:hỏi|tính)\s+[^\n]{0,20}(?:1|mỗi|từng)\s+khung", low_hint):
+
+        def _vars_strictly_dominate(c_vars: list[str], o_vars: list[str]) -> bool:
+            if len(c_vars) != len(o_vars):
+                return False
+            strictly_better = False
+            for cv, ov in zip(c_vars, o_vars):
+                if cv == ov:
+                    continue
+                if ov in ancestors.get(cv, set()):
+                    strictly_better = True
+                else:
+                    return False
+            return strictly_better
+
+        exact_cands = [c for c in cand_scores if c[0] <= 0.005 and any(v in ancestors for v in c[2])]
+        if exact_cands and not re.search(r"\b(?:hỏi|tính)\s+[^\n]{0,20}(?:1|một|mỗi|từng)\s+khung", low_hint):
             dominators = [
-                c for c in exact_singles
+                c for c in exact_cands
                 if all(
-                    (o[1] == c[1]) or (len(o[2]) == 1 and o[2][0] in ancestors[c[2][0]])
+                    (o[1] == c[1]) or _vars_strictly_dominate(c[2], o[2])
                     for o in cand_scores
                 )
             ]

@@ -329,9 +329,22 @@ class HybridGPURetriever:
         has_compare = any((tr in low_q) or (_strip_vi_accents(tr) in low_asc) for tr in COMPARE_TRIGGERS)
 
         if len(matched_buses) >= 2:
+            expanded_buses: list[str] = []
+            for b in matched_buses:
+                if b == "profibus":
+                    sub_pb: list[str] = []
+                    if re.search(r"profibus[\s\-]*dp|\bdp[\s\-]*v[012]\b", low_q):
+                        sub_pb.append("profibus-dp")
+                    if re.search(r"profibus[\s\-]*pa", low_q):
+                        sub_pb.append("profibus-pa")
+                    if re.search(r"profibus[\s\-]*fms", low_q):
+                        sub_pb.append("profibus-fms")
+                    expanded_buses.extend(sub_pb if sub_pb else ["profibus"])
+                else:
+                    expanded_buses.append(b)
             picked = [
                 ln for key_l, ln in self._bus_kv_lines
-                if any(b in key_l for b in matched_buses)
+                if any(b in key_l for b in expanded_buses)
             ]
             if picked:
                 return "[TÀI SẢN 0B — ĐỐI CHIẾU BUS LIÊN QUAN]\n" + "\n".join(picked), matched_buses
@@ -734,8 +747,9 @@ class HybridGPURetriever:
             low_q = full_query.lower()
             matrix_block, bus_tags = self._select_bus_matrix_snippet(low_q)
             if matrix_block:
-                if len(matrix_block.split()) > zero_b_budget:
-                    matrix_block = _truncate_lines_to_words(matrix_block, zero_b_budget)
+                matrix_cap = max(zero_b_budget, 960) if (len(bus_tags) >= 2 or bus_tags == ["all_buses"]) else zero_b_budget
+                if len(matrix_block.split()) > matrix_cap:
+                    matrix_block = _truncate_lines_to_words(matrix_block, matrix_cap)
                 zero_b_blocks.append(matrix_block)
                 context_blocks.append(matrix_block)
                 zero_b_words += len(matrix_block.split())

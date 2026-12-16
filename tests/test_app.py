@@ -249,3 +249,8 @@ def test_sse_force_deep_and_stem_only_do_not_crash_on_none_fast_res(tmp_path: Pa
         assert evs_so[2][1]["path_used"] == "deep"
         assert "AttributeError" not in str(evs_so[2][1].get("reasoning", ""))
 
+        # 3. /favicon.ico trả 204 không spam 404 đỏ trên console
+        r_fav = client.get("/favicon.ico")
+        assert r_fav.status_code == 204
+
+

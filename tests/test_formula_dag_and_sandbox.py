@@ -763,6 +763,61 @@ def test_dual_bandwidth_shannon_and_ocr_option_I_to_1_and_latex_sqrt():
     assert "ε = 2,3" in p_tex["stem"] and "√(v)" in p_tex["options"]["D"]
 
 
+def test_ber_plus_overhead_ratio_and_composite_hamming_crc_0b():
+    from src.config_loader import load_config
+    from src.generation.engine import MockLLMBackend, TwoSpeedEngine
+    from src.generation.router import route_question
+
+    # 1. Ca 2026-12-15 09:51:53: E = m(1-p)^n/n + % mào đầu (trước 51.3s SAI A -> giờ < 5ms ĐÚNG B!)
+    st_ber = (
+        "Một bức điện có m = 128 bit dữ liệu hữu ích và 32 bit mào đầu/kết thúc (n = 160 bit), "
+        "truyền qua kênh có tỉ lệ lỗi bit p = 5*10^-4. Hiệu suất truyền tin thực tế có xét xác suất lỗi "
+        "E = (m(1 - p)^n)/(n) và tỷ lệ phần trăm số bit mào đầu/kết thúc trong khung lần lượt xấp xỉ bằng bao nhiêu?"
+    )
+    op_ber = {
+        "A": "E ≈ 80,00% và mào đầu chiếm 20,0%",
+        "B": "E ≈ 73,85% và mào đầu chiếm 20,0%",
+        "C": "E ≈ 73,85% và mào đầu chiếm 25,0%",
+        "D": "E ≈ 64,00% và mào đầu chiếm 20,0%",
+    }
+    t0 = time.perf_counter()
+    r_ber = try_solve_via_formula_dag(st_ber, op_ber)
+    assert (time.perf_counter() - t0) * 1000.0 < 50.0
+    assert r_ber is not None and r_ber["answer"] == "B"
+
+    # 2. Ca 2026-12-15 09:54:34: Ghép Hamming d_min = 4 + CRC G(x) = x^3 + x + 1 (1011) (trước 28.6s -> < 5ms ĐÚNG A!)
+    st_hc = (
+        "Một mã kiểm soát lỗi có khoảng cách Hamming tối thiểu d_min = 4, và hệ thống dùng đa thức sinh "
+        "G(x) = x^3 + x + 1 ( 1011 ) để tính chuỗi dư CRC 3 bit cho chuỗi dữ liệu 11010011101100 . "
+        "Cặp giá trị (e_d, e_c) và chuỗi dư CRC 3 bit tương ứng là gì?"
+    )
+    op_hc = {
+        "A": "e_d = 3 bit, e_c = 1 bit và chuỗi dư CRC là 100",
+        "B": "e_d = 4 bit, e_c = 2 bit và chuỗi dư CRC là 100",
+        "C": "e_d = 3 bit, e_c = 1 bit và chuỗi dư CRC là 111",
+        "D": "e_d = 2 bit, e_c = 1 bit và chuỗi dư CRC là 011",
+    }
+    cfg = load_config(env_mode="local")
+    eng = TwoSpeedEngine(cfg, retriever=None, backend=MockLLMBackend())
+    rt_hc = route_question(st_hc, op_hc)
+    fh = eng._try_fast_deterministic_calc(st_hc, op_hc, rt_hc)
+    assert fh is not None and fh[0] == "calc_hamming_crc_0b"
+    res_hc = eng._format_deterministic_0b_result(fh, st_hc, op_hc)
+    assert res_hc is not None and res_hc["answer"] == "A"
+
+    # 3. Biến thể chỉ ghi đa thức đại số G(x) = x^3 + x + 1 (không kèm ngoặc 1011) cũng giải tức thì!
+    st_hc_poly = (
+        "Một mã kiểm soát lỗi có khoảng cách Hamming tối thiểu d_min = 4, và hệ thống dùng đa thức sinh "
+        "G(x) = x^3 + x + 1 để tính chuỗi dư CRC 3 bit cho chuỗi dữ liệu 11010011101100. "
+        "Cặp giá trị (e_d, e_c) và chuỗi dư CRC 3 bit tương ứng là gì?"
+    )
+    fh2 = eng._try_fast_deterministic_calc(st_hc_poly, op_hc, route_question(st_hc_poly, op_hc))
+    assert fh2 is not None and fh2[1] == [3, 1, "100"]
+    res_hc2 = eng._format_deterministic_0b_result(fh2, st_hc_poly, op_hc)
+    assert res_hc2 is not None and res_hc2["answer"] == "A"
+
+
+
 
 
 

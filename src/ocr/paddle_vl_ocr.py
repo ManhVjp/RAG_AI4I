@@ -414,7 +414,7 @@ class PaddleOCRVLEngine:
             raw_strips = [raw_img]
 
         if len(raw_strips) > 1:
-            default_strip_side = 680 if low_vram_tight else (720 if (self._is_quantized or self.offload_after_call) else 832)
+            default_strip_side = 680 if low_vram_tight else (720 if (self._is_quantized or self.offload_after_call) else 768)
             strip_max_side = int(os.getenv("OCR_MAX_SIDE", str(default_strip_side)))
             proc_imgs = [
                 preprocess_slide_image(s, min_width=520, max_side=strip_max_side, pad_px=6)
@@ -438,7 +438,7 @@ class PaddleOCRVLEngine:
         if len(proc_imgs) > 1 and max_new_tokens is None:
             gen_max = min(base_gen_max, 192)
         elif max_new_tokens is None:
-            gen_max = min(base_gen_max, 420)
+            gen_max = min(base_gen_max, 400)
         else:
             gen_max = base_gen_max
 

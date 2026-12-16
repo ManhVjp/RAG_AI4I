@@ -15,7 +15,7 @@ from typing import Any, AsyncIterator
 
 import anyio
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -451,6 +451,10 @@ def create_app(
                 "endpoints": ["/health", "/api/ask", "/api/ask_stream"],
             }
         )
+
+    @application.get("/favicon.ico", include_in_schema=False)
+    async def favicon() -> Response:
+        return Response(status_code=204)
 
     @application.get("/health")
     async def health(request: Request) -> dict[str, Any]:

@@ -1193,6 +1193,7 @@ class TwoSpeedEngine:
             "   - Với phương án ghép dạng 'X và Y — Mô tả (tính chất 1 và tính chất 2)', hiểu là nêu tương ứng lần lượt (X ứng với tính chất 1, Y ứng với tính chất 2), nếu cả hai đều đúng chuẩn thì chọn Y.\n"
             "   - Khi đối chiếu bảng khung bit có ký hiệu vị trí trường (vd khung 14 bit `0 CB A4 A3 A2 A1 A0 I4 I3 I2 I1 I0 P 1`), phải gióng đúng cột các bit của trường được hỏi (bỏ qua `0 CB A4..A0` ở đầu và `P 1` ở cuối; vd trong dòng `0 1 A4 A3 A2 A1 A0 0 0 0 0 0 P 1` thì `CB = 1` và 5 bit `I4..I0` chính là `0 0 0 0 0`).\n"
             "   - Với phương án nêu thông số tính toán (chu kỳ quét, slot time, chiều dài khung UART...), nếu khớp đúng số liệu sách hoặc công thức chuẩn trong mục `[CÔNG THỨC & THÔNG SỐ CHUẨN 0B]` (kể cả khác dấu chấm/phẩy thập phân) thì chọn Y.\n"
+            "   - Chấp nhận cách viết tương đương chuẩn của miền địa chỉ/tốc độ (vd: 126 trạm toàn mạng ứng với địa chỉ 0..125 khi 126 là địa chỉ mặc định thiết bị mới và 127 là broadcast; dải tốc độ nối tiếp RS-485/RS-232 tiêu biểu 1,2–115,2 kbit/s là trường hợp cụ thể của 'phụ thuộc chuẩn vật lý').\n"
             "   - Chấp nhận các suy luận đại số, tỷ lệ thuận/nghịch hoặc kiểm tra bất đẳng thức rút ra trực tiếp từ công thức trong tài liệu (vd xét sự thay đổi của T_S, T_S/T_B, tốc độ baud, dung lượng kênh hoặc điều kiện l*v khi thay đổi chiều dài cáp, chiều dài khung, băng thông hay kiểu mã hóa).\n"
             "2. Chọn N NGAY khi phương án chứa sai số, mâu thuẫn dữ kiện sách hoặc khẳng định tuyệt đối sai (vd nói Parity 2 chiều phát hiện được mọi lỗi chẵn kể cả 4 bit hình chữ nhật; nói TCP luôn có độ trễ nhỏ hơn UDP; nói không cần giám sát lỗi mất token/đồng bộ; nói Broadband rẻ nhất cho AS-i; sai bit/tốc độ/lớp OSI; đồng tải nguồn trên cáp quang/DP...).\n"
             "3. Chỉ xuất DUY NHẤT 1 ký tự ASCII: Y hoặc N."
@@ -2400,14 +2401,41 @@ class TwoSpeedEngine:
                 if out:
                     return "calc_manchester_baud_rate", out[0], out[1]
 
-        # 6. Phần dư CRC chia đa thức nhị phân (không dùng 'chia' cho m_g tránh bắt nhầm chuỗi dữ liệu)
+        # 6. Phần dư CRC chia đa thức nhị phân (+ hỗ trợ bài ghép Hamming d_min + CRC và đa thức G(x) = x^k + ... + 1)
         if "crc" in low and re.search(r"phần\s+dư|dư|chuỗi\s+kiểm\s+tra|fcs", low):
-            m_d = re.search(r"(?:dữ\s+liệu|khung|tin|i\s*=|m\s*=)[^01\n]{0,25}\b([01]{4,})\b", low)
-            m_g = re.search(r"(?:đa\s+thức(?:\s+sinh|\s+phát)?|g(?:\(x\))?\s*=)[^01\n]{0,25}\b([01]{3,})\b", low)
-            if m_d and m_g and m_d.group(1) != m_g.group(1):
-                out = _run("calc_crc_remainder", {"data_bits_str": m_d.group(1), "generator_poly_str": m_g.group(1)})
+            m_d = re.search(r"(?:dữ\s+liệu|khung|tin|i\s*=|m\s*=)[^01\n]{0,30}\b([01]{4,})\b", low)
+            m_g = re.search(
+                r"(?:đa\s+thức(?:\s+sinh|\s+phát)?|g(?:\(x\))?\s*=)[^\n]{0,45}?\(\s*([01]{3,})\s*\)",
+                low,
+            ) or re.search(
+                r"(?:đa\s+thức(?:\s+sinh|\s+phát)?|g(?:\(x\))?\s*=)[^01\n]{0,25}\b([01]{3,})\b",
+                low,
+            )
+            gen_bits: str | None = m_g.group(1) if m_g else None
+            if gen_bits is None:
+                m_poly = re.search(r"g\s*\(\s*x\s*\)\s*=\s*([x0-9\^\+\s]+)", low)
+                if m_poly:
+                    poly_s = m_poly.group(1)
+                    degs: set[int] = set()
+                    for m_pow in re.finditer(r"x\s*\^\s*(\d+)", poly_s):
+                        degs.add(int(m_pow.group(1)))
+                    if re.search(r"(?<!\^)\bx\b(?!\s*\^)", poly_s):
+                        degs.add(1)
+                    if re.search(r"(?:^|\+)\s*1\b", poly_s):
+                        degs.add(0)
+                    if degs and max(degs) >= 2 and max(degs) <= 32:
+                        max_d = max(degs)
+                        gen_bits = "".join("1" if d in degs else "0" for d in range(max_d, -1, -1))
+            if m_d and gen_bits and m_d.group(1) != gen_bits:
+                out = _run("calc_crc_remainder", {"data_bits_str": m_d.group(1), "generator_poly_str": gen_bits})
                 if out:
-                    return "calc_crc_remainder", out[0], out[1]
+                    crc_bits = str(out[0])
+                    m_dm_crc = re.search(r"(?:khoảng\s+cách\s+hamming(?:\s+tối\s+thiểu)?|d_?min|\bhd\b)\s*(?:=|bằng|là|:)?\s*(\d+)", low)
+                    if m_dm_crc and re.search(r"e_?d|e_?c|phát\s+hiện|sửa", low):
+                        dm_v = int(m_dm_crc.group(1))
+                        if 2 <= dm_v <= 64:
+                            return "calc_hamming_crc_0b", [dm_v - 1, (dm_v - 1) // 2, crc_bits], "hamming_crc"
+                    return "calc_crc_remainder", crc_bits, out[1]
 
         # 7. Thời gian truyền 1 khung UART theo số byte & bits_per_byte tường minh
         if re.search(r"thời\s+gian\s+truyền", low) and not re.search(r"\b(?:1|một)\s+bit|chu\s+kỳ|hiệu\s+suất|trễ\s+lan\s+truyền|tổng\s+thời\s+gian|slave|trạm\s+tớ|\bcan\b|rỗi|đồng\s+bộ", low):
@@ -2757,6 +2785,43 @@ class TwoSpeedEngine:
             "computed_unit": f_unit,
         }
         if options:
+            if f_unit == "hamming_crc" and isinstance(f_val, list) and len(f_val) == 3:
+                ed_v, ec_v, crc_s = int(f_val[0]), int(f_val[1]), str(f_val[2])
+                hc_hits: list[str] = []
+                for lbl, o_txt in options.items():
+                    o_cl = _clean_latex_units(str(o_txt))
+                    has_crc = bool(re.search(rf"(?<![01]){re.escape(crc_s)}(?![01])", o_cl))
+                    if not has_crc:
+                        continue
+                    m_ed_o = re.search(r"e_?d\s*=\s*(\d+)", o_cl, re.IGNORECASE)
+                    m_ec_o = re.search(r"e_?c\s*=\s*(\d+)", o_cl, re.IGNORECASE)
+                    if m_ed_o and m_ec_o:
+                        if int(m_ed_o.group(1)) == ed_v and int(m_ec_o.group(1)) == ec_v:
+                            hc_hits.append(lbl)
+                    else:
+                        nums_o = [int(x) for x in re.findall(r"(?<![01\d])\d+(?![01\d])", re.sub(rf"(?<![01]){re.escape(crc_s)}(?![01])", " ", o_cl))]
+                        if len(nums_o) >= 2 and nums_o[0] == ed_v and nums_o[1] == ec_v:
+                            hc_hits.append(lbl)
+                if len(hc_hits) == 1:
+                    ans = hc_hits[0]
+                    reason = (
+                        f"Tính xác định 0B bằng {f_id}: e_d={ed_v}, e_c={ec_v}, CRC={crc_s} "
+                        f"-> khớp phương án {ans} ({options[ans]}, sai số tương đối 0.00%).\n"
+                        f"KET_LUAN: {ans}"
+                    )
+                    f_trace["option_match"] = {"matched": True, "label": ans, "rel_error": 0.0}
+                    return {
+                        "answer": ans,
+                        "confidence": 1.0,
+                        "raw_output": reason,
+                        "reasoning": reason,
+                        "formula_id": f_id,
+                        "computed_value": f_val,
+                        "computed_unit": "",
+                        "calc_trace": f_trace,
+                        "status": "DEEP_CONFIRMED",
+                    }
+                return None
             m_fast = match_numeric_to_options(f_val, options, computed_unit=f_unit, rel_tol=0.01, stem_hint=stem)
             f_trace["option_match"] = m_fast
             if m_fast["matched"] and m_fast["label"] and not m_fast.get("ambiguous_tie"):
@@ -3385,7 +3450,8 @@ class TwoSpeedEngine:
                     _add_mc_part("[CÔNG THỨC & THÔNG SỐ CHUẨN 0B]\n" + f_sum)
             raw_0b_clean = str(raw_0b).strip() if raw_0b is not None else prefix_0b_body
             if raw_0b_clean:
-                _add_mc_part(_truncate_lines_to_words(raw_0b_clean, 620))
+                raw_0b_cap = 960 if has_explicit_cross_bus_0b else 720
+                _add_mc_part(_truncate_lines_to_words(raw_0b_clean, raw_0b_cap))
 
             sole_bus_mc = _detect_sole_ch4_bus_prefix(stem, options)
             mc_chunks_use = _filter_cross_bus_noise_chunks(chunks, sole_bus_mc)
@@ -3424,7 +3490,7 @@ class TwoSpeedEngine:
                     stem_anchors = re.findall(r"\b(?:PROFIBUS(?:-[A-Z]+)?|CAN(?:\s*2\.0[AB])?|Modbus(?:\s*(?:RTU|ASCII|TCP))?|INTERBUS|AS-i|DeviceNet|Foundation\s+Fieldbus|CSMA/C[DA]|Token\s+Passing|TDMA|Parity|CRC|TCP|UDP|RS-\d+)\b", stem, re.IGNORECASE)
                     anchor_pref = " ".join(dict.fromkeys(stem_anchors[:2]))
                     existing_mc_ids = {str((c.get("doc") or {}).get("chunk_id") or "") for c in mc_chunks_use}
-                    for mq in missing_opts[:2]:
+                    for mq in missing_opts[:4]:
                         q_sub = f"{anchor_pref} {mq}".strip() if anchor_pref else mq
                         try:
                             if is_local_tf and hasattr(self.retriever, "retrieve_bm25_fast"):
@@ -3444,7 +3510,7 @@ class TwoSpeedEngine:
                             pass
 
             cur_w = sum(len(p.split()) for p in mc_parts)
-            mc_budget_cap = 880 if is_local_tf else 1220
+            mc_budget_cap = (1120 if has_explicit_cross_bus_0b else 880) if is_local_tf else (1480 if has_explicit_cross_bus_0b else 1220)
             rem_w = max(240, mc_budget_cap - cur_w)
             if self.retriever is not None and parent_ids:
                 mc_pctx = self.retriever.get_parent_context(parent_ids[:2], word_budget=rem_w)
@@ -3458,10 +3524,56 @@ class TwoSpeedEngine:
             clean_yn_stem = _clean_latex_units(yn_stem)
             clean_opt_items = [(k, _clean_latex_units(v)) for k, v in opt_items]
 
-            mc_ctx = _truncate_lines_to_words("\n\n".join(mc_parts), 900 if is_local_tf else 1280) if mc_parts else deep_ctx
+            mc_final_cap = (1180 if has_explicit_cross_bus_0b else 900) if is_local_tf else (1540 if has_explicit_cross_bus_0b else 1280)
+            mc_ctx = _truncate_lines_to_words("\n\n".join(mc_parts), mc_final_cap) if mc_parts else deep_ctx
+
+            # Chống nhiễu chéo giao thức cho câu nhiều đáp án ma trận bus (vd A: PA+FF H1, B: DP, C: AS-i, D: Modbus):
+            # lọc đúng dòng thông số của riêng giao thức trong từng phương án để tránh dòng "DP: Không cấp nguồn" làm nhiễu "PA: Có cấp nguồn".
+            per_opt_ctx: dict[str, str] = {}
+            if has_explicit_cross_bus_0b and raw_0b_clean:
+                bus_kv_rows = [ln.strip() for ln in raw_0b_clean.splitlines() if ln.strip().startswith("- [")]
+                if len(bus_kv_rows) >= 2:
+                    from src.retrieval.retriever import BUS_PATTERNS as _BUS_PATS
+
+                    opt_matched_rows: dict[str, list[str]] = {}
+                    for lbl, txt in clean_opt_items:
+                        low_o = txt.lower()
+                        o_buses = [bn for bn, bp in _BUS_PATS if bp.search(low_o)]
+                        o_exp: list[str] = []
+                        for ob in o_buses:
+                            if ob == "profibus":
+                                sub_o: list[str] = []
+                                if re.search(r"profibus[\s\-]*dp|\bdp[\s\-]*v[012]\b", low_o):
+                                    sub_o.append("profibus-dp")
+                                if re.search(r"profibus[\s\-]*pa", low_o):
+                                    sub_o.append("profibus-pa")
+                                if re.search(r"profibus[\s\-]*fms", low_o):
+                                    sub_o.append("profibus-fms")
+                                o_exp.extend(sub_o if sub_o else ["profibus"])
+                            else:
+                                o_exp.append(ob)
+                        matched_r = [
+                            ln for ln in bus_kv_rows
+                            if any(b in ln.split("]:", 1)[0].lower() for b in o_exp)
+                        ]
+                        if matched_r and len(matched_r) < len(bus_kv_rows):
+                            opt_matched_rows[lbl] = matched_r
+
+                    distinct_sets = {tuple(v) for v in opt_matched_rows.values()}
+                    if len(distinct_sets) >= 2:
+                        header_0b = "[TÀI SẢN 0B — THÔNG SỐ BUS ĐỐI CHIẾU TRỰC TIẾP]\n"
+                        for lbl, _ in clean_opt_items:
+                            if lbl in opt_matched_rows:
+                                per_opt_ctx[lbl] = header_0b + "\n".join(opt_matched_rows[lbl])
 
             mc_prompts = [
-                self._build_prompt2_mc_contrastive(mc_ctx, clean_yn_stem, clean_opt_items, lbl, txt)
+                self._build_prompt2_mc_contrastive(
+                    per_opt_ctx.get(lbl, mc_ctx),
+                    clean_yn_stem,
+                    [(lbl, txt)] if lbl in per_opt_ctx else clean_opt_items,
+                    lbl,
+                    txt,
+                )
                 for lbl, txt in clean_opt_items
             ]
             yn_list = self.backend.score_first_token(mc_prompts, ["Y", "N"])
