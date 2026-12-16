@@ -866,20 +866,28 @@ UNIT_TOKEN_PATTERN = (
 
 
 def _clean_latex_units(text: str) -> str:
-    """Làm sạch cú pháp LaTeX toán học trong đề/đáp án copy-paste & VLM (vd: `$440\\text{ }\\mu\\text{s}$` -> `440 µs`, `$10^{-8}$` -> `10^-8`, `$\\frac{n}{v\\cdot R}$` -> `(n)/(v*R)`)."""
+    """Làm sạch cú pháp LaTeX toán học trong đề/đáp án copy-paste & VLM (vd: `$440\\text{ }\\mu\\text{s}$`, `\\(B = 4\\text{ kHz}\\)`, `\\mu\\text(s)` -> `440 µs`, `B = 4 kHz`, `µs`)."""
     s = str(text or "")
     if "\\" not in s and "$" not in s and "{" not in s:
         return s
+    # Gỡ dấu phân cách inline/display LaTeX \( ... \) và \[ ... \]
+    s = s.replace(r"\(", " ").replace(r"\)", " ").replace(r"\[", " ").replace(r"\]", " ")
     for _ in range(3):
         s = re.sub(r"\\(?:d|t)?frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}", r"(\1)/(\2)", s)
     for _ in range(2):
         s = re.sub(r"\\(?:text|mathrm|mathbf|mathit|operatorname|rm|textbf|textit)\s*\{([^{}]*)\}", r"\1", s)
+        # Xử lý dạng copy-paste KaTeX/HTML lỗi ngoặc tròn như \mu\text(s) hoặc \text(ms)
+        s = re.sub(r"\\(?:text|mathrm)\s*\(([^()]{1,20})\)", r"\1", s)
     s = s.replace(r"\%", "%").replace(r"\mu", "µ").replace(r"\Omega", "Ω").replace(r"\omega", "ω")
+    s = s.replace(r"\tau", "τ").replace(r"\alpha", "α").replace(r"\beta", "β").replace(r"\Delta", "Δ")
     s = s.replace(r"\eta", "η").replace(r"\varepsilon", "ε").replace(r"\epsilon", "ε").replace(r"\approx", "≈").replace(r"\sim", "≈")
+    s = s.replace(r"\leq", "<=").replace(r"\le", "<=").replace(r"\geq", ">=").replace(r"\ge", ">=").replace(r"\neq", "!=")
+    s = s.replace(r"\rightarrow", "→").replace(r"\to", "→")
     s = re.sub(r"\\sqrt\s*\{\s*([^{}]+?)\s*\}", r"√(\1)", s)
     s = s.replace(r"\times", "*").replace(r"\cdot", "*").replace(r"\Rightarrow", "=>")
     s = re.sub(r"\\(?:left|right)\b", "", s)
     s = re.sub(r"\\(?:min|max|log|ln)\b", lambda m: m.group(0)[1:], s)
+    s = s.replace(r"\_", "_")
     s = s.replace(r"\,", " ").replace(r"\;", " ").replace(r"\:", " ").replace(r"\ ", " ")
     s = re.sub(
         r"\^\s*\{\s*([^{}]+?)\s*\}",
@@ -888,6 +896,7 @@ def _clean_latex_units(text: str) -> str:
     )
     s = re.sub(r"_\s*\{\s*([^{}]+?)\s*\}", r"_\1", s)
     s = s.replace("$", " ")
+    s = re.sub(r"µ\s+([smWA])\b", r"µ\1", s)
     s = re.sub(r"\b(Gbit|Mbit|kbit|bit|GB|MB|kB|byte|km|m|dB)\s*/\s*(s|100m|km|byte)\b", r"\1/\2", s, flags=re.IGNORECASE)
     return re.sub(r"\s+", " ", s).strip()
 
@@ -1032,6 +1041,11 @@ def match_numeric_to_options(
                     tuple_hits.append((lbl, mx_err))
             if len(tuple_hits) == 1:
                 return {"matched": True, "label": tuple_hits[0][0], "rel_error": round(tuple_hits[0][1], 6)}
+            if len(tuple_hits) >= 2:
+                tuple_hits.sort(key=lambda x: (x[1], x[0]))
+                e0, e1 = tuple_hits[0][1], tuple_hits[1][1]
+                if (e0 <= 5e-4 and e1 >= max(5e-4, 4.0 * e0)) or (e1 - e0 >= 0.002):
+                    return {"matched": True, "label": tuple_hits[0][0], "rel_error": round(e0, 6)}
             return {
                 "matched": False,
                 "label": None,

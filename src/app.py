@@ -612,6 +612,31 @@ def create_app(
             norm_opts = route_question(stem, opts, explicit_type=explicit_type)["options_normalized"]
             valid_labels = [] if (req.stem_only or not norm_opts) else list(norm_opts.keys())
             checked = validate_engine_result(res, valid_labels=valid_labels)
+            if (
+                checked.get("answer") is None
+                and getattr(getattr(st.engine, "backend", None), "backend_name", "mock") != "mock"
+                and (norm_opts or checked.get("question_type") == "true_false")
+                and hasattr(st.engine, "force_best_competition_answer")
+            ):
+                r_inf = route_question(stem, opts, explicit_type=explicit_type)
+                fb = st.engine.force_best_competition_answer(
+                    stem,
+                    norm_opts,
+                    r_inf,
+                    {"context_text": "\n".join(c.get("snippet", "") for c in (res.get("citations") or []))},
+                    res.get("fast_path"),
+                    res.get("deep_path"),
+                )
+                if fb and fb.get("answer"):
+                    checked["answer"] = fb["answer"]
+                    checked["status"] = "FINAL_LOCK"
+                    checked["validated"] = True
+                    checked["confidence"] = fb["confidence"]
+                    if isinstance(checked.get("deep_path"), dict):
+                        old_r = str(checked["deep_path"].get("reasoning") or "")
+                        checked["deep_path"]["reasoning"] = f"[{fb['note']}]\n{old_r}".strip()
+                        if fb.get("probs"):
+                            checked["deep_path"]["probs"] = fb["probs"]
             checked["stem"] = stem
             checked["options"] = norm_opts
             checked["highlight_terms"] = _extract_highlight_terms(stem, norm_opts)
@@ -1011,7 +1036,14 @@ def create_app(
                     final_probs = (
                         deep_res.get("probs")
                         if (final_status == "FINAL_LOCK" and isinstance(deep_res.get("probs"), dict))
-                        else ((fast_res or {}).get("probs") if final_status in ("GREEN_LOCK", "FINAL_LOCK") else None)
+                        else (
+                            (fast_res or {}).get("probs")
+                            if (
+                                final_status in ("GREEN_LOCK", "FINAL_LOCK")
+                                and (fast_res or {}).get("answer") == final_answer
+                            )
+                            else None
+                        )
                     )
                     if final_status == "FINAL_LOCK" and r_info["question_type"] == "calculation":
                         final_conf = 1.0
@@ -1049,6 +1081,33 @@ def create_app(
                     )
                     final_agree = f"{(fast_res or {}).get('agreement', 0)}/{(fast_res or {}).get('expected_agreement', (fast_res or {}).get('total_votes', 4))}"
                     reasoning = ""
+
+                # Bảo hiểm thi đấu 100%: TUYỆT ĐỐI không bao giờ trả answer=None ('Xem sách') khi có A/B/C/D hoặc Đúng/Sai
+                if (
+                    final_answer is None
+                    and getattr(getattr(st.engine, "backend", None), "backend_name", "mock") != "mock"
+                    and (norm_opts or r_info["question_type"] == "true_false")
+                    and hasattr(st.engine, "force_best_competition_answer")
+                ):
+                    def _step_fb() -> dict[str, Any] | None:
+                        return st.engine.force_best_competition_answer(
+                            stem, norm_opts, r_info, ret_res, fast_res, deep_res
+                        )
+
+                    try:
+                        rem_fb = max(2.0, timeout_sec - (time.perf_counter() - t_total0))
+                        fb_res = await asyncio.wait_for(anyio.to_thread.run_sync(_step_fb), timeout=rem_fb)
+                    except Exception:
+                        fb_res = None
+                    if fb_res and fb_res.get("answer"):
+                        final_answer = fb_res["answer"]
+                        final_status = "FINAL_LOCK"
+                        final_valid = True
+                        final_conf = float(fb_res.get("confidence", 0.55))
+                        if fb_res.get("probs") is not None:
+                            final_probs = fb_res["probs"]
+                        fb_note = str(fb_res.get("note") or "Chốt phương án tốt nhất.")
+                        reasoning = f"[{fb_note}]\n{reasoning}".strip() if reasoning else fb_note
 
                 total_ms = round((time.perf_counter() - t_total0) * 1000.0, 2)
                 llm_ms = round(fast_ms + deep_ms, 2)

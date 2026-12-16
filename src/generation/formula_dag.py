@@ -137,12 +137,26 @@ def _to_float_clean(raw: str) -> float:
 
 
 _OPT_VAR_TAG_TO_DAG: dict[str, set[str]] = {
-    "t_s": {"T_prop", "T_prop_1", "T_prop_2"},
-    "ts": {"T_prop", "T_prop_1", "T_prop_2"},
-    "t_prop": {"T_prop", "T_prop_1", "T_prop_2"},
+    "t_s": {"T_prop", "T_prop_1", "T_prop_2", "T_prop_csmacd"},
+    "ts": {"T_prop", "T_prop_1", "T_prop_2", "T_prop_csmacd"},
+    "t_prop": {"T_prop", "T_prop_1", "T_prop_2", "T_prop_csmacd"},
+    "τ_prop": {"T_prop", "T_prop_1", "T_prop_2", "T_prop_csmacd"},
+    "2τ_prop": {"T_rtt"},
+    "twotprop": {"T_rtt"},
+    "tonefive": {"t_1_5"},
+    "tthreefive": {"t_3_5"},
+    "d_max": {"l_max_csmacd", "l_max_csmaca", "l_max_profibus_a", "l_max_devicenet"},
+    "dmax": {"l_max_csmacd", "l_max_csmaca", "l_max_profibus_a", "l_max_devicenet"},
+    "l_min": {"n_min_csmacd"},
+    "lmin": {"n_min_csmacd"},
+    "t_1": {"T_1", "T_scan_1"},
+    "t_2": {"T_2", "T_scan_2"},
+    "t_cycle": {"T_scan_cycle", "T_asi_cycle"},
+    "tcycle": {"T_scan_cycle", "T_asi_cycle"},
     "t_b": {"T_bit"},
     "tb": {"T_bit"},
     "t_bit": {"T_bit"},
+    "tstb": {"a_ts_tb"},
     "t15": {"t_1_5"},
     "t35": {"t_3_5"},
     "e_d": {"e_d"},
@@ -161,7 +175,7 @@ _OPT_VAR_TAG_TO_DAG: dict[str, set[str]] = {
     "eta": {"eta", "eta_ber", "eta_uart"},
     "η": {"eta", "eta_ber", "eta_uart"},
     "e": {"eta_ber", "eta", "eta_uart"},
-    "c": {"C_shannon", "C_nyquist"},
+    "c": {"C_shannon", "C_nyquist", "C_real_min"},
     "c_shannon": {"C_shannon"},
     "c_nyquist": {"C_nyquist"},
     "m": {"M_nyquist_pow2", "M_nyquist", "M_nyquist_exact"},
@@ -176,6 +190,7 @@ _OPT_VAR_TAG_TO_DAG: dict[str, set[str]] = {
     "rs": {"R_baud"},
     "r_b": {"R"},
     "rb": {"R"},
+    "v": {"R"},
     "snr": {"SNR_dB", "SNR_lin", "SNR_dB_req", "SNR_lin_req"},
 }
 
@@ -215,9 +230,11 @@ def parse_quantities_with_labels(text: str) -> list[tuple[float, str, str, str]]
     s = _normalize_calc_text(text)
     s = re.sub(r"\bT-S\s*=", "T_S =", s)
     s = re.sub(r"\bT-B\s*=", "T_B =", s)
-    # Bảo toàn nhãn biến có chữ số trong chỉ số dưới (t_1.5, t_3.5) bằng placeholder không chứa chữ số
-    s = re.sub(r"\bt_?1[.,]5\b", " __VAR_t15__ ", s, flags=re.IGNORECASE)
-    s = re.sub(r"\bt_?3[.,]5\b", " __VAR_t35__ ", s, flags=re.IGNORECASE)
+    # Bảo toàn nhãn biến có chữ số hoặc dạng tỷ số (T_S/T_B, t_1.5, t_3.5, 2τ_prop) bằng placeholder THUẦN CHỮ CÁI
+    s = re.sub(r"\bT_?S\s*/\s*T_?B\b", " __VAR_tstb__ ", s, flags=re.IGNORECASE)
+    s = re.sub(r"\bt_?1[.,]5\b", " __VAR_tonefive__ ", s, flags=re.IGNORECASE)
+    s = re.sub(r"\bt_?3[.,]5\b", " __VAR_tthreefive__ ", s, flags=re.IGNORECASE)
+    s = re.sub(r"\b2\s*[τt]_?(?:prop|s)\b", " __VAR_twotprop__ ", s, flags=re.IGNORECASE)
     # Gỡ các chỉ số dưới có chữ số khác (T_10, E_1, n_2) để không bắt nhầm chỉ số thành số liệu độc lập
     s = re.sub(r"\b[A-Za-zÀ-ỹηµ]+_(?:\{\s*[A-Za-z0-9.,_]+\s*\}|[A-Za-z0-9.,_]*\d+[A-Za-z0-9.,_]*)\b", " ", s)
     s = re.sub(
@@ -299,6 +316,17 @@ def extract_problem_state(stem: str) -> dict[str, tuple[float, str]]:
         u_info = UNIT_DIM_SCALE.get(m_baud.group(2).lower())
         if u_info:
             state["R_baud"] = (_f(m_baud.group(1)) * u_info[1], "baud")
+    # Công thức nền tảng Tr. 34: v = f * n (tần số nhịp f × số bit trong mỗi nhịp n)
+    m_fstep = re.search(rf"(?:tần\s+số\s+nhịp(?:\s+f)?|\bf)\s*(?:=|là|bằng)\s*({_NUM_PAT})\s*(ghz|mhz|khz|hz)\b", low)
+    m_nstep = re.search(rf"(?:n\s*=\s*({_NUM_PAT})\s*bit(?:\s*(?:/|trong\s+mỗi|mỗi)\s*nhịp)?|({_NUM_PAT})\s*bit\s*(?:/|trong\s+mỗi|mỗi)\s*nhịp)", low)
+    if m_fstep and m_nstep:
+        u_fs = UNIT_DIM_SCALE.get(m_fstep.group(2).lower())
+        if u_fs:
+            fs_val = _f(m_fstep.group(1)) * u_fs[1]
+            ns_val = _f(m_nstep.group(1) or m_nstep.group(2))
+            if fs_val > 0 and ns_val > 0:
+                state["f_step"] = (fs_val, "freq")
+                state["bits_per_step"] = (ns_val, "bits")
     m_tb = re.search(rf"(?:\bt_?b\b|chu\s+kỳ\s+(?:của\s+)?(?:1\s*)?bit)\s*(?:=|≈|bằng|là)?\s*({_NUM_PAT})\s*(ns|µs|μs|us|ms|s)\b", low)
     if m_tb:
         u_tb = UNIT_DIM_SCALE.get(m_tb.group(2).lower())
@@ -306,9 +334,11 @@ def extract_problem_state(stem: str) -> dict[str, tuple[float, str]]:
             tb_val = _f(m_tb.group(1)) * u_tb[1]
             if tb_val > 0:
                 state["T_bit"] = (tb_val, "time")
-    m_lv = re.search(r"(?:m\s*=\s*|có\s+)?(\d+)\s*(?:mức|trạng\s*thái)", low)
-    if m_lv and int(m_lv.group(1)) >= 2:
+    m_lv = re.search(r"(?:[mx]\s*=\s*|có\s+)?(\d+)\s*(?:mức|trạng\s*thái)", low) or re.search(r"\b[mx]\s*=\s*(\d+)\b", low)
+    if m_lv and 2 <= int(m_lv.group(1)) <= 4096:
         state["M"] = (float(int(m_lv.group(1))), "count")
+    elif re.search(r"tín\s+hiệu\s+nhị\s+phân|nhị\s+phân\s*\(\s*x\s*=\s*2", low):
+        state["M"] = (2.0, "count")
 
     # 2. Kích thước khung truyền: N_data (bit/byte hữu ích), N_oh (bit/byte mào đầu), N_total, UART bits_per_byte, k_frames
     m_data_bit = re.search(
@@ -402,7 +432,7 @@ def extract_problem_state(stem: str) -> dict[str, tuple[float, str]]:
     # Tổng chiều dài khung (n = ... bit, Slot Time = ... bit hoặc gói X byte)
     if "L_stuff" not in state:
         m_ntot_bit = re.search(
-            rf"(?:chiều\s+dài\s+(?:tổng\s+cộng|khung|bức\s+điện)?[^.\n]{{0,20}}?\bn\s*=|mỗi\s+khung\s+có\s+chiều\s+dài\s+(?:tổng\s+cộng\s+)?|(?:slot\s*time|thời\s+gian\s+khe|khe\s+thời\s+gian)\s*(?:=|bằng|là)?\s*|\bn\s*=)\s*({_NUM_PAT})\s*bit\b",
+            rf"(?:chiều\s+dài\s+(?:tổng\s+cộng|khung|bức\s+điện)?[^.\n]{{0,20}}?\bn\s*=|mỗi\s+khung\s+có\s+chiều\s+dài\s+(?:tổng\s+cộng\s+)?|(?:slot\s*time|thời\s+gian\s+khe|khe\s+thời\s+gian|kích\s+thước\s+khung\s+tối\s+thiểu[^.\n]{{0,22}}?\bl_?min\s*=|\bl_?min\s*=)\s*(?:=|bằng|là)?\s*|\bn\s*=)\s*({_NUM_PAT})\s*bit\b",
             s,
             re.IGNORECASE,
         )
@@ -410,7 +440,10 @@ def extract_problem_state(stem: str) -> dict[str, tuple[float, str]]:
             state["N_total"] = (_f(m_ntot_bit.group(1)), "bits")
         else:
             m_pkt = re.search(
-                rf"(?:gói\s*tin|bức\s+điện|khung(?:\s+(?:dữ\s+liệu|thông\s+báo|yêu\s+cầu|trả\s+lời|truyền))?)\s*(?:(?:có\s+)?(?:chiều\s+dài|kích\s+thước|tổng\s+cộng|dài)\s*)?({_NUM_PAT})\s*(byte|bit)\b(?!\s*/)",
+                rf"(?:gói\s*tin|bức\s+điện|khung(?:\s+(?:dữ\s+liệu|thông\s+báo|yêu\s+cầu|trả\s+lời|truyền))?)\s+(?:có\s+)?(?:chiều\s+dài|kích\s+thước|tổng\s+cộng|dài)\s*({_NUM_PAT})\s*(byte|bit)\b(?!\s*/)",
+                low,
+            ) or re.search(
+                rf"(?:gói\s*tin|bức\s+điện|khung(?:\s+(?:dữ\s+liệu|thông\s+báo|yêu\s+cầu|trả\s+lời|truyền))?)\s*({_NUM_PAT})\s*(byte|bit)\b(?!\s*/)",
                 low,
             )
             if m_pkt:
@@ -593,7 +626,7 @@ def extract_problem_state(stem: str) -> dict[str, tuple[float, str]]:
 
     # Các thời gian thành phần trên mỗi trạm tớ (T_tx, T_SDI, T_ID, T_wait, T_resp, T_proc, T_poll...)
     if "asi_add_k" not in state and ("N_slave" in state or re.search(r"chu\s+kỳ\s+quét|lượt\s+hỏi|mỗi\s+trạm\s*tớ|tần\s+số\s+cập\s+nhật", low)):
-        t_comp_vals: list[float] = []
+        t_comp_map: list[tuple[str, float]] = []
         for m_tc in re.finditer(
             rf"\bT_?([A-Za-z][A-Za-z0-9]{{0,7}})\s*(?:=|≈|bằng|là)\s*({_NUM_PAT})\s*(ns|µs|μs|us|ms|s)\b",
             s,
@@ -606,25 +639,64 @@ def extract_problem_state(stem: str) -> dict[str, tuple[float, str]]:
             if u_tc:
                 tv = _f(m_tc.group(2)) * u_tc[1]
                 if tv > 0:
-                    t_comp_vals.append(tv)
-        if len(t_comp_vals) >= 2:
-            state["slave_time_sum"] = (sum(t_comp_vals), "time")
-        elif len(t_comp_vals) == 1 and "N_slave" in state and "chu kỳ" in low:
-            state["slave_time_sum"] = (t_comp_vals[0], "time")
-        elif not t_comp_vals and re.search(r"tần\s+số\s+(?:cập\s+nhật|quét)", low):
-            m_tcyc = re.search(rf"(?:chu\s+kỳ(?:\s+quét)?|\bT\b)\s*(?:=|≈|bằng|là)?\s*({_NUM_PAT})\s*(ns|µs|μs|us|ms|s)\b", s, re.IGNORECASE)
-            if m_tcyc:
-                u_cy = UNIT_DIM_SCALE.get(m_tcyc.group(2).lower())
-                if u_cy:
-                    cy_v = _f(m_tcyc.group(1)) * u_cy[1]
-                    if cy_v > 0:
-                        state["T_cycle_in"] = (cy_v, "time")
+                    t_comp_map.append((t_tag, tv))
+        t_comp_vals = [v for _, v in t_comp_map]
+        # Phát hiện kịch bản thay đổi 1 thành phần (vd "T_tx giảm xuống còn 0,22 ms" -> tính đồng thời T_1, T_2)
+        m_tx_new = re.search(
+            rf"\b[Tt]_([A-Za-z][A-Za-z0-9]{{0,7}})[^.\n]{{0,24}}?(?:giảm(?:\s+xuống)?\s+còn|tăng(?:\s+lên)?\s+(?:thành\s+)?|đổi\s+thành)\s*({_NUM_PAT})\s*(ns|µs|μs|us|ms|s)\b",
+            s,
+        )
+        if m_tx_new and len(t_comp_map) >= 2:
+            chg_tag = m_tx_new.group(1).lower()
+            u_new = UNIT_DIM_SCALE.get(m_tx_new.group(3).lower())
+            old_match = [v for tg, v in t_comp_map if tg == chg_tag]
+            if u_new and old_match:
+                v_new = _f(m_tx_new.group(2)) * u_new[1]
+                s1 = sum(t_comp_vals)
+                s2 = s1 - old_match[0] + v_new
+                if s1 > 0 and s2 > 0:
+                    state["slave_time_sum_1"] = (s1, "time")
+                    state["slave_time_sum_2"] = (s2, "time")
+        if "slave_time_sum_1" not in state:
+            if len(t_comp_vals) >= 2:
+                state["slave_time_sum"] = (sum(t_comp_vals), "time")
+            elif len(t_comp_vals) == 1 and "N_slave" in state and "chu kỳ" in low:
+                state["slave_time_sum"] = (t_comp_vals[0], "time")
+            elif not t_comp_vals and "N_slave" in state and "R" in state and "bits_per_byte" in state:
+                # Quét Master/Slave UART: tổng số ký tự hỏi + đáp mỗi lượt + thời gian trễ turnaround/xử lý
+                char_hits = [
+                    _f(m_ch.group(1))
+                    for m_ch in re.finditer(
+                        rf"(?:hỏi|đáp|yêu\s+cầu|trả\s+lời|bức\s+điện|khung)[^.\n,]{{0,24}}?dài\s*({_NUM_PAT})\s*(?:ký\s*tự|byte)\b",
+                        low,
+                    )
+                ]
+                if char_hits:
+                    state["chars_per_slave"] = (sum(char_hits), "count")
+                    m_turn = re.search(
+                        rf"(?:turnaround|chuyển\s+chiều|xử\s+lý|trễ|rỗi)[^.\n]{{0,45}}?({_NUM_PAT})\s*(ns|µs|μs|us|ms|s)\b",
+                        s,
+                        re.IGNORECASE,
+                    )
+                    if m_turn:
+                        u_tn = UNIT_DIM_SCALE.get(m_turn.group(2).lower())
+                        if u_tn:
+                            state["T_turnaround"] = (_f(m_turn.group(1)) * u_tn[1], "time")
+            elif not t_comp_vals and re.search(r"tần\s+số\s+(?:cập\s+nhật|quét)", low):
+                m_tcyc = re.search(rf"(?:chu\s+kỳ(?:\s+quét)?|\bT\b)\s*(?:=|≈|bằng|là)?\s*({_NUM_PAT})\s*(ns|µs|μs|us|ms|s)\b", s, re.IGNORECASE)
+                if m_tcyc:
+                    u_cy = UNIT_DIM_SCALE.get(m_tcyc.group(2).lower())
+                    if u_cy:
+                        cy_v = _f(m_tcyc.group(1)) * u_cy[1]
+                        if cy_v > 0:
+                            state["T_cycle_in"] = (cy_v, "time")
     if re.search(r"rs-?485|tải\s+đơn\s+vị|\bul\b", low):
         m_ul = re.search(r"1\s*/\s*(\d+)\s*(?:ul\b|tải\s+đơn\s+vị)", low)
         if m_ul:
             state["ul_denom"] = (float(int(m_ul.group(1))), "count")
+        has_3rd_resistor = bool(re.search(r"thứ\s+ba|mắc\s+thêm\s+(?:một\s+|1\s+)?điện\s+trở|3\s*điện\s+trở", low))
         m_rtm = re.search(rf"(?:hai\s+điện\s+trở|R_?1\s*=\s*R_?2\s*=)[^.\n]{{0,25}}?({_NUM_PAT})\s*(?:ω|Ω|ohm\b)", s, re.IGNORECASE)
-        if m_rtm:
+        if m_rtm and not has_3rd_resistor:
             state["R_term"] = (_f(m_rtm.group(1)), "ohm")
         m_vod = re.search(rf"(?:v_?od|điện\s+áp\s+(?:chênh\s+lệch|đầu\s+ra)[^.\n]{{0,24}}?)\s*(?:=|bằng|là)?\s*({_NUM_PAT})\s*(mv|v)\b", low)
         if m_vod:
@@ -738,6 +810,8 @@ def propagate_dag(init_state: dict[str, tuple[float, str]], low_stem: str = "") 
             _put("T_2", t2_val, "time")
             _put("delta_T", abs(t1_val - t2_val), "time")
             _put("ratio_T", t1_val / t2_val, "ratio")
+        if "f_step" in st and "bits_per_step" in st and "R" not in st:
+            _put("R", st["f_step"][0] * st["bits_per_step"][0], "rate")
         if "T_bit" in st and "R" not in st and st["T_bit"][0] > 0:
             _put("R", 1.0 / st["T_bit"][0], "rate")
         if "R" in st and st["R"][0] > 0:
@@ -784,7 +858,12 @@ def propagate_dag(init_state: dict[str, tuple[float, str]], low_stem: str = "") 
                 if not re.search(r"2\s*\^\s*k|lũy\s+thừa\s+của\s+2", low_stem):
                     _put("M_nyquist_exact", 2.0 ** k_req, "count")
         if "H" in st and "M" in st and "nyquist" in low_stem:
-            _put("C_nyquist", 2.0 * st["H"][0] * math.log2(st["M"][0]), "rate")
+            c_nyq = 2.0 * st["H"][0] * math.log2(st["M"][0])
+            _put("C_nyquist", c_nyq, "rate")
+            if "R" not in st and "T_bit" not in st and c_nyq > 0:
+                _put("T_bit", 1.0 / c_nyq, "time")
+        if "C_nyquist" in st and "C_shannon" in st:
+            _put("C_real_min", min(st["C_nyquist"][0], st["C_shannon"][0]), "rate")
         if "H2" in st and "M" in st and "nyquist" in low_stem:
             _put("C_nyquist_2", 2.0 * st["H2"][0] * math.log2(st["M"][0]), "rate")
         if "H" in st and "R" in st and "M" not in st and "nyquist" in low_stem and st["H"][0] > 0:
@@ -815,10 +894,16 @@ def propagate_dag(init_state: dict[str, tuple[float, str]], low_stem: str = "") 
             _put("T_prop_1", tp1, "time")
             _put("T_prop_2", tp2, "time")
             _put("delta_T_prop", abs(tp1 - tp2), "time")
+        wants_rtt = bool(re.search(r"khứ\s+hồi|2\s*[τt]_?(?:prop|s)|csma/cd|xung\s+đột", low_stem))
         if "v_p" in st and "l" in st and st["v_p"][0] > 0:
-            _put("T_prop", st["l"][0] / st["v_p"][0], "time")
+            tp_v = st["l"][0] / st["v_p"][0]
+            _put("T_prop", tp_v, "time")
+            if wants_rtt:
+                _put("T_rtt", 2.0 * tp_v, "time")
         if "T_prop" in st and "T_bit" in st and st["T_bit"][0] > 0:
             _put("a_ts_tb", st["T_prop"][0] / st["T_bit"][0], "ratio")
+            if wants_rtt:
+                _put("ratio_2ts_tb", (2.0 * st["T_prop"][0]) / st["T_bit"][0], "ratio")
         if "v_p" in st and "R" in st and st["R"][0] > 0:
             _put("l_bit", st["v_p"][0] / st["R"][0], "length")
         if "l_bit" in st and "k_mult_tb" in st:
@@ -829,7 +914,10 @@ def propagate_dag(init_state: dict[str, tuple[float, str]], low_stem: str = "") 
             if st["R"][0] > 0:
                 _put("T_min_csmacd", n_min_val / st["R"][0], "time")
         if "N_total" in st and "R" in st and "l" not in st and "csma/cd" in low_stem and st["R"][0] > 0:
-            _put("l_max_csmacd", (st["N_total"][0] * vp_eff) / (2.0 * st["R"][0]), "length")
+            l_max_cd = (st["N_total"][0] * vp_eff) / (2.0 * st["R"][0])
+            _put("l_max_csmacd", l_max_cd, "length")
+            if vp_eff > 0:
+                _put("T_prop_csmacd", l_max_cd / vp_eff, "time")
         if "N_total" in st and "l" in st and "R" not in st and "csma/cd" in low_stem and st["l"][0] > 0:
             _put("R_max_csmacd", (st["N_total"][0] * vp_eff) / (2.0 * st["l"][0]), "rate")
         if "l" in st and "csma/ca" in low_stem and st["l"][0] > 0:
@@ -847,6 +935,12 @@ def propagate_dag(init_state: dict[str, tuple[float, str]], low_stem: str = "") 
             _put("T_asi_cycle", asi_slot * (st["N_slave"][0] + st["asi_add_k"][0]), "time")
         if "T_asi_cycle" in st and "T_limit" in st and st["T_limit"][0] > st["T_asi_cycle"][0]:
             _put("T_margin_asi", st["T_limit"][0] - st["T_asi_cycle"][0], "time")
+        if "slave_time_sum_1" in st and "slave_time_sum_2" in st and "N_slave" in st and st["N_slave"][0] > 0:
+            _put("T_scan_1", st["N_slave"][0] * st["slave_time_sum_1"][0], "time")
+            _put("T_scan_2", st["N_slave"][0] * st["slave_time_sum_2"][0], "time")
+        if "chars_per_slave" in st and "bits_per_byte" in st and "R" in st and st["R"][0] > 0:
+            t_turn = st["T_turnaround"][0] if "T_turnaround" in st else 0.0
+            _put("T_per_slave", (st["chars_per_slave"][0] * st["bits_per_byte"][0] / st["R"][0]) + t_turn, "time")
         if "slave_time_sum" in st:
             _put("T_per_slave", st["slave_time_sum"][0], "time")
         if "N_slave" in st and "T_per_slave" in st and st["N_slave"][0] > 0:
@@ -921,8 +1015,16 @@ def match_dag_to_options(
     if not derived or not options:
         return {"matched": False, "label": None, "vars_used": []}
 
-    # Lọc các giá trị hợp lệ (không match biến trùng giá trị thô kiểu k_frames=10 nếu không phải đáp án)
-    deriv_items = list(derived.items())
+    # Lọc các giá trị hợp lệ; đưa các biến tổ hợp/lá cuối (C_real_min, eta_ber, T_k_frames_with_idle...) lên trước để thắng khi trùng giá trị
+    _dom_priority = {
+        "C_real_min": 0,
+        "eta_ber": 0,
+        "R_eff_ber": 0,
+        "T_k_frames_with_idle": 0,
+        "T_frame_with_idle": 0,
+        "M_nyquist_pow2": 0,
+    }
+    deriv_items = sorted(derived.items(), key=lambda kv: _dom_priority.get(kv[0], 1))
     cand_scores: list[tuple[float, str, list[str]]] = []
 
     # Xử lý câu hỏi có nhiều đại lượng giống nhau hoặc cùng thứ nguyên (vd bộ ba Modbus ms, ms, ms hoặc T_S vs T_B)
@@ -944,12 +1046,14 @@ def match_dag_to_options(
                 continue
             filtered_q.append((q_val, q_dim, q_raw, q_tag))
 
-        # Tránh bài nhiều đại lượng bị khớp trùng 1 biến DAG duy nhất (trừ quy đổi đơn vị)
+        # Tránh bài nhiều đại lượng bị khớp trùng 1 biến DAG duy nhất; khớp các đại lượng có đơn vị tường minh TRƯỚC đại lượng không đơn vị
         used_vars: set[str] = set()
-        used_names: list[str] = []
+        used_names_by_idx: list[str] = [""] * len(filtered_q)
         errs: list[float] = []
         all_hit = True
-        for q_val, q_dim, _, q_tag in filtered_q:
+        match_order = sorted(range(len(filtered_q)), key=lambda i: (1 if filtered_q[i][1] == "unitless" else 0, i))
+        for qi in match_order:
+            q_val, q_dim, _, q_tag = filtered_q[qi]
             allowed_for_tag = _OPT_VAR_TAG_TO_DAG.get(q_tag) if q_tag else None
             if allowed_for_tag is not None and not any(v in derived for v in allowed_for_tag):
                 allowed_for_tag = None
@@ -974,8 +1078,9 @@ def match_dag_to_options(
                 all_hit = False
                 break
             used_vars.add(best_v)
-            used_names.append(best_v)
+            used_names_by_idx[qi] = best_v
             errs.append(best_e)
+        used_names = used_names_by_idx
 
         if all_hit and errs:
             cand_scores.append((max(errs), lbl, used_names))
@@ -1001,6 +1106,7 @@ def match_dag_to_options(
             "R_eff_ber": {"R_eff", "eta_ber", "eta"},
             "d_cable": {"l_bit"},
             "M_nyquist_pow2": {"M_nyquist_exact", "M_nyquist"},
+            "C_real_min": {"C_nyquist", "C_shannon"},
         }
         cand_scores.sort(key=lambda x: (x[0], x[1]))
         low_hint = _normalize_calc_text(stem_hint).lower()
@@ -1068,9 +1174,14 @@ def try_solve_via_formula_dag(stem: str, options: dict[str, str]) -> dict[str, A
     if not stem or not options or len(options) < 2:
         return None
     low = _normalize_calc_text(stem).lower()
-    # Không áp dụng cho bài nội suy tuyến tính / tích hằng số đồ thị (nhường bộ giải chuyên biệt)
-    if re.search(r"nội\s+suy|tuyến\s+t[ií]nh|tích\s+[^.,;]{1,20}không\s+đổi|crc|đa\s+thức", low):
+    # Không áp dụng cho bài nội suy tuyến tính / tích hằng số đồ thị / chuỗi bit nhồi tường minh / VLSM (nhường bộ giải chuyên biệt)
+    if re.search(r"nội\s+suy|(?:giảm|tăng|phụ\s+thuộc|quan\s+hệ)\s+tuyến\s+t[ií]nh|tích\s+[^.,;]{1,20}không\s+đổi|crc|đa\s+thức|sau\s+khi\s+nhồi|chèn\s+thêm\s+(?:một\s+|1\s+)?bit\s+0|vlsm|subnet", low):
         return None
+    # Chống cướp câu hỏi lý thuyết/khái niệm dài (vd "nhận định nào sau đây ĐÚNG?" với 4 câu văn dài không có biểu thức "=")
+    if re.search(r"(?:nhận\s+định|phát\s+biểu|khẳng\s+định|giải\s+thích)\s+nào\s+(?:sau\s+đây\s+)?(?:là\s+)?(?:đúng|sai|chính\s+xác)", low):
+        avg_words = sum(len(_normalize_calc_text(v).split()) for v in options.values()) / max(1, len(options))
+        if avg_words >= 12.0 and not all("=" in _normalize_calc_text(v) for v in options.values()):
+            return None
 
     init_st = extract_problem_state(stem)
     if not init_st:
@@ -1080,6 +1191,23 @@ def try_solve_via_formula_dag(stem: str, options: dict[str, str]) -> dict[str, A
         return None
 
     m = match_dag_to_options(derived, options, rel_tol=0.015, stem_hint=stem)
+    if not (m.get("matched") and m.get("label")):
+        # Nhịp 2 cho đáp án làm tròn/xấp xỉ (tối đa 3.5%, hoặc 5.0% khi đề/đáp án có 'xấp xỉ/gần bằng/≈')
+        # CHỈ chốt khi có DUY NHẤT 1 phương án khớp và MỌI phương án còn lại lệch ít nhất max(10%, 4x sai số của phương án thắng)
+        full_low_hint = low + " " + " ".join(_normalize_calc_text(v).lower() for v in options.values())
+        approx_tol = 0.05 if re.search(r"xấp\s+xỉ|gần\s+bằng|khoảng|≈|~", full_low_hint) else 0.035
+        m_ap = match_dag_to_options(derived, options, rel_tol=approx_tol, stem_hint=stem)
+        if m_ap.get("matched") and m_ap.get("label"):
+            win_lbl = m_ap["label"]
+            win_err = float(m_ap.get("rel_error") or 0.0)
+            guard_tol = max(0.10, 4.0 * win_err)
+            other_close = any(
+                match_dag_to_options(derived, {k: v}, rel_tol=guard_tol, stem_hint=stem).get("matched")
+                for k, v in options.items()
+                if k != win_lbl
+            )
+            if not other_close:
+                m = m_ap
     if not (m.get("matched") and m.get("label")):
         return None
 

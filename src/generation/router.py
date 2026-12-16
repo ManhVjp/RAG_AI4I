@@ -37,14 +37,14 @@ MULTI_CHOICE_PATTERNS = [
     re.compile(r"[\(\[]\s*(?:chọn\s+)?nhiều(?:\s+(?:đáp\s+án|phương\s+án|lựa\s+chọn|đ/a|đa))?\s*[\)\]]"),
     re.compile(r"\bnhiều\s+(?:đáp\s+án|phương\s+án|lựa\s+chọn)\s*(?:đúng|sai|sau|:|\)|\]|$)"),
     re.compile(
-        r"(?<!một trong )(?<!sử dụng )\bnhững\s+(?:[a-zà-ỹ0-9/_-]+\s+){0,2}?(?:phát\s+biểu|nhận\s+định|khẳng\s+định|mô\s+tả|đặc\s+điểm|tính\s+chất|phương\s+án|đáp\s+án|câu|ý|"
-        r"hệ\s+thống|giao\s+thức|chuẩn|mạng|bus|thiết\s+bị|lớp|dịch\s+vụ|phương\s+pháp|kỹ\s+thuật|loại|thành\s+phần|chức\s+năng|ưu\s+điểm|nhược\s+điểm|lợi\s+ích|"
-        r"ánh\s+xạ|thông\s+số|kết\s+quả|trường|lệnh|cặp|quy\s+tắc|điều\s+kiện|cơ\s+chế|chế\s+độ|biến\s+thể|tính\s+năng|suy\s+luận)(?:\s+[a-zà-ỹ0-9/_-]+){0,3}\s+nào\b"
+        r"(?<!một trong )(?<!sử dụng )(?<!cấu thành từ )(?<!bao gồm )(?<!gồm )(?<!từ )\bnhững\s+(?:[a-zà-ỹ0-9/_-]+\s+){0,2}?(?:phát\s+biểu|nhận\s+định|khẳng\s+định|mô\s+tả|đặc\s+điểm|tính\s+chất|phương\s+án|đáp\s+án|câu|ý|"
+        r"hệ\s+thống|giao\s+thức|chuẩn|mạng|bus|thiết\s+bị|lớp|dịch\s+vụ|phương\s+pháp|kỹ\s+thuật|loại|chức\s+năng|ưu\s+điểm|nhược\s+điểm|lợi\s+ích|"
+        r"ánh\s+xạ|thông\s+số|kết\s+quả|trường|lệnh|cặp|quy\s+tắc|điều\s+kiện|cơ\s+chế|chế\s+độ|biến\s+thể|tính\s+năng|suy\s+luận|phân\s+bố)(?:\s+[a-zà-ỹ0-9/_-]+){0,3}\s+nào\b"
     ),
     re.compile(
-        r"(?<!một trong )(?<!sử dụng )\bcác\s+(?:phát\s+biểu|nhận\s+định|khẳng\s+định|mô\s+tả|yếu\s+tố|đáp\s+án|phương\s+án|đặc\s+điểm|tính\s+chất|ý|"
-        r"hệ\s+thống|giao\s+thức|chuẩn|thiết\s+bị|dịch\s+vụ|phương\s+pháp|thành\s+phần|chức\s+năng|ưu\s+điểm|nhược\s+điểm|lợi\s+ích|"
-        r"ánh\s+xạ|thông\s+số|kết\s+quả|trường|lệnh|cặp|quy\s+tắc|điều\s+kiện|cơ\s+chế|chế\s+độ|biến\s+thể|tính\s+năng)(?:\s+[a-zà-ỹ0-9/_-]+){0,3}\s+nào\b"
+        r"(?<!một trong )(?<!sử dụng )(?<!cấu thành từ )(?<!bao gồm )(?<!gồm )(?<!từ )\bcác\s+(?:phát\s+biểu|nhận\s+định|khẳng\s+định|mô\s+tả|yếu\s+tố|đáp\s+án|phương\s+án|đặc\s+điểm|tính\s+chất|ý|"
+        r"hệ\s+thống|giao\s+thức|chuẩn|thiết\s+bị|dịch\s+vụ|phương\s+pháp|chức\s+năng|ưu\s+điểm|nhược\s+điểm|lợi\s+ích|"
+        r"ánh\s+xạ|thông\s+số|kết\s+quả|trường|lệnh|cặp|quy\s+tắc|điều\s+kiện|cơ\s+chế|chế\s+độ|biến\s+thể|tính\s+năng|phân\s+bố)(?:\s+[a-zà-ỹ0-9/_-]+){0,3}\s+nào\b"
     ),
     re.compile(
         r"(?<!một trong )(?<!sử dụng )(?<!bao gồm )(?<!gồm )\bnhững\s+(?:[a-zà-ỹ0-9/_-]+\s+){1,4}?nào\s+(?:sau\s+đây\b|[^?]{0,90}?\blà\s+(?:đúng|chính\s+xác|sai|hợp\s+lệ)\b)"
@@ -94,8 +94,9 @@ STRONG_CALC_PATTERNS = [
         r"số\s+lỗi\s+tối\s+đa\s+(?:phát\s+hiện|sửa)|"
         r"(?:phát\s+hiện|sửa)(?:\s+chắc\s+chắn|\s+được)?\s+tối\s+đa\s+bao\s+nhiêu\s+(?:bit\s+)?lỗi)\b"
     ),
-    re.compile(r"\b(?:chia\s+đa\s+thức|chuỗi\s+dư\s+crc|fcs\s+của\s+chuỗi|đa\s+thức\s+sinh)\b"),
-    re.compile(r"\b(?:bit\s+nhồi|stuff\s*bit|tổng\s+(?:số\s+)?bit\s+(?:của\s+)?(?:khung|bức\s+điện|ký\s+tự\s+uart))\b"),
+    re.compile(r"\b(?:chia\s+đa\s+thức|chuỗi\s+dư\s+crc|fcs\s+của\s+chuỗi|đa\s+thức\s+sinh|khung\s+bit\s+hoàn\s+chỉnh)\b"),
+    re.compile(r"\b(?:bit\s+nhồi|nhồi\s+bit|stuff\s*bit|chèn\s+thêm\s+(?:một\s+|1\s+)?bit\s+0|tổng\s+(?:số\s+)?bit\s+(?:của\s+)?(?:khung|bức\s+điện|ký\s+tự\s+uart))\b"),
+    re.compile(r"\b(?:vlsm|chia\s+mạng\s+\d+\.\d+\.\d+\.\d+/\d+|địa\s+chỉ\s+broadcast\s+của\s+subnet)\b"),
     re.compile(r"\b(?:khoảng\s+lặng\s+t[_\s]?3[.,]5|t[_\s]?1[.,]5|t3\.5|t1\.5)\b"),
     re.compile(r"\b(?:slot\s*time|kích\s+thước\s+khung\s+tối\s+thiểu)\b"),
     re.compile(r"\bchu\s+kỳ\s+(?:quét|bus)(?:\s+tối\s+đa)?\s+(?:của\s+.{0,35})?(?:là|bằng|khoảng)\s+bao\s+nhiêu\b"),
@@ -227,6 +228,11 @@ def parse_raw_question(raw_text: str) -> dict[str, Any]:
     if len(filtered) < 2:
         # Thử tách trường hợp copy-paste từ PDF/Word/LaTeX bị dính sát không có khoảng trắng: "?A. $320$B. $440$C. $220$D. $880$"
         filtered = _pick_last_option_sequence(list(STUCK_OPTION_RE.finditer(text)))
+    elif len(filtered) in (2, 3):
+        # Nếu OPTION_SPLIT/INLINE chỉ bắt được 2-3 nhãn vì 1 nhãn bị dính sát (?A. / $B. / bit.C.), ưu tiên STUCK nếu bắt đủ 4 nhãn
+        stuck_try = _pick_last_option_sequence(list(STUCK_OPTION_RE.finditer(text)))
+        if len(stuck_try) > len(filtered):
+            filtered = stuck_try
     if len(filtered) < 2:
         # Thử tách gõ siêu nhanh không cần dấu chấm trên từng dòng: "\nA 100 m\nB 400 m\nC 1000 m\nD 1200 m"
         cand_sp = _pick_last_option_sequence(list(LINE_SPACE_OPTION_RE.finditer(text)))
@@ -562,8 +568,8 @@ def route_question(
     if q_type in ("true_false", "calculation"):
         is_negation = False
 
-    # Luồng khuyến nghị ban đầu: calculation đi thẳng Deep-Path; các câu còn lại đi Fast-Path trước
-    initial_path = "deep" if q_type == "calculation" else "fast"
+    # Luồng khuyến nghị ban đầu: calculation (hoặc single_choice tính toán) đi thẳng Deep-Path; các câu còn lại đi Fast-Path trước
+    initial_path = "deep" if (q_type == "calculation" or (q_type == "single_choice" and is_calculation)) else "fast"
     min_multi_choices = 2 if (q_type == "multi_choice" and len(norm_opts) >= 2) else 1
     route_ms = (time.perf_counter() - t0) * 1000.0
 

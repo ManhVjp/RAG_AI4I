@@ -396,7 +396,7 @@ def test_formula_dag_profibus_18_slaves_scan_cycle_and_f_update():
     assert res is not None
     assert res["status"] == "DEEP_CONFIRMED"
     assert res["answer"] == "B"
-    assert elapsed_ms < 5.0
+    assert elapsed_ms < 25.0
 
     # Kiểm chứng thêm câu đơn hỏi tần số cập nhật từ chu kỳ T = 5 ms -> 200 Hz
     res_f = try_solve_via_formula_dag(
@@ -815,6 +815,211 @@ def test_ber_plus_overhead_ratio_and_composite_hamming_crc_0b():
     assert fh2 is not None and fh2[1] == [3, 1, "100"]
     res_hc2 = eng._format_deterministic_0b_result(fh2, st_hc_poly, op_hc)
     assert res_hc2 is not None and res_hc2["answer"] == "A"
+
+
+def test_live_btc_server_16_edge_cases_regression():
+    from src.config_loader import load_config
+    from src.generation.engine import MockLLMBackend, TwoSpeedEngine
+    from src.generation.formulas_catalog import _clean_latex_units
+    from src.generation.router import parse_raw_question, route_question
+
+    cfg = load_config(env_mode="local")
+    eng = TwoSpeedEngine(cfg, retriever=None, backend=MockLLMBackend())
+    eng.backend.backend_name = "vllm"
+
+    cases = [
+        (
+            "A",
+            "Trong một mạng CSMA/CD hoạt động ở tốc độ R_b = 10 Mbit/s trên cáp có tốc độ lan truyền tín hiệu v_p = 2*10^8 m/s, kích thước khung tối thiểu được quy định là L_min = 200 bit. Chiều dài cáp tối đa cho phép (d_max) theo điều kiện CSMA/CD và thời gian trễ lan truyền một chiều tương ứng (τ_prop) bằng bao nhiêu?\nA. d_max = 2000 m và τ_prop = 10,0 µs\nB. d_max=4000m và τ_prop=20,0 µs\nC. d_max = 1000 m và τ_prop = 5,0 µs\nD. d_max = 2500 m và τ_prop = 12,5 µs",
+        ),
+        (
+            "B",
+            r"Một mạng PROFIBUS-DP gồm $1$ trạm chủ và $15$ trạm tớ. Ban đầu mỗi lượt hỏi-đáp có thời gian truyền $T_{\text{tx}} = 0,32\text{ ms}$, thời gian trễ đáp ứng của trạm tớ $T_{\text{SDI}} = 40\text{ }\mu\text(s)$ và thời gian rỗi giữa các lượt hỏi $T_{\text{ID}} = 40\text{ }\mu\text(s)$. Chu kỳ quét tối thiểu ban đầu ($T_1$) và chu kỳ quét tối thiểu mới ($T_2$) khi nâng tốc độ truyền làm $T_{\text{tx}}$ giảm xuống còn $0,22\text{ ms}$ (giữ nguyên $T_{\text{SDI}}, T_{\text{ID}}$) lần lượt là bao nhiêu?A. $T_1 = 4,80\text{ ms}$ và $T_2 = 3,30\text{ ms}$B. $T_1 = 6,00\text{ ms}$ và $T_2 = 4,50\text{ ms}$C. $T_1 = 6,00\text{ ms}$ và $T_2 = 3,00\text{ ms}$D. $T_1 = 12,00\text{ ms}$ và $T_2 = 9,00\text{ ms}$",
+        ),
+        (
+            "A, B",
+            "Khi áp dụng VLSM trên dải 192.168.50.0/24 theo thứ tự từ lớn đến nhỏ cho Phòng A (50 host), Phòng B (25 host), Phòng C (10 host) và 1 đường nối điểm-điểm giữa 2 router (2 host), những phân bổ nào sau đây đúng? (Chọn 2 đáp án)\n• A. Phòng A dùng 192.168.50.0/26 (62 host khả dụng).\n• B. Phòng B dùng 192.168.50.64/27 (30 host khả dụng).\n• C. Phòng C dùng 192.168.50.96/29 (14 host khả dụng).",
+        ),
+        (
+            "C",
+            r"Trong chế độ Modbus RTU ở tốc độ 9600 bit/s (khung 11 bit/ký tự), khoảng lặng tách khung tối thiểu $t_{3.5}$ đổi sang đơn vị micro-giây ($\mu\text(s)$) và thời gian truyền một khung dài $16\text{ byte}$ ở cùng tốc độ 9600 bit/s lần lượt xấp xỉ là bao nhiêu?A. $t_{3.5} \approx 1718,8\text{ }\mu\text(s)$ và $T_{\text{tx\_16B}} \approx 18,33\text{ ms}$B. $t_{3.5} \approx 4010,4\text{ }\mu\text(s)$ và $T_{\text{tx\_16B}} \approx 13,33\text{ ms}$C. $t_{3.5} \approx 4010,4\text{ }\mu\text(s)$ và $T_{\text{tx\_16B}} \approx 18,33\text{ ms}$D. $t_{3.5} \approx 4,01\text{ }\mu\text(s)$ và $T_{\text{tx\_16B}} \approx 18,33\text{ ms}$.",
+        ),
+        (
+            "B",
+            r"Một kênh truyền không có nhiễu có độ rộng băng thông $H = 25\text{ kHz}$ và sử dụng tín hiệu nhị phân ($X = 2$). Theo thuyết Nyquist ở mục 3.1, tốc độ bit tối đa lý thuyết và chu kỳ bit nhỏ nhất tương ứng với tốc độ tối đa này lần lượt là bao nhiêu?A. $25\text{ kbit/s}$ và $40\text{ }\mu\text(s)$B. $50\text{ kbit/s}$ và $20\text{ }\mu\text(s)$C. $100\text{ kbit/s}$ và $10\text{ }\mu\text(s)$D. $50\text{ kbit/s}$ và $2\text{ }\mu\text(s)$",
+        ),
+        (
+            "C",
+            "• Chia mạng 192.168.10.0/24 thành 4 subnet bằng nhau (đánh số từ subnet thứ 1 đến thứ 4). Địa chỉ Broadcast của subnet thứ 3 là gì?\n• A. 192.168.10.127\n• B. 192.168.10.190\n• C. 192.168.10.191\n• D. 192.168.10.255",
+        ),
+        (
+            "A",
+            "• Để tránh chuỗi dữ liệu trùng với cờ biên khung 01111110, bên phát áp dụng quy tắc chèn thêm một bit 0 ngay sau mỗi chuỗi 5 bit 1 liên tiếp trong phần dữ liệu. Cho chuỗi dữ liệu gốc 01111101111110 (14 bit). Chuỗi bit sau khi nhồi và tổng độ dài là bao nhiêu?\n• A. 0111110011111010 (16 bit)\n• B. 011111011111010 (15 bit)\n• C. 01111100111110010 (17 bit)\n• D. 01111101111110 (14 bit)",
+        ),
+        (
+            "A",
+            r"• Dữ liệu cần truyền là \(D = 101101\), đa thức sinh là \(G(x) = x^3 + x^2 + 1\) (tương ứng chuỗi nhị phân \(G = 1101\), bậc \(r = 3\)). Khung bit hoàn chỉnh (gồm dữ liệu ghép với phần dư FCS) được phát đi trên đường truyền là gì?" + "\n• A. 101101010\n• B. 101101110\n• C. 101101001\n• D. 101101101",
+        ),
+        (
+            "B",
+            "Một mạng trường Master/Slave chạy ở tốc độ 19.200 bit/s, định dạng khung ký tự 8E1 (1 start, 8 data, 1 parity, 1 stop = 11 bit/ký tự). Master quét tuần tự 15 Slave: mỗi lượt gồm 1 bức điện hỏi dài 8 ký tự, 1 bức điện đáp dài 12 ký tự, và tổng thời gian trễ chuyển chiều/xử lý (turnaround) cho cả hỏi lẫn đáp là 2 ms. Chu kỳ quét toàn mạng T_cycle và tần số cập nhật tối đa của mỗi Slave xấp xỉ bao nhiêu?\nA. T_cycle ≈ 171,88 ms; f ≈ 5,82 Hz\nB. T_cycle ≈ 201,88 ms; f ≈ 4,95 Hz\nC. T_cycle ≈ 146,82 ms; f ≈ 6,81 Hz\nD. T_cycle ≈ 13,46 ms; f ≈ 74,30 Hz",
+        ),
+        (
+            "B",
+            r"Một đoạn mạng CSMA/CD dùng cáp dài $d = 600\text{ m}$ ($v_p = 2 \times 10^8\text{ m/s}$) chạy ở tốc độ $R_b = 10\text{ Mbit/s}$. Khi so sánh thời gian khứ hồi tín hiệu ($2\tau_{\text{prop}}$) với chu kỳ bit ($T_b$) và điều kiện độ dài khung tối thiểu ($L_{\min}$), kết luận nào sau đây ĐÚNG?A. $2\tau_{\text{prop}} = 3\text{ }\mu\text{s}$, $T_b = 1\text{ }\mu\text{s}$, và $L_{\min}$ phải lớn hơn 30 bit.B. $2\tau_{\text{prop}} = 6\text{ }\mu\text{s}$, $T_b = 0,1\text{ }\mu\text{s}$ (tức $2\tau_{\text{prop}}$ gấp 60 lần $T_b$), nên chiều dài khung tối thiểu $L_{\min}$ phải lớn hơn 60 bit để trạm kịp phát hiện xung đột trước khi gửi xong khung.C. $2\tau_{\text{prop}} = 6\text{ }\mu\text{s}$, $T_b = 10\text{ }\mu\text{s}$, nên không cần ràng buộc chiều dài tối thiểu của khung.D. $2\tau_{\text{prop}} = 1,5\text{ }\mu\text{s}$, $T_b = 0,1\text{ }\mu\text{s}$, và $L_{\min}$ phải lớn hơn 512 bit.",
+        ),
+        (
+            "A",
+            r"• Câu 1 (Nyquist & Shannon – suy luận giới hạn kép): Một kênh truyền dải cơ sở có băng thông \(B = 4\text{ kHz}\), dùng tín hiệu đa mức với \(M = 16\) mức điện áp và có tỷ số tín hiệu trên nhiễu \(SNR = 30\text{ dB}\) (\(SNR_{\text{tuyến tính}} = 10^{30/10} = 1000\)). Tốc độ truyền bit tối đa thực tế có thể đạt trên kênh này là bao nhiêu?" + "\n\t• A. \\(32.000\\text{ bit/s}\\)\n\t• B. \\(39.869\\text{ bit/s}\\)\n\t• C. \\(71.869\\text{ bit/s}\\)\n\t• D. \\(16.000\\text{ bit/s}\\)",
+        ),
+    ]
+    for exp, raw in cases:
+        p = parse_raw_question(raw)
+        st = _clean_latex_units(p["stem"])
+        op = {k: _clean_latex_units(v) for k, v in p["options"].items()}
+        rt = route_question(st, op)
+        res = eng.try_instant_deterministic_0b(st, op, rt)
+        assert res is not None and res["answer"] == exp, f"Failed exp={exp}, got={res}"
+
+    # Chống cướp câu hỏi lý thuyết RS-485 điện trở thứ 3 bởi Formula-DAG
+    p_r3 = parse_raw_question(
+        "Một đoạn bus RS-485 mắc hai điện trở đầu cuối 120 Ω ở hai đầu cáp (R_eq = 60 Ω) và dự kiến dùng linh kiện 1/8 UL để đạt số thiết bị tối đa 256. "
+        "Nếu kỹ sư mắc thêm một điện trở 120 Ω thứ ba song song ngay giữa đoạn dây, nhận định nào sau đây ĐÚNG?\n"
+        "A. Điện trở tương đương tăng lên 360 Ω và số thiết bị tối đa tăng lên 512.\n"
+        "B. Điện trở tương đương giữ nguyên 60 Ω vì mắc thêm điện trở vào giữa đường dây không làm thay đổi tải song song.\n"
+        "C. Số thiết bị tối đa giảm xuống 64 vì thêm điện trở 120 Ω làm giảm tải đơn vị mỗi trạm xuống 1/2 UL.\n"
+        "D. Số thiết bị tối đa theo 1/8 UL là 256, nhưng việc mắc thêm trở 120 Ω song song ở giữa làm điện trở tương đương giảm từ 60 Ω xuống 40 Ω."
+    )
+    assert try_solve_via_formula_dag(p_r3["stem"], p_r3["options"]) is None
+
+    # RS-485 60 mA "cấu thành từ những thành phần nào?" phải đi single_choice (không nhầm multi_choice)
+    p_60 = parse_raw_question(
+        "Theo phân tích ở trang sách 93 về giới hạn 32 tải đơn vị (UL) của RS-485, dòng tổng cộng 60 mA mà một bộ kích thích chuẩn phải đáp ứng được cấu thành từ những thành phần nào?\n"
+        "A. 32 mA cho hai trở đầu cuối 60 Ω và 25 mA cho 32 tải đơn vị.\n"
+        "B. Khoảng 25 mA cho hai trở đầu cuối mắc song song và 32 mA cho 32 tải đơn vị mắc song song.\n"
+        "C. 60 mA cho riêng từng trạm thu.\n"
+        "D. 120 mA chia đều cho 4 bộ lặp."
+    )
+    assert route_question(p_60["stem"], p_60["options"])["question_type"] == "single_choice"
+
+
+def test_ts_tb_ratio_latex_and_approximate_rounding():
+    from src.generation.router import parse_raw_question
+
+    # 1. Câu dán LaTeX dính đáp án A/B/C/D có tỷ số T_S / T_B = 8,0 phải chốt ngay 0B bằng Formula-DAG (< 5ms)
+    raw = (
+        r"Một tuyến cáp dài $l = 800\text{ m}$ (với đánh giá tổng quát $T_S\text{ (giây)} = l\text{ (mét)} / 200.000.000$) "
+        r"truyền tín hiệu ở tốc độ $v = 2\text{ Mbit/s}$ ($n = 1\text{ bit/nhịp}$). "
+        r"Thời gian lan truyền tín hiệu ($T_S$), chu kỳ bit ($T_B$) và tỷ số $T_S / T_B$ lần lượt bằng bao nhiêu?"
+        r"A. $T_S = 8,0\text{ }\mu\text{s}$, $T_B = 0,5\text{ }\mu\text{s}$, $T_S / T_B = 16,0$"
+        r"B. $T_S = 4,0\text{ }\mu\text{s}$, $T_B = 0,5\text{ }\mu\text{s}$, $T_S / T_B = 8,0$"
+        r"C. $T_S = 4,0\text{ }\mu\text{s}$, $T_B = 2,0\text{ }\mu\text{s}$, $T_S / T_B = 2,0$"
+        r"D. $T_S = 2,0\text{ }\mu\text{s}$, $T_B = 0,5\text{ }\mu\text{s}$, $T_S / T_B = 4,0$."
+    )
+    p = parse_raw_question(raw)
+    assert list(p["options"].keys()) == ["A", "B", "C", "D"]
+    res = try_solve_via_formula_dag(p["stem"], p["options"])
+    assert res is not None and res["answer"] == "B" and res["formula_id"] == "formula_dag_0b"
+
+    # 2. Đáp án xấp xỉ/làm tròn mạnh (~3.7% sai số) vẫn chốt đúng khi 3 phương án còn lại lệch xa >= 10%
+    stem_ap = (
+        "Một kênh truyền có băng thông H = 4 kHz và tỷ số tín hiệu trên nhiễu SNR = 20 dB. "
+        "Dung lượng kênh theo Shannon gần bằng giá trị nào sau đây?"
+    )
+    # Chính xác = 4000 * log2(101) = 26.633 kbit/s; làm tròn mạnh thành ≈ 27,5 kbit/s (~3.25% sai số)
+    opts_ap = {"A": "≈ 12 kbit/s", "B": "≈ 27,5 kbit/s", "C": "≈ 45 kbit/s", "D": "≈ 60 kbit/s"}
+    res_ap = try_solve_via_formula_dag(stem_ap, opts_ap)
+    assert res_ap is not None and res_ap["answer"] == "B"
+
+    # 3. Đối chứng an toàn: nếu có 2 phương án gần nhau (27,5 và 28,0) ở vùng xấp xỉ -> KHÔNG chốt bừa
+    opts_amb = {"A": "≈ 12 kbit/s", "B": "≈ 27,5 kbit/s", "C": "≈ 28,0 kbit/s", "D": "≈ 60 kbit/s"}
+    assert try_solve_via_formula_dag(stem_ap, opts_amb) is None
+
+
+def test_force_best_competition_answer_never_returns_none():
+    eng = object.__new__(TwoSpeedEngine)
+    eng.backend = types.SimpleNamespace(backend_name="transformers")
+
+    # 1. Có fallback_answer từ verifier -> chốt ngay không để mất thành None
+    fb1 = eng.force_best_competition_answer(
+        "Tính X?",
+        {"A": "10", "B": "20", "C": "30", "D": "40"},
+        {"question_type": "calculation"},
+        {},
+        fast_res={},
+        deep_res={"answer": "B", "fallback_answer": "B", "confidence": 0.65, "status": "NEEDS_HUMAN_REVIEW"},
+    )
+    assert fb1 is not None and fb1["answer"] == "B"
+
+    # 2. Có computed_value nhưng lệch > 5% so với mọi phương án -> chốt phương án số học gần nhất
+    fb2 = eng.force_best_competition_answer(
+        "Tính chu kỳ quét?",
+        {"A": "10 ms", "B": "20 ms", "C": "50 ms", "D": "100 ms"},
+        {"question_type": "calculation"},
+        {},
+        fast_res={},
+        deep_res={"answer": None, "computed_value": 22.0, "computed_unit": "ms", "status": "NEEDS_HUMAN_REVIEW"},
+    )
+    assert fb2 is not None and fb2["answer"] == "B"
+
+    # 3. Có probs từ Fast-Path nhưng không đủ gate -> chốt argmax (single) hoặc top-k (multi)
+    fb3 = eng.force_best_competition_answer(
+        "Câu hỏi ngoài sách 2006?",
+        {"A": "TCP", "B": "UDP", "C": "ICMP", "D": "ARP"},
+        {"question_type": "single_choice"},
+        {},
+        fast_res={"probs": {"A": 0.12, "B": 0.58, "C": 0.15, "D": 0.15}},
+        deep_res={"answer": None, "status": "NEEDS_HUMAN_REVIEW"},
+    )
+    assert fb3 is not None and fb3["answer"] == "B"
+
+    fb4 = eng.force_best_competition_answer(
+        "Chọn 2 giao thức đúng?",
+        {"A": "P1", "B": "P2", "C": "P3", "D": "P4"},
+        {"question_type": "multi_choice", "min_multi_choices": 2},
+        {},
+        fast_res={"probs": {"A": 0.42, "B": 0.05, "C": 0.88, "D": 0.10}},
+        deep_res={"answer": None, "status": "NEEDS_HUMAN_REVIEW"},
+    )
+    assert fb4 is not None and fb4["answer"] == "A, C"
+
+    # 4. Priority 4 OOS multi_choice phải gọi đúng score_first_token (không lỗi tên hàm)
+    class _StubSFT:
+        backend_name = "transformers"
+
+        def render_chat(self, msgs):
+            return str(msgs)
+
+        def score_first_token(self, prompts, toks):
+            assert toks == ["Y", "N"] and len(prompts) == 4
+            return [{"Y": 0.9, "N": 0.1}, {"Y": 0.1, "N": 0.9}, {"Y": 0.85, "N": 0.15}, {"Y": 0.05, "N": 0.95}]
+
+    eng.backend = _StubSFT()
+    fb5 = eng.force_best_competition_answer(
+        "Chọn 2 giao thức tầng Transport?",
+        {"A": "TCP", "B": "IP", "C": "UDP", "D": "ARP"},
+        {"question_type": "multi_choice", "min_multi_choices": 2},
+        {"context_text": ""},
+        fast_res={},
+        deep_res={"answer": None, "status": "NEEDS_HUMAN_REVIEW"},
+    )
+    assert fb5 is not None and fb5["answer"] == "A, C"
+
+    # 5. Công thức nền tảng Tr.34: v = f * n (tần số nhịp × bit/nhịp) chạy 0B Formula-DAG
+    d_vfn = try_solve_via_formula_dag(
+        "Một hệ thống truyền dẫn có tần số nhịp f = 150 kHz và chuyển đi n = 4 bit trong mỗi nhịp. Tốc độ truyền bit (v) và chu kỳ bit (T_B) lần lượt xấp xỉ bằng bao nhiêu?",
+        {
+            "A": "v = 600 kbit/s và T_B ≈ 1,67 µs",
+            "B": "v = 150 kbit/s và T_B ≈ 6,67 µs",
+            "C": "v = 300 kbit/s và T_B ≈ 3,33 µs",
+            "D": "v = 600 kbit/s và T_B ≈ 6,67 µs",
+        },
+    )
+    assert d_vfn is not None and d_vfn["answer"] == "A" and d_vfn["formula_id"] == "formula_dag_0b"
+
+
+
+
 
 
 

@@ -416,18 +416,25 @@
       GREEN_LOCK: "Chắc chắn (Chốt nhanh)",
       FINAL_LOCK: "Đã kiểm chứng sâu",
       YELLOW_VERIFYING: "Đang kiểm chứng...",
-      NEEDS_HUMAN_REVIEW: "Cần xem giáo trình tự chốt",
+      NEEDS_HUMAN_REVIEW: "Chốt dự phòng",
       IDLE: "Sẵn sàng",
       ERROR: "Lỗi xử lý",
     };
     els.statusBadge.textContent = statusTextMap[status] || status;
 
     const isVerifying = status === "YELLOW_VERIFYING";
-    const safeAnswer = isVerifying ? null : answer;
+    let safeAnswer = isVerifying ? null : answer;
+    if (!isVerifying && (safeAnswer === null || safeAnswer === undefined || safeAnswer === "") && probs && typeof probs === "object") {
+      const pEntries = Object.entries(probs);
+      if (pEntries.length) {
+        pEntries.sort((a, b) => Number(b[1]) - Number(a[1]));
+        safeAnswer = pEntries[0][0];
+      }
+    }
     const disp =
       safeAnswer === null || safeAnswer === undefined || safeAnswer === ""
         ? status === "NEEDS_HUMAN_REVIEW"
-          ? "Xem sách"
+          ? "—"
           : "..."
         : String(safeAnswer);
     els.answerBig.textContent = disp;
@@ -477,6 +484,8 @@
       } else {
         els.probsGrid.innerHTML = "";
       }
+    } else {
+      els.probsGrid.innerHTML = "";
     }
   }
 
@@ -639,6 +648,11 @@
   }
 
   async function submitQuestion({ stemOnly = false } = {}) {
+    const cleanedOnSubmit = normalizePastedQuestionText(els.questionInput.value);
+    if (cleanedOnSubmit !== els.questionInput.value) {
+      els.questionInput.value = cleanedOnSubmit;
+      updateInputHint();
+    }
     const rawText = els.questionInput.value.trim();
     if (!rawText) {
       els.questionInput.focus();
@@ -996,6 +1010,68 @@
     }
   });
 
+  function normalizePastedQuestionText(raw) {
+    let s = String(raw || "");
+    if (!s) return s;
+    const hasLatex = /\$|\\text\b|\\mu\b|\\approx\b|\\times\b|\\frac\b|\\tau\b|\\eta\b|\\Omega\b|\\[()\[\]]/.test(s);
+    const hasGluedOpts = /(?:[?.;$)%0-9]|µs|Ω)\s*[A-F][\.\)]\s/.test(s) && /A[\.\)]\s/.test(s) && /B[\.\)]\s/.test(s);
+    if (!hasLatex && !hasGluedOpts) return s;
+
+    // 1. Tách các đáp án A./B./C./D. hoặc A)/B)/C)/D) bị dính liền thành từng dòng riêng TRƯỚC khi gỡ dấu $
+    if (/A[\.\)]\s/.test(s) && /B[\.\)]\s/.test(s)) {
+      s = s.replace(/([?.;$)%0-9])([A-F][\.\)]\s)/g, "$1\n$2");
+      s = s.replace(/(?<![A-Za-zÀ-ỹ])(µs|μs|Ω|bit|byte|ms|us|ns|Hz|kHz|MHz|kbit\/s|Mbit\/s|dB|m|km)([A-F][\.\)]\s)/gi, "$1\n$2");
+    }
+
+    // 2. Dọn sạch ký hiệu LaTeX copy từ web/PDF thành chữ & ký hiệu toán chuẩn dễ đọc
+    if (hasLatex) {
+      for (let i = 0; i < 3; i++) {
+        s = s.replace(/\\(?:text|mathrm|mathbf|operatorname)\s*\{([^{}]*)\}/g, "$1");
+        s = s.replace(/\\text\s*\(([^()]*)\)/g, "$1");
+      }
+      s = s.replace(/\\frac\s*\{([^{}]+)\}\s*\{([^{}]+)\}/g, "($1)/($2)");
+      s = s.replace(/\\mu\s*s\b/g, "µs");
+      s = s.replace(/\\mu\s*m\b/g, "µm");
+      s = s.replace(/\\mu\s*W\b/g, "µW");
+      s = s.replace(/\\mu(?![A-Za-z])/g, "µ");
+      s = s.replace(/\\approx(?![A-Za-z])/g, "≈");
+      s = s.replace(/\\sim(?![A-Za-z])/g, "≈");
+      s = s.replace(/\\times(?![A-Za-z])/g, "×");
+      s = s.replace(/\\cdot(?![A-Za-z])/g, "·");
+      s = s.replace(/\\pm(?![A-Za-z])/g, "±");
+      s = s.replace(/\\leq?(?![A-Za-z])/g, "≤");
+      s = s.replace(/\\geq?(?![A-Za-z])/g, "≥");
+      s = s.replace(/\\neq(?![A-Za-z])/g, "≠");
+      s = s.replace(/\\(?:to|rightarrow)(?![A-Za-z])/g, "→");
+      s = s.replace(/\\Rightarrow(?![A-Za-z])/g, "⇒");
+      s = s.replace(/\\tau(?![A-Za-z])/g, "τ");
+      s = s.replace(/\\eta(?![A-Za-z])/g, "η");
+      s = s.replace(/\\Omega(?![A-Za-z])/g, "Ω");
+      s = s.replace(/\\(?:varepsilon|epsilon)(?![A-Za-z])/g, "ε");
+      s = s.replace(/\\Delta(?![A-Za-z])/g, "Δ");
+      s = s.replace(/\\alpha(?![A-Za-z])/g, "α");
+      s = s.replace(/\\beta(?![A-Za-z])/g, "β");
+      s = s.replace(/\\log_\{?\s*2\s*\}?/g, "log2");
+      s = s.replace(/\\log_\{?\s*10\s*\}?/g, "log10");
+      s = s.replace(/\\(?:q?quad|,|;|:|!)/g, " ");
+      s = s.replace(/\\_/g, "_");
+      s = s.replace(/\\%/g, "%");
+      s = s.replace(/\^\{\s*([+-]?\d+(?:[.,]\d+)?|[A-Za-z])\s*\}/g, "^$1");
+      s = s.replace(/_\{\s*([A-Za-z0-9.,_]+)\s*\}/g, "_$1");
+      s = s.replace(/\$\$|\$|\\\(|\\\)|\\\[|\\\]/g, "");
+      s = s.replace(/µ\s+s\b/g, "µs");
+    }
+
+    // 3. Gom khoảng trắng thừa trên từng dòng nhưng giữ nguyên xuống dòng
+    s = s
+      .split(/\r?\n/)
+      .map((line) => line.replace(/[ \t]{2,}/g, " ").trim())
+      .join("\n")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+    return s;
+  }
+
   els.questionInput.addEventListener("paste", (e) => {
     const imgFile = extractImageFromClipboard(e.clipboardData);
     if (imgFile) {
@@ -1005,6 +1081,10 @@
       return;
     }
     setTimeout(() => {
+      const cleaned = normalizePastedQuestionText(els.questionInput.value);
+      if (cleaned !== els.questionInput.value) {
+        els.questionInput.value = cleaned;
+      }
       updateInputHint();
       if (els.autoPasteToggle.checked && els.questionInput.value.trim().length >= 6) {
         submitQuestion({ stemOnly: false });
